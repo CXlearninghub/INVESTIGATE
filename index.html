@@ -8,7 +8,11 @@
 :root{--red:#d4111e;--redsoft:#ffe3e5;--ink:#22262f;--g1:#eceef1;--g2:#d3d7de;--g3:#7d8596;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:radial-gradient(circle at 6% 0%,rgba(212,17,30,.22),transparent 38%),radial-gradient(circle at 100% 100%,rgba(255,255,255,.95),transparent 42%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='%23c9cdd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40v30M20 40h22l-5 7 5 7H20'/%3E%3Ccircle cx='96' cy='96' r='10'/%3E%3Cpath d='M103 103l10 10'/%3E%3Cpath d='M100 24l8 8m0-8l-8 8'/%3E%3C/g%3E%3Ccircle cx='62' cy='112' r='4' fill='%23e8a0a5'/%3E%3C/svg%3E") 0 0/140px 140px,#e9ebef;background-attachment:fixed;color:var(--ink);font:600 15px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(circle at 6% 0%,rgba(212,17,30,.2),transparent 40%),repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.03) 22px 44px),#eef0f3;background-attachment:fixed;color:var(--ink);font:600 15px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+body[data-s="2"]{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(circle at 85% 0%,rgba(212,17,30,.5),transparent 45%),#14171f;background-attachment:fixed}
+body[data-s="3"]{background:radial-gradient(circle at 12% 8%,rgba(212,17,30,.22) 0 110px,transparent 111px),radial-gradient(circle at 92% 28%,rgba(125,133,150,.3) 0 150px,transparent 151px),radial-gradient(circle at 18% 96%,rgba(125,133,150,.28) 0 130px,transparent 131px),#fbeff0;background-attachment:fixed}
+body[data-s="4"]{background:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.7px) 0 0/16px 16px,radial-gradient(circle at 50% 0%,rgba(212,17,30,.4),transparent 55%),#3a404d;background-attachment:fixed}
+body[data-s="5"]{background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),repeating-linear-gradient(135deg,var(--g2) 0 2px,transparent 2px 18px),#f4f5f7;background-attachment:fixed}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .top{background:var(--red);border-bottom:4px solid var(--ink);padding:16px 16px 10px;position:relative}
@@ -37,42 +41,112 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .hbtn{background:#fff;border:3px solid var(--ink);border-radius:99px;width:36px;height:36px;font-weight:900;padding:0}
 .tag{display:inline-block;margin:18px 0 6px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font:900 19px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--red)}
 .tag span{font-size:12px;background:var(--red);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
-.mis{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--red);padding:10px 14px;font-weight:800;margin:6px 0 14px}
+.mis{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--red);padding:10px 14px;font-weight:800;margin:6px 0 16px}
 .mis b{background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;margin-right:8px}
-.board{background:radial-gradient(#b4bac6 2.4px,transparent 2.8px) 0 0/26px 26px,#e1e4ea;border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:26px 18px 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;align-items:start;min-height:200px}
-.rib{grid-column:1/-1;justify-self:start;background:var(--red);color:#fff;border:3px solid var(--ink);padding:2px 18px 2px 12px;font-weight:900;font-size:14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);transform:rotate(-1.5deg)}
-.ev{position:relative;display:block;width:100%;text-align:left;border:3px solid var(--ink);border-radius:10px;padding:18px 14px 12px;background-color:var(--bg,#fff);box-shadow:4px 5px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .12s,box-shadow .12s;animation:drop .35s both}
-.ev::before{content:"";position:absolute;top:-10px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);border:3px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
-.ev:nth-child(4n+1){--r:-1.8deg}.ev:nth-child(4n+2){--r:1.3deg}.ev:nth-child(4n+3){--r:-.7deg}.ev:nth-child(4n){--r:2deg}
-.ev:hover:not(:disabled){transform:rotate(0) translateY(-5px) scale(1.03);box-shadow:6px 9px 0 var(--ink)}
-.ev:active:not(:disabled){transform:rotate(0) translateY(2px);box-shadow:2px 2px 0 var(--ink)}
-.ev:disabled{cursor:default}
-.ev.sel{outline:4px solid var(--red);outline-offset:3px;transform:rotate(0) translateY(-4px)}
-.lab{display:block;font-weight:900;font-size:12px;color:var(--red);margin-bottom:4px}
-.txt{display:block}
-.wide{grid-column:span 2}
-.paper{padding-left:46px;background-image:linear-gradient(90deg,transparent 32px,#f19aa0 32px 34px,transparent 34px),repeating-linear-gradient(transparent 0 25px,#dfe3ea 25px 26px)}
-.slip{font-family:"Courier New",monospace;border-bottom-style:dashed;font-weight:700}
-.slip .lab{font-family:"Trebuchet MS",sans-serif;color:var(--ink)}
-.note{--bg:#fff}
-.note:nth-child(3n+1){--bg:#ffd9dc}.note:nth-child(3n){--bg:#e4e6ea}
-.note::after{content:"";position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;background:linear-gradient(135deg,transparent 50%,var(--ink) 50%);border-radius:0 0 7px 0}
-.ev.found{--bg:var(--redsoft);border-color:var(--red);box-shadow:4px 5px 0 var(--red)}
-.ev.nope{--bg:#e4e6ea;color:var(--g3);border-color:var(--g3);box-shadow:4px 5px 0 var(--g2)}
-.ev.missed{border-style:dashed;border-color:var(--red)}
-.stamp{position:absolute;right:-8px;top:-18px;z-index:3;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.95);border-radius:6px;padding:0 8px;font:900 14px/1.5 "Arial Black",system-ui,sans-serif;transform:rotate(10deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;white-space:nowrap}
+.stage{min-height:160px}
+/* shared feedback bits */
+.stamp{position:absolute;right:-8px;top:-16px;z-index:3;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.95);border-radius:6px;padding:0 8px;font:900 13px/1.5 "Arial Black",system-ui,sans-serif;transform:rotate(10deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;white-space:nowrap}
 .stamp.no{border-color:var(--g3);color:var(--g3);font-size:12px;transform:rotate(-6deg)}
 .rsn{display:block;margin-top:8px;padding-top:6px;border-top:2px dashed var(--red);color:var(--red);font:800 13px/1.35 "Trebuchet MS",system-ui,sans-serif}
 .rsn.no{color:var(--g3);border-color:var(--g3)}
 .shake{animation:shake .35s}
 #pn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 18px;font-weight:800;z-index:60;display:none;max-width:92vw;text-align:center}
-@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+@keyframes fade{from{opacity:0}}
 @keyframes slam{0%{transform:rotate(10deg) scale(3.2);opacity:0}60%{transform:rotate(10deg) scale(.9);opacity:1}100%{transform:rotate(10deg) scale(1);opacity:1}}
 @keyframes pop{50%{transform:scale(1.4)}}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
-.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.76);z-index:100;padding:14px}
+
+/* STAGE 1: live chat */
+.s1{max-width:560px;margin:0 auto;background:#f6f7f9;border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
+.s1 .cbar{background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
+.s1 .cbar i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:900}
+.s1 .cbar small{margin-left:auto;background:var(--red);border-radius:99px;padding:1px 10px;font-size:11px;font-weight:900}
+.s1 .chat{padding:14px 12px 20px;display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.025) 22px 44px)}
+.bub{position:relative;max-width:84%;text-align:left;border:3px solid var(--ink);border-radius:18px;padding:8px 13px 7px;animation:drop .3s both}
+.bub.c{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bub.a{align-self:flex-end;background:var(--g2);border-bottom-right-radius:4px}
+.bub .who{display:block;font-size:11px;font-weight:900;color:var(--red);margin-bottom:2px}
+.bub small{display:block;font-size:11px;color:var(--g3);font-weight:800;margin-top:3px}
+.bub:hover:not(:disabled){transform:translateY(-2px)}
+.bub.found{background:var(--redsoft);border-color:var(--red)}
+.bub.nope{background:#fff;color:var(--g3);border-color:var(--g3)}
+.bub.missed{border-style:dashed;border-color:var(--red)}
+
+/* STAGE 2: dark console */
+.s2{background:#0d0f15;border:4px solid var(--red);border-radius:12px;box-shadow:0 0 0 4px var(--ink),0 0 40px rgba(212,17,30,.35);font-family:"Courier New",monospace;color:#e9ecf2;padding-bottom:6px;background-image:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.03) 3px 4px)}
+.s2 .cbar{background:var(--red);color:#fff;font-weight:900;padding:6px 14px}
+.trow{position:relative;display:grid;grid-template-columns:76px 64px 1fr;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #2a2f3b;padding:11px 14px;color:#e9ecf2;font:inherit;font-size:14px;animation:drop .3s both}
+.trow:hover:not(:disabled){background:#1b1f2a}
+.trow .tm{color:#8f98ad;font-size:12px}
+.trow .sy{font-weight:900;color:#0d0f15;background:var(--g2);border-radius:4px;padding:0 6px;text-align:center;font-size:12px;height:20px;line-height:20px}
+.trow.CORE .sy{background:var(--red);color:#fff}
+.trow.SWITCH .sy{background:#fff}
+.trow.found{background:rgba(212,17,30,.22);box-shadow:inset 4px 0 0 var(--red)}
+.trow.nope{color:#6d7587}
+.trow.missed{box-shadow:inset 4px 0 0 #fff;background:#1b1f2a}
+.trow .rsn{grid-column:1/-1;color:#ff8a92;border-color:#ff8a92;font-family:"Courier New",monospace}
+.trow .rsn.no{color:#8f98ad;border-color:#4a5160}
+.s2 .stamp{right:12px;top:8px;background:var(--red);color:#fff;border:0;border-radius:4px;transform:none;animation:fade .25s both;font:900 11px "Courier New",monospace;padding:0 8px}
+.s2 .stamp.no{background:#3a404d;color:#aab1c2}
+
+/* STAGE 3: contacts */
+.s3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ct{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:14px;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;box-shadow:0 5px 0 var(--ink);animation:drop .3s both}
+.ct:hover:not(:disabled){transform:translateY(-3px)}
+.av{width:58px;height:58px;border-radius:50%;background:var(--g2);border:3px solid var(--ink);display:grid;place-items:center;font:900 20px system-ui}
+.ct:nth-child(3n+1) .av{background:var(--red);color:#fff}
+.ct b{display:block;font-size:16px}
+.ct .ask{display:block;font-size:13px;color:#4a5160;margin:2px 0 6px}
+.ct .call{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:1px 12px;font-size:12px;font-weight:800}
+.ct .rsn{grid-column:1/-1}
+.ct.ringing .av{animation:ring .4s 2}
+@keyframes ring{25%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(14deg) scale(1.12)}}
+.ct.found{border-color:var(--red);background:var(--redsoft);box-shadow:0 5px 0 var(--red)}
+.ct.found .call{background:var(--red)}
+.ct.nope{background:var(--g1);color:var(--g3);border-color:var(--g3);box-shadow:0 5px 0 var(--g2)}
+.ct.nope .call{background:var(--g3)}
+.ct.missed{border-style:dashed;border-color:var(--red)}
+.s3 .stamp{right:14px;top:-13px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:99px;transform:rotate(-4deg);animation:fade .25s both;font-size:12px}
+.s3 .stamp.no{background:var(--g3);color:#fff}
+
+/* STAGE 4: card table */
+.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:rgba(0,0,0,.18);border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 7px 0 var(--ink)}
+.mc{position:relative;height:160px;border:0;background:none;padding:0;perspective:800px}
+.mc .in{position:absolute;inset:0;display:block;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.mc .b{background:var(--red) repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px);color:#fff;font:900 36px "Arial Black",system-ui,sans-serif}
+.mc .f{background:#fff;color:var(--ink);transform:rotateY(180deg);font:700 13px/1.3 Georgia,serif;flex-direction:column;gap:5px}
+.mc .f small{color:var(--red);font:900 11px "Trebuchet MS",sans-serif}
+.mc.ok .f{background:var(--redsoft);border-color:var(--red)}
+.mc.missed .f{border-style:dashed;border-color:var(--red)}
+.why4{grid-column:1/-1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
+.why4 p{margin:4px 0;color:var(--red)}
+
+/* STAGE 5: letter */
+.s5{max-width:680px;margin:0 auto}
+.mail{background:#fff;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
+.mail::before,.mail::after{content:"";display:block;height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#7d8596 28px 42px,#fff 42px 56px)}
+.mhd{padding:10px 18px;border-bottom:2px solid var(--g2);font:700 14px/1.6 "Trebuchet MS",sans-serif}
+.mhd b{color:var(--red)}
+.mbody{padding:16px 18px 20px}
+.mbody p{margin:0 0 12px}
+.mbody .int{font:900 13px "Trebuchet MS",sans-serif;color:var(--red);margin-top:18px;padding-top:10px;border-top:2px dashed var(--g2)}
+.blank{background:var(--g1);border-bottom:3px dashed var(--g3);padding:1px 8px;border-radius:4px;color:var(--g3);font:700 14px "Trebuchet MS",sans-serif}
+.blank.act{background:var(--redsoft);border-color:var(--red);color:var(--red);animation:blink .8s infinite alternate}
+.blank.fill{background:transparent;border-bottom:3px solid var(--red);color:var(--ink);font:inherit;animation:none;padding:0 2px}
+.blank.missed{border-bottom-style:dashed;color:var(--g3)}
+@keyframes blink{to{background:#fff}}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;font:700 14px/1.4 "Trebuchet MS",sans-serif;box-shadow:0 4px 0 var(--ink);animation:drop .3s both}
+.opt:hover:not(:disabled){background:var(--redsoft)}
+.opt.nope{background:var(--g1);color:var(--g3);border-color:var(--g3);box-shadow:none}
+
+/* overlays */
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.78);z-index:100;padding:14px}
 .ov.on{display:flex}
 .card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:470px;width:100%;max-height:92vh;overflow:auto}
 .card h2{margin:0 0 6px;font:900 26px/1.1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif}
@@ -93,11 +167,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .rank{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-weight:900;transform:rotate(-2deg)}
 .bigstamp{display:block;width:fit-content;margin:2px auto 8px;border:5px solid var(--red);color:var(--red);font:900 26px "Arial Black",system-ui,sans-serif;padding:3px 14px;transform:rotate(-6deg);animation:slam2 .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes slam2{from{transform:rotate(-6deg) scale(2.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
-@media (max-width:560px){.board{grid-template-columns:1fr;padding:24px 14px}.wide{grid-column:auto}.sname{font-size:40px}}
-@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf,.ev,.bigstamp{animation:none}.ev{transition:none}}
+@media (max-width:620px){.s4{grid-template-columns:repeat(2,1fr)}.sname{font-size:40px}.trow{grid-template-columns:62px 56px 1fr;gap:8px;padding:10px}}
+@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf,.bub,.trow,.ct,.opt,.bigstamp,.blank.act,.ct.ringing .av{animation:none}.mc .in{transition:none}}
 </style>
 </head>
-<body>
+<body data-s="1">
 <header class="top"><div class="in"><h1>Red Flag Hunt</h1><span class="sticker">Case File 04</span><p>Don’t assume. Investigate.</p><ol class="trail" id="trail"></ol></div></header>
 <main class="wrap">
   <div class="hud">
@@ -109,9 +183,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <button class="hbtn" id="snd" aria-label="Sound on or off">&#9835;</button>
     <button class="hbtn" id="hq" aria-label="How to play">?</button>
   </div>
-  <div class="tag">Case CX-20418: The double debit<span>Mrs Adaeze Obi, Ikeja branch</span></div>
+  <div class="tag">Case CX-30571: The transfer that went nowhere<span>Mr Tunde Bakare, fabric trader</span></div>
   <div class="mis"><b>Mission</b><span id="mis">Open the case to begin.</span></div>
-  <div class="board" id="rows"></div>
+  <div class="stage" id="stage"></div>
 </main>
 <div id="pn" role="status"></div>
 
@@ -120,8 +194,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div id="how" class="ov"><div class="card"><h2>How to play</h2>
 <ul class="steps">
 <li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Verify, Engage, Compare and Recommend.</span></li>
-<li><i>2</i><span><b>Every stage has a mission.</b>Tap the right cards to stamp them. Each stage plays a little differently.</span></li>
-<li><i>3</i><span><b>Three lives per stage.</b>A wrong tap costs a life. Streaks and spare lives earn bonus points.</span></li>
+<li><i>2</i><span><b>Every stage looks and plays differently.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
+<li><i>3</i><span><b>Three lives per stage.</b>A wrong move costs a life. Streaks and spare lives earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
 
@@ -137,84 +211,96 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
-const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=50;
+const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=50, PEEK_MS=4000;
 /* ================================ */
 
-/* Card helper: kind, label, text, reason if correct, note if wrong, wide */
-const P=(k,l,t,ok,w,wide)=>({k,l,t,ok,w,wide});
-const STAGES=[
-{n:'Review',ok:'RED FLAG',no:'CHECKS OUT',
- story:'Mrs Adaeze Obi walked into the Ikeja branch upset. She says she was charged twice for one purchase. The intake officer filed her complaint. Before you trust that file, read it closely.',
- mis:'Find the 4 red flags in how the complaint was recorded.',
- rounds:[{mis:'Find the 4 red flags in how the complaint was recorded.',need:4,type:'pick',cards:[
-  P('paper','Received','12 March 2026, Ikeja branch walk-in. Customer ID checked.'),
-  P('paper','Customer says','“I was debited ₦45,000 twice for one POS purchase at Fresh Mart on 10 March.”',0,0,1),
-  P('slip','File summary','Amount in dispute: ₦54,000.','The customer reported ₦45,000. The file records a different amount.'),
-  P('slip','Log entry','Case opened 9 March 2026.','The case was opened before the complaint was received on 12 March.'),
-  P('note','Branch note','“Customer is clearly mistaken. No need to check the records.”','An assumption. The records must be checked before any conclusion.'),
-  P('note','Follow-up','Customer not contacted since the case was logged.','The customer was not engaged or kept informed.'),
-  P('slip','Account','Savings account ending 4417. Card active.'),
-  P('note','Priority','Standard. Response due within the service timeline.')
- ]}]},
-{n:'Verify',ok:'EVIDENCE',no:'NOT RELEVANT',
- story:'The file is a mess, so you start again from the facts. Mrs Obi’s account statement is open on your screen. Some entries look alike, but only some belong to her complaint.',
- mis:'Tap the 3 statement entries that matter to her complaint.',
- rounds:[{mis:'Tap the 3 statement entries that matter to her complaint.',need:3,type:'pick',cards:[
-  P('slip','8 Mar, 17:40','POS. Greenline Fuel. ₦45,000.',0,'Same amount, but a different merchant on a different day. It is not part of this complaint.'),
-  P('slip','9 Mar, 08:15','Airtime purchase. ₦3,200.',0,'Unrelated to the complaint.'),
-  P('slip','10 Mar, 11:05','Transfer to K. Bello. ₦12,500.',0,'Unrelated to the complaint.'),
-  P('slip','10 Mar, 14:02','POS. Fresh Mart, Terminal 7731. ₦45,000.','The first debit for the purchase.'),
-  P('slip','10 Mar, 14:03','POS. Fresh Mart, Terminal 7731. ₦45,000.','A second debit one minute later, same terminal and amount.'),
-  P('slip','10 Mar, 19:30','ATM withdrawal. ₦10,000.',0,'Unrelated to the complaint.'),
-  P('slip','11 Mar, 09:15','Reversal. ₦45,000. Status: Pending.','A reversal was raised, but the money has not been credited.'),
-  P('slip','11 Mar, 10:02','SMS alert fee. ₦4.',0,'A routine fee. Unrelated to the complaint.')
- ]}]},
-{n:'Engage',ok:'CONTACT',no:'WRONG CALL',
- story:'The statement shows two debits and a pending reversal. But the branch cannot see how the POS posted them, or what the shop’s terminal recorded. You need other teams.',
- mis:'Pick the 3 right people to contact.',
- rounds:[{mis:'Pick the 3 right people to contact.',need:3,type:'pick',cards:[
-  P('note','Card Operations','Confirm how the second POS debit posted and chase the pending reversal.','They own POS posting and reversals.'),
-  P('note','Marketing','Ask for the latest campaign calendar.',0,'Nothing to do with a POS debit.'),
-  P('note','POS Merchant Support','Request the Terminal 7731 log and the Fresh Mart receipt.','The merchant record shows whether it was one sale or two.'),
-  P('note','Fraud Desk','Report this as suspected fraud.',0,'Nothing points to fraud yet. Escalating this way assumes the worst before the facts are in.'),
-  P('note','Mrs Obi','Confirm her details and tell her what happens next.','The customer must be engaged and kept informed.'),
-  P('note','HR Payroll','Check staff salary records.',0,'Unrelated to the complaint.')
- ]}]},
-{n:'Compare',ok:'MATCH',no:'NO MATCH',
- story:'The replies are in. Card Operations and merchant support have sent their records. Now you check what Mrs Obi told you against what the evidence says.',
- mis:'Tap a claim, then tap the evidence that proves it.',
- rounds:[{mis:'Tap a claim, then tap the evidence that proves it.',type:'match',
-  claims:[
-   {t:'“I was debited twice on 10 March.”',why:'Two ₦45,000 debits, one minute apart, on the same terminal.'},
-   {t:'“It was only one purchase.”',why:'The merchant receipt shows a single ₦45,000 sale.'},
-   {t:'“The money has not come back.”',why:'The ₦45,000 reversal is still pending and has not been credited.'}],
-  evs:[
-   {t:'Fresh Mart receipt: one sale of ₦45,000.',m:1},
-   {t:'Card status: active and in good standing.',m:-1},
-   {t:'Reversal of ₦45,000 raised 11 March. Status: pending.',m:2},
-   {t:'Two ₦45,000 POS debits at 14:02 and 14:03, Terminal 7731.',m:0}]}]},
-{n:'Recommend',ok:'BEST CALL',no:'WEAK CALL',
- story:'You have the full picture: a duplicate POS debit and a reversal that never landed. Now you decide what happens next, for Mrs Obi and for everyone after her.',
- mis:'Make 2 calls. First, the fix for Mrs Obi.',
- rounds:[
- {mis:'Call 1 of 2: what do you recommend for Mrs Obi?',need:1,type:'pick',cards:[
-  P('paper','Option A','Reject the complaint. The customer is mistaken.',0,'The records show otherwise. That is an assumption.',1),
-  P('paper','Option B','Complete the pending ₦45,000 reversal, confirm the credit with Card Operations, and update Mrs Obi.','It fixes her problem and keeps her informed.',0,1),
-  P('paper','Option C','Ask Mrs Obi to return with more receipts before doing anything.',0,'The evidence is already on file. This only delays the fix.',1),
-  P('paper','Option D','Refund ₦45,000 from branch petty cash and close the file.',0,'This bypasses the process and leaves the real reversal unresolved.',1)]},
- {mis:'Call 2 of 2: how do you stop this happening again?',need:1,type:'pick',cards:[
-  P('paper','Option A','Remind customers to keep their receipts.',0,'This puts the burden on customers and fixes nothing.',1),
-  P('paper','Option B','Report the duplicate posting on Terminal 7731 to Card Operations for a root-cause review.','Repeat issues are fixed at the root, not case by case.',0,1),
-  P('paper','Option C','Do nothing. It was a one-off.',0,'A duplicate posting can happen again without a root-cause check.',1),
-  P('paper','Option D','Tell Fresh Mart to stop using POS terminals.',0,'That is not our call, and it does not address the posting fault.',1)]}
- ]}
+/* ---- Stage 1: chat. C = customer message, A = agent message (reason = red flag) ---- */
+const C=(t,time)=>({w:'c',t,time,x:'That is the customer’s side of the story. Look at how the agent responded.'});
+const A=(t,time,ok,x)=>({w:'a',t,time,ok,x:x||'This part of the agent’s reply is fine.'});
+const CHAT=[
+ C('Good afternoon. I sent ₦250,000 to my supplier at 3:12 pm today. My account was debited but she says nothing came in.','3:40 pm'),
+ A('Hello Mr Bakare. Please give me the transfer reference.','3:41 pm',0,'Reasonable. Asking for the reference is the right start.'),
+ C('It is TRF-8841. Her account number ends in 3306. She is holding my goods until I pay.','3:42 pm'),
+ A('Noted. I have logged the supplier account as ending 3360.','3:43 pm','The agent recorded different digits from the ones the customer gave (3306).'),
+ A('This is probably your supplier’s bank, not us.','3:44 pm','An assumption. Nobody has checked the records yet.'),
+ C('So what should I do now?','3:45 pm'),
+ A('Just send it again to be safe. We will sort the first one out later.','3:46 pm','Sending it again before checking the first transfer could double the customer’s loss.'),
+ A('Your money will be back today, I promise.','3:47 pm','A promise made before checking the records. It may not be possible to keep.'),
+ A('I have noted ₦250,000 and reference TRF-8841 on the case.','3:48 pm',0,'Correct. The key details were recorded accurately.'),
+ C('Okay. Thank you.','3:49 pm')
 ];
-const ENDING='Mrs Obi’s ₦45,000 is credited and she gets a call from you. Terminal 7731 goes to Card Operations for a root-cause review. First time right.';
+/* ---- Stage 2: trace log ---- */
+const L=(tm,s,t,ok,x)=>({tm,s,t,ok,x});
+const LOG=[
+ L('15:12:03','APP','Transfer request received. ₦250,000 to account ending 3306.',0,'The request itself is normal. The problem comes later.'),
+ L('15:12:04','CORE','Debit posted. ₦250,000. Ref TRF-8841.','The money left Mr Bakare’s account here.'),
+ L('15:12:05','SWITCH','Request sent to the beneficiary bank.',0,'A routine step. Nothing has gone wrong yet.'),
+ L('15:12:35','SWITCH','No response from the beneficiary bank. Status: UNKNOWN.','This is where it broke. The transfer timed out with no confirmation.'),
+ L('15:12:36','APP','Customer shown: Transaction successful.','The app said “successful” while the real status was unknown.'),
+ L('15:12:40','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain the problem.'),
+ L('15:45:00','CORE','Auto-reversal for TRF-8841: not posted.','The debit was never returned, so the customer is still out of pocket.'),
+ L('15:50:11','APP','Customer session ended.',0,'Routine. Nothing to learn here.')
+];
+/* ---- Stage 3: contacts ---- */
+const K=(n,ini,t,ok,x)=>({n,ini,t,ok,x});
+const CON=[
+ K('Transfers Operations','TO','Confirm the final status of TRF-8841 with the switch.','They can see the true status of the transfer.'),
+ K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
+ K('Beneficiary Bank Support','BB','Confirm no credit arrived and check for a pending posting.','Only they can confirm what happened on their side.'),
+ K('Card Operations','CO','Ask about the card transaction.',0,'This was a transfer, not a card transaction.'),
+ K('Mr Bakare','TB','Update him and explain what happens next.','The customer must be kept informed.'),
+ K('Mrs Ngozi Eze, supplier','NE','Ask her whether the money arrived.',0,'She is not our customer. Go through her bank and do not share his account details.')
+];
+/* ---- Stage 4: memory pairs ---- */
+const PAIRS=[
+ {c:'“I was debited ₦250,000.”',r:'Ledger: debit of ₦250,000, ref TRF-8841, 15:12.',why:'The ledger confirms the debit.'},
+ {c:'“My supplier never got it.”',r:'Beneficiary bank: no credit received for TRF-8841.',why:'The beneficiary bank confirms nothing arrived.'},
+ {c:'“My app said it went through.”',r:'Switch log: response timed out, status unknown.',why:'The app said successful while the switch status was unknown.'},
+ {c:'“I have not been refunded.”',r:'Auto-reversal for TRF-8841: not yet posted.',why:'The reversal has not posted, so no money came back.'}
+];
+/* ---- Stage 5: letter blanks ---- */
+const LET=[
+ {ph:'[choose how to open]',opts:[
+  {t:'I am sorry for the stress this has caused. Your ₦250,000 left your account but did not reach your supplier.',ok:1},
+  {t:'Your transfer was successful, so please ask your supplier to check again.',w:'The records show the transfer did not complete. This contradicts the evidence.'},
+  {t:'We cannot comment on transfers to other banks.',w:'This ignores the customer’s problem.'}]},
+ {ph:'[choose what we found]',opts:[
+  {t:'We think the problem is on your supplier’s side.',w:'An assumption. The evidence points to a timeout, not the supplier.'},
+  {t:'Our records show the transfer timed out at the interbank step and the reversal has not yet posted.',ok:1},
+  {t:'The system is sometimes slow, so please be patient.',w:'Vague. It does not tell the customer what actually happened.'}]},
+ {ph:'[choose the next step]',opts:[
+  {t:'Please send the money again and we will refund the first one later.',w:'This risks doubling his loss.'},
+  {t:'You will be refunded today. We guarantee it.',w:'A guarantee we cannot be sure of yet.'},
+  {t:'We have asked Transfers Operations and the beneficiary bank to confirm the status, and we will update you within the agreed timeline.',ok:1}]},
+ {ph:'[choose the root-cause fix]',opts:[
+  {t:'Review why the app shows “successful” when the switch status is unknown, and fix the root cause.',ok:1},
+  {t:'Tell customers to wait 24 hours before reporting a transfer.',w:'This pushes the problem back onto customers.'},
+  {t:'No action needed. Timeouts are normal.',w:'Repeat issues mean the root cause was never fixed.'}]}
+];
+const ST=[
+ {n:'Review',ok:'RED FLAG',no:'CHECKS OUT',need:4,
+  story:'Mr Tunde Bakare, a fabric trader, chatted in on Friday afternoon. He sent ₦250,000 to his supplier. His account was debited, but she never got the money and is holding his goods. The first agent handled the chat. Read it closely.',
+  mis:'Find the 4 red flags in how the first agent handled the chat.'},
+ {n:'Verify',ok:'KEY EVENT',no:'ROUTINE',need:4,
+  story:'Time to stop guessing and trace the money. The transaction log for TRF-8841 is on your screen. Every line is real, but only some of them tell you what went wrong.',
+  mis:'Tap the 4 log lines that show where the money got stuck.'},
+ {n:'Engage',ok:'CONNECTED',no:'WRONG NUMBER',need:3,
+  story:'The log shows a transfer that timed out. You cannot fix that from your desk. Pick up the phone, but be careful who you call.',
+  mis:'Call the 3 right contacts.'},
+ {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,
+  story:'The answers are back. Now check Mr Bakare’s story against the records. You get a quick look at the cards before they flip face down.',
+  mis:'Memorise the cards, then match each claim to its record.'},
+ {n:'Recommend',ok:'SENT',no:'NO',need:4,
+  story:'You know what happened. Now write it up: the message that goes to Mr Bakare, and one line for the team that owns the fix.',
+  mis:'Pick the right sentence for each blank in the message.'}
+];
+const ENDING='Mr Bakare’s ₦250,000 is back in his account, and he hears it from you first. His supplier releases the goods. The Transfers team is fixing why the app said “successful” when the status was unknown. First time right.';
 
 const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S=()=>STAGES[si],R=()=>STAGES[si].rounds[ri],rn=r=>r.need||r.claims.length;
-let si=0,ri=0,found=0,rf=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,sel=null,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let si=0,found=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,lock=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],drawId=0,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
 try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
 $('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -229,131 +315,197 @@ function beep(f1,f2,d,type){
     o.type=type||'square';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);
     g.gain.setValueAtTime(.1,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d);}catch(e){}
 }
-function burst(el){
-  if(still)return;
-  const r=el.getBoundingClientRect(),x=r.right-30,y=r.top,cols=['#d4111e','#ffffff','#d3d7de','#22262f'];
+function burst(e){
+  if(still||!e)return;
+  const r=e.getBoundingClientRect(),x=r.right-30,y=r.top,cols=['#d4111e','#ffffff','#d3d7de','#22262f'];
   for(let i=0;i<16;i++){
-    const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*80;
-    s.className='cf';s.style.left=x+'px';s.style.top=y+'px';s.style.background=cols[i%4];
+    const s=el('span','cf'),a=Math.random()*6.28,d=50+Math.random()*80;
+    s.style.left=x+'px';s.style.top=y+'px';s.style.background=cols[i%4];
     s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
     document.body.appendChild(s);setTimeout(()=>s.remove(),800);
   }
 }
 function trail(){
   const t=$('#trail');t.textContent='';
-  STAGES.forEach((s,i)=>{const li=document.createElement('li'),n=document.createElement('i');
-    li.className=i<si?'done':i===si?'on':'';n.textContent=i<si?'\u2713':i+1;li.append(n,s.n);t.appendChild(li);});
+  ST.forEach((s,i)=>{const li=el('li',i<si?'done':i===si?'on':''),n=el('i','',i<si?'\u2713':String(i+1));li.append(n,s.n);t.appendChild(li);});
 }
 function hud(){
   const sl=$('#slots');sl.textContent='';
-  for(let i=0;i<need;i++){const s=document.createElement('span');s.className='slot'+(i<found?' on':'');s.textContent='\u2691';sl.appendChild(s);}
+  for(let i=0;i<need;i++)sl.appendChild(el('span','slot'+(i<found?' on':''),'\u2691'));
   const h=$('#hearts');h.textContent='';
-  for(let i=0;i<LIVES;i++){const s=document.createElement('span');s.textContent='\u2665';if(i>=lives)s.className='x';h.appendChild(s);}
+  for(let i=0;i<LIVES;i++)h.appendChild(el('span',i>=lives?'x':'','\u2665'));
   $('#sc').textContent=score;
   const k=$('#stk');k.textContent='Streak '+streak;k.className='pill'+(streak>=2?' hot':'');
 }
-function mk(k,l,t,wide){
-  const b=document.createElement('button'),a=document.createElement('span'),d=document.createElement('span');
-  b.type='button';b.className='ev '+k+(wide?' wide':'');a.className='lab';a.textContent=l;d.className='txt';d.textContent=t;b.append(a,d);return b;
-}
-function rib(box,t){const r=document.createElement('div');r.className='rib';r.textContent=t;box.appendChild(r);}
-function draw(){
-  const r=R(),box=$('#rows');box.textContent='';sel=null;$('#mis').textContent=r.mis;
-  if(r.type==='pick'){
-    r.cards.forEach((c,i)=>{const b=mk(c.k,c.l,c.t,c.wide);b.style.animationDelay=(i*60)+'ms';b.onclick=()=>tapPick(i,b);box.appendChild(b);});
-  }else{
-    rib(box,'Mrs Obi’s claims');
-    r.claims.forEach((c,i)=>{const b=mk('note','Claim '+(i+1),c.t,0);b.dataset.c=i;b.onclick=()=>tapClaim(i,b);box.appendChild(b);});
-    rib(box,'Evidence on file');
-    r.evs.forEach((e,j)=>{const b=mk('slip','Evidence',e.t,0);b.dataset.e=j;b.onclick=()=>tapEv(j,b);box.appendChild(b);});
-  }
-}
-function say(b,cls,txt){const d=document.createElement('span');d.className='rsn '+cls;d.textContent=txt;b.appendChild(d);return d;}
-function stamp(b,txt,ok){const s=document.createElement('span');s.className='stamp'+(ok?'':' no');s.textContent=txt;b.appendChild(s);return s;}
+function say(b,cls,txt){return b.appendChild(el('span','rsn '+cls,txt));}
+function stamp(b,txt,ok){return b.appendChild(el('span','stamp'+(ok?'':' no'),txt));}
 function award(){
-  found++;rf++;streak++;const p=BASE+STREAK_BONUS*(streak-1);cs+=p;score+=p;
+  found++;streak++;const p=BASE+STREAK_BONUS*(streak-1);cs+=p;score+=p;
   beep(160,60,.16);setTimeout(()=>beep(520,900,.14),90);if(navigator.vibrate)navigator.vibrate(30);hud();
 }
 function hurt(){
   lives--;streak=0;
-  if(!still){const f=$('#rows');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
+  if(!still){const f=$('#stage');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
   beep(220,70,.28,'sawtooth');if(navigator.vibrate)navigator.vibrate([40,40,40]);hud();
 }
-function after(){
-  if(found>=need)endStage(true);
-  else if(rf>=rn(R())){rf=0;ri++;setTimeout(()=>{if(!over)draw();},900);}
+function after(){if(found>=need)endStage(true);}
+function stageBox(){const b=$('#stage');b.className='stage s'+(si+1);b.textContent='';return b;}
+
+/* ---- shared tap logic for stages 1 to 3 ---- */
+function tapPick(b,it){
+  if(over||busy||b.dataset.d)return;b.dataset.d=1;
+  const go=()=>{
+    busy=false;b.classList.remove('ringing');if(over)return;
+    const call=b.querySelector('.call');
+    if(it.ok){b.classList.add('found');stamp(b,ST[si].ok,1);say(b,'ok','Why: '+it.ok);if(call)call.textContent='\u260E Connected';burst(b);award();after();}
+    else{b.classList.add('nope');stamp(b,ST[si].no,0);say(b,'no',(it.x||'This one checks out.')+' You lose a life.');if(call)call.textContent='\u260E Wrong number';hurt();if(lives<=0)endStage(false);}
+  };
+  if(si===2){busy=true;b.classList.add('ringing');const c=b.querySelector('.call');if(c)c.textContent='\u260E Calling...';setTimeout(go,800);}
+  else go();
 }
-function tapPick(i,b){
-  if(over||b.dataset.d)return;b.dataset.d=1;
-  const c=R().cards[i],s=S();
-  if(c.ok){b.classList.add('found');stamp(b,s.ok,1);say(b,'ok','Why: '+c.ok);burst(b);award();after();}
-  else{b.classList.add('nope');stamp(b,s.no,0);say(b,'no',(c.w||'This one checks out.')+' You lose a life.');hurt();if(lives<=0)endStage(false);}
+/* ---- stage 1: chat ---- */
+function drawChat(){
+  const box=stageBox();CUR=CHAT;
+  const bar=el('div','cbar');bar.append(el('i','','T'),el('span','','Mr Tunde Bakare'),el('small','','LIVE CHAT'));
+  const ch=el('div','chat');
+  CHAT.forEach((m,i)=>{
+    const b=el('button','bub '+m.w);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
+    b.append(el('span','who',m.w==='c'?'Mr Bakare':'First agent'),el('span','',m.t),el('small','',m.time));
+    b.onclick=()=>tapPick(b,m);ch.appendChild(b);
+  });
+  box.append(bar,ch);
 }
-function tapClaim(i,b){
-  if(over||b.dataset.d)return;
-  document.querySelectorAll('.ev.sel').forEach(x=>x.classList.remove('sel'));
-  sel=i;b.classList.add('sel');toast('Now tap the evidence that proves it.');
+/* ---- stage 2: console ---- */
+function drawConsole(){
+  const box=stageBox();CUR=LOG;
+  box.appendChild(el('div','cbar','TRANSACTION TRACE  //  TRF-8841'));
+  LOG.forEach((m,i)=>{
+    const b=el('button','trow '+m.s);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
+    b.append(el('span','tm',m.tm),el('span','sy',m.s),el('span','',m.t));
+    b.onclick=()=>tapPick(b,m);box.appendChild(b);
+  });
 }
-function tapEv(j,b){
-  if(over||b.dataset.d)return;
-  if(sel===null){toast('Tap a claim first.');return;}
-  const e=R().evs[j],cb=document.querySelector('.ev[data-c="'+sel+'"]');
-  if(e.m===sel){
-    cb.dataset.d=1;cb.classList.remove('sel');cb.classList.add('found');stamp(cb,S().ok,1);
-    b.dataset.d=1;b.classList.add('found');stamp(b,S().ok,1);say(b,'ok','Why: '+R().claims[sel].why);burst(b);
-    sel=null;award();after();
+/* ---- stage 3: contacts ---- */
+function drawContacts(){
+  const box=stageBox();CUR=CON;
+  CON.forEach((m,i)=>{
+    const b=el('button','ct');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
+    const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','\u260E Tap to call'));
+    b.append(el('span','av',m.ini),tx);b.onclick=()=>tapPick(b,m);box.appendChild(b);
+  });
+}
+/* ---- stage 4: memory ---- */
+function drawMemory(){
+  const box=stageBox();const id=++drawId;first=null;lock=true;
+  MC=shuffle(PAIRS.flatMap((p,k)=>[{id:k,k:'CLAIM',t:p.c},{id:k,k:'RECORD',t:p.r}]));MB=[];
+  MC.forEach((c,i)=>{
+    const b=el('button','mc up'),inn=el('span','in'),f=el('span','f'),bk=el('span','b','?');
+    b.type='button';f.append(el('small','',c.k),el('span','',c.t));inn.append(bk,f);b.appendChild(inn);
+    b.onclick=()=>flip(i);box.appendChild(b);MB.push(b);
+  });
+  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(PEEK_MS/1000)+' seconds.');w.id='why4';box.appendChild(w);
+  setTimeout(()=>{if(id!==drawId||over)return;MB.forEach(b=>b.classList.remove('up'));lock=false;$('#why4').textContent='Find the 4 pairs. A wrong pair costs a life.';},PEEK_MS);
+}
+function flip(i){
+  const b=MB[i];if(over||lock||b.classList.contains('up'))return;
+  b.classList.add('up');beep(300,380,.05);
+  if(first===null){first=i;return;}
+  const a=first;first=null;const A1=MC[a],B1=MC[i];
+  if(A1.id===B1.id){
+    MB[a].classList.add('ok');b.classList.add('ok');
+    const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
+    w.appendChild(el('p','',PAIRS[A1.id].why));burst(b);award();after();
   }else{
-    cb.classList.remove('sel');sel=null;hurt();
+    lock=true;hurt();
     if(lives<=0){endStage(false);return;}
-    b.classList.add('nope');const st=stamp(b,S().no,0),rs=say(b,'no','That does not prove the claim. You lose a life.');
-    setTimeout(()=>{b.classList.remove('nope');st.remove();rs.remove();},1200);
+    setTimeout(()=>{if(over)return;MB[a].classList.remove('up');b.classList.remove('up');lock=false;},900);
   }
 }
+/* ---- stage 5: letter ---- */
+function drawLetter(){
+  const box=stageBox();cur=0;
+  const m=el('div','mail'),h=el('div','mhd'),body=el('div','mbody');
+  const to=el('div');to.append(el('b','','To: '),'Mr Tunde Bakare');
+  const sub=el('div');sub.append(el('b','','Subject: '),'Your transfer TRF-8841');
+  h.append(to,sub);
+  BS=LET.map(x=>el('span','blank',x.ph));
+  const p1=el('p');p1.appendChild(BS[0]);
+  const p2=el('p');p2.append(BS[1],' ',BS[2]);
+  const p3=el('p','','Kind regards, Customer Experience Team');
+  const p4=el('p','int','Internal note to Transfers Operations:');
+  const p5=el('p');p5.appendChild(BS[3]);
+  body.append(el('p','','Dear Mr Bakare,'),p1,p2,p3,p4,p5);
+  m.append(h,body);
+  const o=el('div','opts');o.id='opts';
+  box.append(m,o);showOpts();
+}
+function showOpts(){
+  const o=$('#opts');o.textContent='';if(cur>=LET.length)return;
+  BS.forEach((s,i)=>{if(!s.classList.contains('fill'))s.classList.toggle('act',i===cur);});
+  shuffle(LET[cur].opts).forEach((op,n)=>{
+    const b=el('button','opt',op.t);b.type='button';b.style.animationDelay=(n*70)+'ms';b.onclick=()=>pickOpt(b,op);o.appendChild(b);
+  });
+}
+function pickOpt(b,op){
+  if(over||b.dataset.d)return;b.dataset.d=1;
+  if(op.ok){
+    const s=BS[cur];s.textContent=op.t;s.className='blank fill';burst(b);award();cur++;
+    if(found>=need){$('#opts').textContent='';endStage(true);}else showOpts();
+  }else{
+    b.classList.add('nope');b.appendChild(el('span','rsn no',op.w+' You lose a life.'));hurt();
+    if(lives<=0)endStage(false);
+  }
+}
+const DRAW=[drawChat,drawConsole,drawContacts,drawMemory,drawLetter];
+
+/* ---- stage flow ---- */
 function beginStage(){
-  const s=S();ri=0;found=0;rf=0;lives=LIVES;streak=0;cs=0;sel=null;over=true;playing=false;
-  need=s.rounds.reduce((a,r)=>a+rn(r),0);
-  $('#sn').textContent='Stage '+(si+1)+' of '+STAGES.length;$('#sh').textContent=s.n;$('#sstory').textContent=s.story;$('#smis').textContent=s.mis;
-  $('#mis').textContent=s.mis;$('#rows').textContent='';trail();hud();$('#st').classList.add('on');
+  const s=ST[si];found=0;lives=LIVES;streak=0;cs=0;over=true;playing=false;busy=false;lock=false;first=null;need=s.need;
+  document.body.dataset.s=si+1;
+  $('#sn').textContent='Stage '+(si+1)+' of '+ST.length;$('#sh').textContent=s.n;$('#sstory').textContent=s.story;$('#smis').textContent=s.mis;
+  $('#mis').textContent=s.mis;$('#stage').textContent='';trail();hud();$('#st').classList.add('on');
 }
-$('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;draw();run();window.scrollTo(0,0);};
-function endStage(win){
-  over=true;stop();
-  const bonus=win?lives*LIFE_BONUS:0;cs+=bonus;score+=bonus;sc[si]=cs;hud();
-  document.querySelectorAll('.ev').forEach(b=>{b.disabled=true;b.classList.remove('sel');});
-  const r=R();
-  if(!win){
-    if(r.type==='pick'){
-      document.querySelectorAll('.ev').forEach((b,i)=>{const c=r.cards[i];if(c&&c.ok&&!b.dataset.d){b.classList.add('missed');say(b,'ok','You missed: '+c.ok);}});
-    }else{
-      r.claims.forEach((c,i)=>{
-        const cb=document.querySelector('.ev[data-c="'+i+'"]');
-        if(cb&&!cb.dataset.d){cb.classList.add('missed');
-          r.evs.forEach((e,j)=>{if(e.m===i){const eb=document.querySelector('.ev[data-e="'+j+'"]');eb.classList.add('missed');say(eb,'ok','You missed: '+c.why);}});}
-      });
-    }
+$('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;DRAW[si]();run();window.scrollTo(0,0);};
+function reveal(){
+  if(si<3){
+    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');say(b,'ok','You missed: '+it.ok);}});
+  }else if(si===3){
+    const done=new Set();MB.forEach((b,i)=>{if(b.classList.contains('ok'))done.add(MC[i].id);});
+    MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('up','missed');});
+    const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
+    PAIRS.forEach((p,k)=>{if(!done.has(k))w.appendChild(el('p','','You missed: '+p.why));});
+  }else{
+    for(let i=cur;i<LET.length;i++){const o=LET[i].opts.find(x=>x.ok);BS[i].textContent=o.t;BS[i].className='blank fill missed';}
+    $('#opts').textContent='';
   }
-  $('#nxh').textContent=win?'Stage cleared!':'Out of lives';
-  $('#nxp').textContent=(win?'Nicely done. ':'You found '+found+' of '+need+'. The ones you missed are shown on the wall. ')+'You scored '+cs+' points this stage'+(bonus?' (including '+bonus+' for spare lives).':'.');
-  $('#nxb').textContent=si<STAGES.length-1?'Next stage: '+STAGES[si+1].n:'See my result';
-  setTimeout(()=>$('#nx').classList.add('on'),win?900:1500);
 }
-$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(si<STAGES.length-1){si++;beginStage();}else finish();};
+function endStage(win){
+  over=true;stop();busy=false;lock=false;
+  const bonus=win?lives*LIFE_BONUS:0;cs+=bonus;score+=bonus;sc[si]=cs;hud();
+  if(!win)reveal();
+  document.querySelectorAll('#stage button').forEach(b=>{b.disabled=true;});
+  $('#nxh').textContent=win?'Stage cleared!':'Out of lives';
+  $('#nxp').textContent=(win?'Nicely done. ':'You found '+found+' of '+need+'. The answers are now shown on screen. ')+'You scored '+cs+' points this stage'+(bonus?' (including '+bonus+' for spare lives).':'.');
+  $('#nxb').textContent=si<ST.length-1?'Next stage: '+ST[si+1].n:'See my result';
+  setTimeout(()=>$('#nx').classList.add('on'),win?900:1800);
+}
+$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(si<ST.length-1){si++;beginStage();window.scrollTo(0,0);}else finish();};
 function begin(){stop();si=0;score=0;sc=[];acc=0;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
 $('#again').onclick=begin;
 $('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
 $('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(playing&&!over)run();};
 $('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
-function rank(){return score>=2300?'Chief Investigator':score>=1700?'Sharp Eye':score>=1000?'Case Cracker':'Rookie Investigator';}
+function rank(){return score>=2900?'Chief Investigator':score>=2200?'Sharp Eye':score>=1400?'Case Cracker':'Rookie Investigator';}
 function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
   playing=false;lastSecs=secs();
-  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone2:'+EMAIL)==='1';}catch(e){}
+  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone3:'+EMAIL)==='1';}catch(e){}
   $('#ws').textContent=score;$('#wr').textContent=rank();$('#wst').textContent=ENDING;
   $('#wt').textContent='Time: '+fmt(lastSecs)+'. Stage scores: '+sc.join(', ')+'.';
   $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
   if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
-  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone2:'+EMAIL,'1');}catch(e){}}
+  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone3:'+EMAIL,'1');}catch(e){}}
   $('#win').classList.add('on');
 }
 $('#cp').onclick=async()=>{
@@ -376,7 +528,7 @@ $('#ems').onclick=()=>{
   $('#emm').textContent='';$('#em').classList.remove('on');$('#how').classList.add('on');
 };
 $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
-trail();hud();
+trail();need=ST[0].need;hud();
 </script>
 </body>
 </html>
