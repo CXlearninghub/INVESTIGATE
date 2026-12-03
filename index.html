@@ -11,16 +11,23 @@ html,body{margin:0;min-height:100%}
 body{background:radial-gradient(circle at 6% 0%,rgba(212,17,30,.22),transparent 38%),radial-gradient(circle at 100% 100%,rgba(255,255,255,.95),transparent 42%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='%23c9cdd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40v30M20 40h22l-5 7 5 7H20'/%3E%3Ccircle cx='96' cy='96' r='10'/%3E%3Cpath d='M103 103l10 10'/%3E%3Cpath d='M100 24l8 8m0-8l-8 8'/%3E%3C/g%3E%3Ccircle cx='62' cy='112' r='4' fill='%23e8a0a5'/%3E%3C/svg%3E") 0 0/140px 140px,#e9ebef;background-attachment:fixed;color:var(--ink);font:600 15px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.top{background:var(--red);border-bottom:4px solid var(--ink);padding:16px 16px 14px;position:relative;overflow:visible}
+.top{background:var(--red);border-bottom:4px solid var(--ink);padding:16px 16px 10px;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:10px;background:linear-gradient(135deg,var(--red) 50%,transparent 50%) 0 0/20px 10px,linear-gradient(225deg,var(--red) 50%,transparent 50%) 0 0/20px 10px}
 .top .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .top h1{margin:0;font:900 clamp(30px,8vw,48px)/1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink)}
 .top p{margin:0;color:#fff;flex-basis:100%;font-weight:700}
 .sticker{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:900;font-size:13px;transform:rotate(-4deg);box-shadow:0 3px 0 var(--ink)}
-.wrap{max-width:900px;margin:0 auto;padding:30px 12px 50px}
+.trail{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;padding:4px 2px 6px;margin:0;list-style:none}
+.trail li{flex:none;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:3px solid var(--ink);border-radius:99px;padding:1px 12px 1px 3px;color:#fff;font-weight:900;font-size:13px}
+.trail i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:900 12px system-ui;font-style:normal;border:2px solid var(--ink)}
+.trail li.on{background:#fff;color:var(--red)}
+.trail li.on i{background:var(--red);color:#fff}
+.trail li.done{background:var(--ink)}
+.trail li.done i{background:var(--red);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:30px 12px 60px}
 .hud{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;position:sticky;top:8px;z-index:20}
-.slots{display:flex;gap:5px}
-.slot{width:32px;height:32px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;color:var(--g2);background:var(--g1);font-size:16px;line-height:1}
+.slots{display:flex;gap:5px;flex-wrap:wrap}
+.slot{width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;color:var(--g2);background:var(--g1);font-size:15px;line-height:1}
 .slot.on{background:var(--red);color:#fff;animation:pop .35s}
 .hearts{font-size:22px;letter-spacing:2px;color:var(--red);margin-right:auto}
 .hearts .x{color:var(--g2)}
@@ -28,41 +35,46 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .pill b{font-size:16px;font-variant-numeric:tabular-nums}
 .pill.hot{background:var(--red);color:#fff}
 .hbtn{background:#fff;border:3px solid var(--ink);border-radius:99px;width:36px;height:36px;font-weight:900;padding:0}
-.tag{display:inline-block;margin:18px 0 12px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font:900 20px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--red)}
+.tag{display:inline-block;margin:18px 0 6px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font:900 19px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--red)}
 .tag span{font-size:12px;background:var(--red);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
-.board{background:radial-gradient(#b4bac6 2.4px,transparent 2.8px) 0 0/26px 26px,#e1e4ea;border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:26px 18px 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;align-items:start}
+.mis{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--red);padding:10px 14px;font-weight:800;margin:6px 0 14px}
+.mis b{background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;margin-right:8px}
+.board{background:radial-gradient(#b4bac6 2.4px,transparent 2.8px) 0 0/26px 26px,#e1e4ea;border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:26px 18px 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;align-items:start;min-height:200px}
 .rib{grid-column:1/-1;justify-self:start;background:var(--red);color:#fff;border:3px solid var(--ink);padding:2px 18px 2px 12px;font-weight:900;font-size:14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);transform:rotate(-1.5deg)}
-.ev{position:relative;display:block;width:100%;text-align:left;border:3px solid var(--ink);border-radius:10px;padding:18px 14px 12px;background-color:var(--bg,#fff);box-shadow:4px 5px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .12s,box-shadow .12s}
+.ev{position:relative;display:block;width:100%;text-align:left;border:3px solid var(--ink);border-radius:10px;padding:18px 14px 12px;background-color:var(--bg,#fff);box-shadow:4px 5px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .12s,box-shadow .12s;animation:drop .35s both}
 .ev::before{content:"";position:absolute;top:-10px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);border:3px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
-.ev:nth-of-type(4n+1){--r:-1.8deg}.ev:nth-of-type(4n+2){--r:1.3deg}.ev:nth-of-type(4n+3){--r:-.7deg}.ev:nth-of-type(4n){--r:2deg}
+.ev:nth-child(4n+1){--r:-1.8deg}.ev:nth-child(4n+2){--r:1.3deg}.ev:nth-child(4n+3){--r:-.7deg}.ev:nth-child(4n){--r:2deg}
 .ev:hover:not(:disabled){transform:rotate(0) translateY(-5px) scale(1.03);box-shadow:6px 9px 0 var(--ink)}
 .ev:active:not(:disabled){transform:rotate(0) translateY(2px);box-shadow:2px 2px 0 var(--ink)}
 .ev:disabled{cursor:default}
+.ev.sel{outline:4px solid var(--red);outline-offset:3px;transform:rotate(0) translateY(-4px)}
 .lab{display:block;font-weight:900;font-size:12px;color:var(--red);margin-bottom:4px}
 .txt{display:block}
 .wide{grid-column:span 2}
 .paper{padding-left:46px;background-image:linear-gradient(90deg,transparent 32px,#f19aa0 32px 34px,transparent 34px),repeating-linear-gradient(transparent 0 25px,#dfe3ea 25px 26px)}
-.slip{font-family:"Courier New",monospace;border-style:solid solid dashed solid;font-weight:700}
+.slip{font-family:"Courier New",monospace;border-bottom-style:dashed;font-weight:700}
 .slip .lab{font-family:"Trebuchet MS",sans-serif;color:var(--ink)}
-.note{--bg:var(--nb,#fff)}
-.note:nth-of-type(3n+1){--nb:#ffd9dc}.note:nth-of-type(3n+2){--nb:#fff}.note:nth-of-type(3n){--nb:#e4e6ea}
+.note{--bg:#fff}
+.note:nth-child(3n+1){--bg:#ffd9dc}.note:nth-child(3n){--bg:#e4e6ea}
 .note::after{content:"";position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;background:linear-gradient(135deg,transparent 50%,var(--ink) 50%);border-radius:0 0 7px 0}
 .ev.found{--bg:var(--redsoft);border-color:var(--red);box-shadow:4px 5px 0 var(--red)}
 .ev.nope{--bg:#e4e6ea;color:var(--g3);border-color:var(--g3);box-shadow:4px 5px 0 var(--g2)}
 .ev.missed{border-style:dashed;border-color:var(--red)}
-.stamp{position:absolute;right:-8px;top:-18px;z-index:3;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.95);border-radius:6px;padding:0 8px;font:900 15px/1.5 "Arial Black",system-ui,sans-serif;transform:rotate(10deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}
-.stamp.no{border-color:var(--g3);color:var(--g3);font-size:13px;transform:rotate(-6deg)}
+.stamp{position:absolute;right:-8px;top:-18px;z-index:3;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.95);border-radius:6px;padding:0 8px;font:900 14px/1.5 "Arial Black",system-ui,sans-serif;transform:rotate(10deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;white-space:nowrap}
+.stamp.no{border-color:var(--g3);color:var(--g3);font-size:12px;transform:rotate(-6deg)}
 .rsn{display:block;margin-top:8px;padding-top:6px;border-top:2px dashed var(--red);color:var(--red);font:800 13px/1.35 "Trebuchet MS",system-ui,sans-serif}
 .rsn.no{color:var(--g3);border-color:var(--g3)}
 .shake{animation:shake .35s}
+#pn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 18px;font-weight:800;z-index:60;display:none;max-width:92vw;text-align:center}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(var(--r,0deg))}}
 @keyframes slam{0%{transform:rotate(10deg) scale(3.2);opacity:0}60%{transform:rotate(10deg) scale(.9);opacity:1}100%{transform:rotate(10deg) scale(1);opacity:1}}
 @keyframes pop{50%{transform:scale(1.4)}}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
-.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.72);z-index:100;padding:14px}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.76);z-index:100;padding:14px}
 .ov.on{display:flex}
-.card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:470px;width:100%;max-height:92vh;overflow:auto}
 .card h2{margin:0 0 6px;font:900 26px/1.1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif}
 .card p{margin:6px 0 10px;color:#4a5160}
 .card input{width:100%;padding:11px 12px;border:3px solid var(--ink);border-radius:12px;font:inherit;margin-top:6px}
@@ -74,17 +86,22 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 .btn.alt{background:#fff;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.snum{display:inline-block;font:900 15px "Arial Black",system-ui,sans-serif;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;transform:rotate(-2deg)}
+.sname{font:900 52px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:10px 0 4px}
+.qt{background:var(--g1);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;color:var(--ink)!important}
 .big{font:900 54px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:6px 0}
 .rank{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-weight:900;transform:rotate(-2deg)}
-@media (max-width:560px){.board{grid-template-columns:1fr;padding:24px 14px}.wide{grid-column:auto}}
-@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf{animation:none}.ev{transition:none}}
+.bigstamp{display:block;width:fit-content;margin:2px auto 8px;border:5px solid var(--red);color:var(--red);font:900 26px "Arial Black",system-ui,sans-serif;padding:3px 14px;transform:rotate(-6deg);animation:slam2 .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam2{from{transform:rotate(-6deg) scale(2.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+@media (max-width:560px){.board{grid-template-columns:1fr;padding:24px 14px}.wide{grid-column:auto}.sname{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf,.ev,.bigstamp{animation:none}.ev{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>Red Flag Hunt</h1><span class="sticker">Case File 04</span><p>Don’t assume. Investigate.</p></div></header>
+<header class="top"><div class="in"><h1>Red Flag Hunt</h1><span class="sticker">Case File 04</span><p>Don’t assume. Investigate.</p><ol class="trail" id="trail"></ol></div></header>
 <main class="wrap">
   <div class="hud">
-    <div class="slots" id="slots" aria-label="Flags found"></div>
+    <div class="slots" id="slots" aria-label="Progress this stage"></div>
     <div class="hearts" id="hearts" aria-label="Lives left"></div>
     <span class="pill">Score <b id="sc">0</b></span>
     <span class="pill" id="stk">Streak 0</span>
@@ -92,82 +109,119 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <button class="hbtn" id="snd" aria-label="Sound on or off">&#9835;</button>
     <button class="hbtn" id="hq" aria-label="How to play">?</button>
   </div>
-  <div class="tag"><span id="ct"></span><span id="cref"></span></div>
+  <div class="tag">Case CX-20418: The double debit<span>Mrs Adaeze Obi, Ikeja branch</span></div>
+  <div class="mis"><b>Mission</b><span id="mis">Open the case to begin.</span></div>
   <div class="board" id="rows"></div>
 </main>
+<div id="pn" role="status"></div>
 
 <div id="em" class="ov on"><div class="card"><h2>Ready to hunt?</h2><p>Enter your UBA email to start. Your email and score are shared with the programme organisers.</p><input id="emi" type="email" inputmode="email" autocomplete="email" aria-label="Your email"><p id="emm"></p><div class="acts"><button class="btn" id="ems">Let’s go</button></div></div></div>
 
 <div id="how" class="ov"><div class="card"><h2>How to play</h2>
 <ul class="steps">
-<li><i>1</i><span><b>Read the evidence wall.</b>Each ticket is a customer complaint, with its transaction slips and case notes pinned up.</span></li>
-<li><i>2</i><span><b>Spot what doesn’t add up.</b>A red flag is a mismatch, a missing step, or a note that assumes instead of checks.</span></li>
-<li><i>3</i><span><b>Slam the stamp.</b>Tap a card to stamp it. Each ticket hides 5 red flags and you have 3 lives. A wrong stamp costs a life.</span></li>
+<li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Verify, Engage, Compare and Recommend.</span></li>
+<li><i>2</i><span><b>Every stage has a mission.</b>Tap the right cards to stamp them. Each stage plays a little differently.</span></li>
+<li><i>3</i><span><b>Three lives per stage.</b>A wrong tap costs a life. Streaks and spare lives earn bonus points.</span></li>
 </ul>
-<p>Each flag is worth 100 points. Catch them back to back for a streak bonus.</p>
-<div class="acts"><button class="btn" id="hgo">Start hunting</button></div></div></div>
+<div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
 
-<div id="nx" class="ov"><div class="card"><h2 id="nxh"></h2><p id="nxp"></p><div class="acts"><button class="btn" id="nxb">Next ticket</button></div></div></div>
+<div id="st" class="ov"><div class="card"><span class="snum" id="sn"></span><div class="sname" id="sh"></div><p class="qt" id="sstory"></p><p><b>Mission:</b> <span id="smis"></span></p><div class="acts"><button class="btn" id="sgo">Start stage</button></div></div></div>
 
-<div id="win" class="ov"><div class="card"><h2>Hunt complete</h2><div class="big" id="ws"></div><span class="rank" id="wr"></span><p id="wt"></p><p id="smsg"></p>
-<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div>
-<p><b>Remember the five steps:</b> Review, Verify, Engage, Compare, Recommend.</p></div></div>
+<div id="nx" class="ov"><div class="card"><h2 id="nxh"></h2><p id="nxp"></p><div class="acts"><button class="btn" id="nxb">Next stage</button></div></div></div>
+
+<div id="win" class="ov"><div class="card"><span class="bigstamp">CASE CLOSED</span><div class="big" id="ws"></div><span class="rank" id="wr"></span><p id="wst"></p><p id="wt"></p><p id="smsg"></p>
+<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div></div></div>
 
 <script>
 /* ===== ORGANISER SETTINGS ===== */
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
-const LIVES=3, BASE=100, STREAK_BONUS=25;
+const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=50;
 /* ================================ */
 
-/* Row: [section, label, text, reason]. A row with a reason is a red flag. */
-const CASES=[
-{ref:'CX-20418',name:'Double debit',rows:[
- ['Complaint','Date received','12 March 2026'],
- ['Complaint','Customer says','“I was debited ₦45,000 twice for one POS purchase on 10 March.”'],
- ['Transactions','Txn 1','10 Mar, 14:02. POS debit ₦45,000. Approved.'],
- ['Transactions','Txn 2','10 Mar, 14:03. POS debit ₦54,000. Approved.','The amount does not match the ₦45,000 the customer reported. It needs checking, not assuming.'],
- ['Transactions','Txn 3','11 Mar, 09:15. Reversal ₦45,000. Pending.'],
- ['Case notes','Branch note','“Customer is clearly mistaken. No need to check the records.”','An assumption. The records must be checked first.'],
- ['Case notes','Log entry','Case opened 9 March 2026.','The case was opened before the complaint was received on 12 March.'],
- ['Case notes','Evidence','Customer statement only. No POS slip requested.','Supporting evidence was not requested or verified.'],
- ['Case notes','Status','Resolved. Customer not contacted.','The customer was not engaged or updated.'],
- ['Case notes','Resolution','Refund of ₦45,000 to follow once verified.']
-]},
-{ref:'CX-20533',name:'Wrong transfer',rows:[
- ['Complaint','Date received','18 March 2026'],
- ['Complaint','Customer says','“I sent ₦120,000 to the wrong account number on 17 March.”'],
- ['Transactions','Transfer','17 Mar, 16:40. ₦120,000 to account 0123456789. Successful.'],
- ['Transactions','Alert','SMS alert sent to the registered number at 16:41.'],
- ['Transactions','Recipient','Account 0123456780 flagged for review.','The account number differs from the one in the transfer (0123456789).'],
- ['Case notes','Follow-up 1','Recipient bank contacted on 16 March.','Dated before the transfer took place on 17 March.'],
- ['Case notes','Branch note','“Probably fraud. The customer is lying.”','An assumption with no evidence behind it.'],
- ['Case notes','Follow-up 2','No update given to the customer for 3 weeks.','The customer was not kept informed.'],
- ['Case notes','Evidence','Transfer receipt not attached. File marked complete.','The file is marked complete without the key evidence.'],
- ['Case notes','Next step','Request recall through the recipient bank.']
-]},
-{ref:'CX-20671',name:'Cash not dispensed',rows:[
- ['Complaint','Date received','2 April 2026'],
- ['Complaint','Customer says','“The ATM did not dispense ₦20,000 on 1 April, but my account was debited.”'],
- ['Transactions','Withdrawal','1 Apr, 11:20. ₦20,000 at Terminal 0832. Debited.'],
- ['Transactions','ATM journal','Checked Terminal 0457. Cash dispensed successfully.','Wrong terminal. The customer used Terminal 0832.'],
- ['Transactions','Cash count','Not compared with the dispense record. Case closed.','The comparison step was skipped before closing the case.'],
- ['Case notes','Pattern','Same issue reported by 6 customers at Terminal 0832. Treated as an isolated case.','Six similar reports show a pattern, not an isolated case.'],
- ['Case notes','SLA clock','Started 9 April 2026.','The clock should start on the day the complaint was received, 2 April.'],
- ['Case notes','Customer contact','Called twice. No call record kept.','Engagement was not recorded, so it cannot be verified.'],
- ['Case notes','Resolution','Refund of ₦20,000 pending verification.']
-]}];
-const NEED=5;
+/* Card helper: kind, label, text, reason if correct, note if wrong, wide */
+const P=(k,l,t,ok,w,wide)=>({k,l,t,ok,w,wide});
+const STAGES=[
+{n:'Review',ok:'RED FLAG',no:'CHECKS OUT',
+ story:'Mrs Adaeze Obi walked into the Ikeja branch upset. She says she was charged twice for one purchase. The intake officer filed her complaint. Before you trust that file, read it closely.',
+ mis:'Find the 4 red flags in how the complaint was recorded.',
+ rounds:[{mis:'Find the 4 red flags in how the complaint was recorded.',need:4,type:'pick',cards:[
+  P('paper','Received','12 March 2026, Ikeja branch walk-in. Customer ID checked.'),
+  P('paper','Customer says','“I was debited ₦45,000 twice for one POS purchase at Fresh Mart on 10 March.”',0,0,1),
+  P('slip','File summary','Amount in dispute: ₦54,000.','The customer reported ₦45,000. The file records a different amount.'),
+  P('slip','Log entry','Case opened 9 March 2026.','The case was opened before the complaint was received on 12 March.'),
+  P('note','Branch note','“Customer is clearly mistaken. No need to check the records.”','An assumption. The records must be checked before any conclusion.'),
+  P('note','Follow-up','Customer not contacted since the case was logged.','The customer was not engaged or kept informed.'),
+  P('slip','Account','Savings account ending 4417. Card active.'),
+  P('note','Priority','Standard. Response due within the service timeline.')
+ ]}]},
+{n:'Verify',ok:'EVIDENCE',no:'NOT RELEVANT',
+ story:'The file is a mess, so you start again from the facts. Mrs Obi’s account statement is open on your screen. Some entries look alike, but only some belong to her complaint.',
+ mis:'Tap the 3 statement entries that matter to her complaint.',
+ rounds:[{mis:'Tap the 3 statement entries that matter to her complaint.',need:3,type:'pick',cards:[
+  P('slip','8 Mar, 17:40','POS. Greenline Fuel. ₦45,000.',0,'Same amount, but a different merchant on a different day. It is not part of this complaint.'),
+  P('slip','9 Mar, 08:15','Airtime purchase. ₦3,200.',0,'Unrelated to the complaint.'),
+  P('slip','10 Mar, 11:05','Transfer to K. Bello. ₦12,500.',0,'Unrelated to the complaint.'),
+  P('slip','10 Mar, 14:02','POS. Fresh Mart, Terminal 7731. ₦45,000.','The first debit for the purchase.'),
+  P('slip','10 Mar, 14:03','POS. Fresh Mart, Terminal 7731. ₦45,000.','A second debit one minute later, same terminal and amount.'),
+  P('slip','10 Mar, 19:30','ATM withdrawal. ₦10,000.',0,'Unrelated to the complaint.'),
+  P('slip','11 Mar, 09:15','Reversal. ₦45,000. Status: Pending.','A reversal was raised, but the money has not been credited.'),
+  P('slip','11 Mar, 10:02','SMS alert fee. ₦4.',0,'A routine fee. Unrelated to the complaint.')
+ ]}]},
+{n:'Engage',ok:'CONTACT',no:'WRONG CALL',
+ story:'The statement shows two debits and a pending reversal. But the branch cannot see how the POS posted them, or what the shop’s terminal recorded. You need other teams.',
+ mis:'Pick the 3 right people to contact.',
+ rounds:[{mis:'Pick the 3 right people to contact.',need:3,type:'pick',cards:[
+  P('note','Card Operations','Confirm how the second POS debit posted and chase the pending reversal.','They own POS posting and reversals.'),
+  P('note','Marketing','Ask for the latest campaign calendar.',0,'Nothing to do with a POS debit.'),
+  P('note','POS Merchant Support','Request the Terminal 7731 log and the Fresh Mart receipt.','The merchant record shows whether it was one sale or two.'),
+  P('note','Fraud Desk','Report this as suspected fraud.',0,'Nothing points to fraud yet. Escalating this way assumes the worst before the facts are in.'),
+  P('note','Mrs Obi','Confirm her details and tell her what happens next.','The customer must be engaged and kept informed.'),
+  P('note','HR Payroll','Check staff salary records.',0,'Unrelated to the complaint.')
+ ]}]},
+{n:'Compare',ok:'MATCH',no:'NO MATCH',
+ story:'The replies are in. Card Operations and merchant support have sent their records. Now you check what Mrs Obi told you against what the evidence says.',
+ mis:'Tap a claim, then tap the evidence that proves it.',
+ rounds:[{mis:'Tap a claim, then tap the evidence that proves it.',type:'match',
+  claims:[
+   {t:'“I was debited twice on 10 March.”',why:'Two ₦45,000 debits, one minute apart, on the same terminal.'},
+   {t:'“It was only one purchase.”',why:'The merchant receipt shows a single ₦45,000 sale.'},
+   {t:'“The money has not come back.”',why:'The ₦45,000 reversal is still pending and has not been credited.'}],
+  evs:[
+   {t:'Fresh Mart receipt: one sale of ₦45,000.',m:1},
+   {t:'Card status: active and in good standing.',m:-1},
+   {t:'Reversal of ₦45,000 raised 11 March. Status: pending.',m:2},
+   {t:'Two ₦45,000 POS debits at 14:02 and 14:03, Terminal 7731.',m:0}]}]},
+{n:'Recommend',ok:'BEST CALL',no:'WEAK CALL',
+ story:'You have the full picture: a duplicate POS debit and a reversal that never landed. Now you decide what happens next, for Mrs Obi and for everyone after her.',
+ mis:'Make 2 calls. First, the fix for Mrs Obi.',
+ rounds:[
+ {mis:'Call 1 of 2: what do you recommend for Mrs Obi?',need:1,type:'pick',cards:[
+  P('paper','Option A','Reject the complaint. The customer is mistaken.',0,'The records show otherwise. That is an assumption.',1),
+  P('paper','Option B','Complete the pending ₦45,000 reversal, confirm the credit with Card Operations, and update Mrs Obi.','It fixes her problem and keeps her informed.',0,1),
+  P('paper','Option C','Ask Mrs Obi to return with more receipts before doing anything.',0,'The evidence is already on file. This only delays the fix.',1),
+  P('paper','Option D','Refund ₦45,000 from branch petty cash and close the file.',0,'This bypasses the process and leaves the real reversal unresolved.',1)]},
+ {mis:'Call 2 of 2: how do you stop this happening again?',need:1,type:'pick',cards:[
+  P('paper','Option A','Remind customers to keep their receipts.',0,'This puts the burden on customers and fixes nothing.',1),
+  P('paper','Option B','Report the duplicate posting on Terminal 7731 to Card Operations for a root-cause review.','Repeat issues are fixed at the root, not case by case.',0,1),
+  P('paper','Option C','Do nothing. It was a one-off.',0,'A duplicate posting can happen again without a root-cause check.',1),
+  P('paper','Option D','Tell Fresh Mart to stop using POS terminals.',0,'That is not our call, and it does not address the posting fault.',1)]}
+ ]}
+];
+const ENDING='Mrs Obi’s ₦45,000 is credited and she gets a call from you. Terminal 7731 goes to Card Operations for a root-cause review. First time right.';
+
 const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let ci=0,found=0,lives=LIVES,streak=0,cs=0,score=0,scores=[],over=false,started=false,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0;
+const S=()=>STAGES[si],R=()=>STAGES[si].rounds[ri],rn=r=>r.need||r.claims.length;
+let si=0,ri=0,found=0,rf=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,sel=null,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
 try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
 $('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const secs=()=>Math.floor((acc+(t0?Date.now()-t0:0))/1000);
 function run(){if(t0)return;t0=Date.now();tick=setInterval(()=>{$('#tm').textContent=fmt(secs());},500);}
 function stop(){if(!t0)return;acc+=Date.now()-t0;t0=0;clearInterval(tick);$('#tm').textContent=fmt(secs());}
+function toast(m){const p=$('#pn');p.textContent=m;p.style.display='block';clearTimeout(pt);pt=setTimeout(()=>{p.style.display='none';},1600);}
 
 function beep(f1,f2,d,type){
   if(!SND)return;
@@ -185,79 +239,121 @@ function burst(el){
     document.body.appendChild(s);setTimeout(()=>s.remove(),800);
   }
 }
+function trail(){
+  const t=$('#trail');t.textContent='';
+  STAGES.forEach((s,i)=>{const li=document.createElement('li'),n=document.createElement('i');
+    li.className=i<si?'done':i===si?'on':'';n.textContent=i<si?'\u2713':i+1;li.append(n,s.n);t.appendChild(li);});
+}
 function hud(){
   const sl=$('#slots');sl.textContent='';
-  for(let i=0;i<NEED;i++){const s=document.createElement('span');s.className='slot'+(i<found?' on':'');s.textContent='\u2691';sl.appendChild(s);}
+  for(let i=0;i<need;i++){const s=document.createElement('span');s.className='slot'+(i<found?' on':'');s.textContent='\u2691';sl.appendChild(s);}
   const h=$('#hearts');h.textContent='';
   for(let i=0;i<LIVES;i++){const s=document.createElement('span');s.textContent='\u2665';if(i>=lives)s.className='x';h.appendChild(s);}
   $('#sc').textContent=score;
   const k=$('#stk');k.textContent='Streak '+streak;k.className='pill'+(streak>=2?' hot':'');
 }
-function render(){
-  const c=CASES[ci];found=0;lives=LIVES;streak=0;cs=0;over=false;
-  $('#ct').textContent='Ticket '+(ci+1)+' of '+CASES.length+': '+c.name;$('#cref').textContent=c.ref;
-  const box=$('#rows');box.textContent='';let last='';
-  c.rows.forEach((r,i)=>{
-    if(r[0]!==last){const h=document.createElement('div');h.className='rib';h.textContent=r[0];box.appendChild(h);last=r[0];}
-    const b=document.createElement('button'),l=document.createElement('span'),t=document.createElement('span');
-    const k=r[0]==='Complaint'?'paper':r[0]==='Transactions'?'slip':'note';
-    b.type='button';b.className='ev '+k+(r[1]==='Customer says'?' wide':'');
-    l.className='lab';l.textContent=r[1];t.className='txt';t.textContent=r[2];
-    b.append(l,t);box.appendChild(b);b.onclick=()=>tap(i,b);
-  });
-  hud();
+function mk(k,l,t,wide){
+  const b=document.createElement('button'),a=document.createElement('span'),d=document.createElement('span');
+  b.type='button';b.className='ev '+k+(wide?' wide':'');a.className='lab';a.textContent=l;d.className='txt';d.textContent=t;b.append(a,d);return b;
 }
-function say(b,cls,txt){const d=document.createElement('span');d.className='rsn '+cls;d.textContent=txt;b.appendChild(d);}
-function stamp(b,ok){const s=document.createElement('span');s.className='stamp'+(ok?'':' no');s.textContent=ok?'RED FLAG':'CHECKS OUT';b.appendChild(s);}
-function tap(i,b){
-  if(over||b.dataset.d)return;b.dataset.d=1;
-  const r=CASES[ci].rows[i];
-  if(r[3]){
-    found++;streak++;const pts=BASE+STREAK_BONUS*(streak-1);cs+=pts;score+=pts;
-    b.classList.add('found');stamp(b,true);say(b,'ok','Why: '+r[3]);burst(b);
-    beep(160,60,.16);setTimeout(()=>beep(520,900,.14),90);if(navigator.vibrate)navigator.vibrate(30);
-    hud();if(found===NEED)endCase(true);
+function rib(box,t){const r=document.createElement('div');r.className='rib';r.textContent=t;box.appendChild(r);}
+function draw(){
+  const r=R(),box=$('#rows');box.textContent='';sel=null;$('#mis').textContent=r.mis;
+  if(r.type==='pick'){
+    r.cards.forEach((c,i)=>{const b=mk(c.k,c.l,c.t,c.wide);b.style.animationDelay=(i*60)+'ms';b.onclick=()=>tapPick(i,b);box.appendChild(b);});
   }else{
-    lives--;streak=0;b.classList.add('nope');stamp(b,false);say(b,'no','This line checks out. You lose a life.');
-    if(!still){const f=$('#rows');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
-    beep(220,70,.28,'sawtooth');if(navigator.vibrate)navigator.vibrate([40,40,40]);
-    hud();if(lives<=0)endCase(false);
+    rib(box,'Mrs Obi’s claims');
+    r.claims.forEach((c,i)=>{const b=mk('note','Claim '+(i+1),c.t,0);b.dataset.c=i;b.onclick=()=>tapClaim(i,b);box.appendChild(b);});
+    rib(box,'Evidence on file');
+    r.evs.forEach((e,j)=>{const b=mk('slip','Evidence',e.t,0);b.dataset.e=j;b.onclick=()=>tapEv(j,b);box.appendChild(b);});
   }
 }
-function endCase(win){
-  over=true;stop();scores[ci]=cs;
-  document.querySelectorAll('.ev').forEach((b,n)=>{
-    b.disabled=true;
-  });
+function say(b,cls,txt){const d=document.createElement('span');d.className='rsn '+cls;d.textContent=txt;b.appendChild(d);return d;}
+function stamp(b,txt,ok){const s=document.createElement('span');s.className='stamp'+(ok?'':' no');s.textContent=txt;b.appendChild(s);return s;}
+function award(){
+  found++;rf++;streak++;const p=BASE+STREAK_BONUS*(streak-1);cs+=p;score+=p;
+  beep(160,60,.16);setTimeout(()=>beep(520,900,.14),90);if(navigator.vibrate)navigator.vibrate(30);hud();
+}
+function hurt(){
+  lives--;streak=0;
+  if(!still){const f=$('#rows');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
+  beep(220,70,.28,'sawtooth');if(navigator.vibrate)navigator.vibrate([40,40,40]);hud();
+}
+function after(){
+  if(found>=need)endStage(true);
+  else if(rf>=rn(R())){rf=0;ri++;setTimeout(()=>{if(!over)draw();},900);}
+}
+function tapPick(i,b){
+  if(over||b.dataset.d)return;b.dataset.d=1;
+  const c=R().cards[i],s=S();
+  if(c.ok){b.classList.add('found');stamp(b,s.ok,1);say(b,'ok','Why: '+c.ok);burst(b);award();after();}
+  else{b.classList.add('nope');stamp(b,s.no,0);say(b,'no',(c.w||'This one checks out.')+' You lose a life.');hurt();if(lives<=0)endStage(false);}
+}
+function tapClaim(i,b){
+  if(over||b.dataset.d)return;
+  document.querySelectorAll('.ev.sel').forEach(x=>x.classList.remove('sel'));
+  sel=i;b.classList.add('sel');toast('Now tap the evidence that proves it.');
+}
+function tapEv(j,b){
+  if(over||b.dataset.d)return;
+  if(sel===null){toast('Tap a claim first.');return;}
+  const e=R().evs[j],cb=document.querySelector('.ev[data-c="'+sel+'"]');
+  if(e.m===sel){
+    cb.dataset.d=1;cb.classList.remove('sel');cb.classList.add('found');stamp(cb,S().ok,1);
+    b.dataset.d=1;b.classList.add('found');stamp(b,S().ok,1);say(b,'ok','Why: '+R().claims[sel].why);burst(b);
+    sel=null;award();after();
+  }else{
+    cb.classList.remove('sel');sel=null;hurt();
+    if(lives<=0){endStage(false);return;}
+    b.classList.add('nope');const st=stamp(b,S().no,0),rs=say(b,'no','That does not prove the claim. You lose a life.');
+    setTimeout(()=>{b.classList.remove('nope');st.remove();rs.remove();},1200);
+  }
+}
+function beginStage(){
+  const s=S();ri=0;found=0;rf=0;lives=LIVES;streak=0;cs=0;sel=null;over=true;playing=false;
+  need=s.rounds.reduce((a,r)=>a+rn(r),0);
+  $('#sn').textContent='Stage '+(si+1)+' of '+STAGES.length;$('#sh').textContent=s.n;$('#sstory').textContent=s.story;$('#smis').textContent=s.mis;
+  $('#mis').textContent=s.mis;$('#rows').textContent='';trail();hud();$('#st').classList.add('on');
+}
+$('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;draw();run();window.scrollTo(0,0);};
+function endStage(win){
+  over=true;stop();
+  const bonus=win?lives*LIFE_BONUS:0;cs+=bonus;score+=bonus;sc[si]=cs;hud();
+  document.querySelectorAll('.ev').forEach(b=>{b.disabled=true;b.classList.remove('sel');});
+  const r=R();
   if(!win){
-    const rows=CASES[ci].rows;
-    document.querySelectorAll('.ev').forEach((b,n)=>{
-      const r=rows[n];
-      if(r[3]&&!b.dataset.d){b.classList.add('missed');say(b,'ok','You missed: '+r[3]);}
-    });
+    if(r.type==='pick'){
+      document.querySelectorAll('.ev').forEach((b,i)=>{const c=r.cards[i];if(c&&c.ok&&!b.dataset.d){b.classList.add('missed');say(b,'ok','You missed: '+c.ok);}});
+    }else{
+      r.claims.forEach((c,i)=>{
+        const cb=document.querySelector('.ev[data-c="'+i+'"]');
+        if(cb&&!cb.dataset.d){cb.classList.add('missed');
+          r.evs.forEach((e,j)=>{if(e.m===i){const eb=document.querySelector('.ev[data-e="'+j+'"]');eb.classList.add('missed');say(eb,'ok','You missed: '+c.why);}});}
+      });
+    }
   }
-  $('#nxh').textContent=win?'Case cleared!':'Out of lives';
-  $('#nxp').textContent=(win?'All 5 red flags found. ':found+' of 5 red flags found. The ones you missed are shown on the wall. ')+'You scored '+cs+' points on this ticket.';
-  $('#nxb').textContent=ci<CASES.length-1?'Next ticket':'See my score';
-  setTimeout(()=>$('#nx').classList.add('on'),win?900:1400);
+  $('#nxh').textContent=win?'Stage cleared!':'Out of lives';
+  $('#nxp').textContent=(win?'Nicely done. ':'You found '+found+' of '+need+'. The ones you missed are shown on the wall. ')+'You scored '+cs+' points this stage'+(bonus?' (including '+bonus+' for spare lives).':'.');
+  $('#nxb').textContent=si<STAGES.length-1?'Next stage: '+STAGES[si+1].n:'See my result';
+  setTimeout(()=>$('#nx').classList.add('on'),win?900:1500);
 }
-$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(ci<CASES.length-1){ci++;render();window.scrollTo(0,0);run();}else finish();};
-function begin(){stop();ci=0;score=0;scores=[];acc=0;$('#tm').textContent='0:00';$('#nx').classList.remove('on');$('#win').classList.remove('on');render();window.scrollTo(0,0);run();}
+$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(si<STAGES.length-1){si++;beginStage();}else finish();};
+function begin(){stop();si=0;score=0;sc=[];acc=0;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
 $('#again').onclick=begin;
 $('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
-$('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(!over)run();};
+$('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(playing&&!over)run();};
 $('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
-function rank(){return score>=1800?'Chief Investigator':score>=1200?'Sharp Eye':score>=600?'Case Cracker':'Rookie Investigator';}
+function rank(){return score>=2300?'Chief Investigator':score>=1700?'Sharp Eye':score>=1000?'Case Cracker':'Rookie Investigator';}
 function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
-  lastSecs=secs();
-  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone:'+EMAIL)==='1';}catch(e){}
-  $('#ws').textContent=score;$('#wr').textContent=rank();
-  $('#wt').textContent='Time: '+fmt(lastSecs)+'. Ticket scores: '+scores.join(', ')+'.';
+  playing=false;lastSecs=secs();
+  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone2:'+EMAIL)==='1';}catch(e){}
+  $('#ws').textContent=score;$('#wr').textContent=rank();$('#wst').textContent=ENDING;
+  $('#wt').textContent='Time: '+fmt(lastSecs)+'. Stage scores: '+sc.join(', ')+'.';
   $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
   if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
-  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone:'+EMAIL,'1');}catch(e){}}
+  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone2:'+EMAIL,'1');}catch(e){}}
   $('#win').classList.add('on');
 }
 $('#cp').onclick=async()=>{
@@ -280,7 +376,7 @@ $('#ems').onclick=()=>{
   $('#emm').textContent='';$('#em').classList.remove('on');$('#how').classList.add('on');
 };
 $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
-render();
+trail();hud();
 </script>
 </body>
 </html>
