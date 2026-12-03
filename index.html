@@ -3,100 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Red Flag Audit</title>
+<title>Red Flag Hunt</title>
 <style>
-:root{--red:#d0101c;--redsoft:#fde8ea;--ink:#1d2330;--mut:#667085;--line:#e3e6ec;--bg:#f2f4f7;--card:#fff;--ok:#12805c;--oksoft:#e3f5ee;--amb:#b45309;--ambsoft:#fff4e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--red:#d4111e;--redsoft:#ffe3e5;--ink:#22262f;--g1:#eceef1;--g2:#d3d7de;--g3:#7d8596;--w:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.top{background:var(--red);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
-.top h1{margin:0;font:700 21px/1.2 Georgia,"Times New Roman",serif}
-.top span{opacity:.9;font-size:13px}
-.shell{display:grid;grid-template-columns:230px 1fr;gap:16px;max-width:1000px;margin:16px auto;padding:0 14px}
-.queue h2{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600}
-.tk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;color:var(--ink)}
-.tk b{display:block;font-size:14px}
-.tk small{color:var(--mut)}
-.tk.cur{border-left-color:var(--red);box-shadow:0 2px 10px rgba(16,24,40,.08)}
-.tk.fin{border-left-color:var(--ok)}
-.tk:disabled{opacity:.55;cursor:default}
-.main{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.head h2{margin:0;font:700 19px/1.2 Georgia,serif;margin-right:auto}
-.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--redsoft);color:var(--red)}
-.chip.t{background:#eef1f6;color:var(--ink);font-variant-numeric:tabular-nums}
-.timer{height:6px;background:var(--line)}
-.timer i{display:block;height:100%;width:100%;background:var(--red);transition:width .25s linear}
-.brief{padding:12px 16px;color:var(--mut);background:#fafbfc;border-bottom:1px solid var(--line);font-size:14px}
-.sec{padding:12px 16px 4px;font-size:12px;font-weight:700;color:var(--mut)}
-.line{display:grid;grid-template-columns:140px 1fr 28px;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 16px;color:var(--ink)}
-.line .l{font-weight:600;font-size:13px;color:var(--mut)}
-.line .f{font-size:18px;line-height:1;color:transparent;text-align:center}
-.line:hover:not(:disabled){background:#f7f8fa}
-.line.on{background:var(--redsoft)}
-.line.on .f{color:var(--red)}
+body{background:var(--g1) radial-gradient(var(--g2) 1.6px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:600 15px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.top{background:var(--red);border-bottom:4px solid var(--ink);padding:16px 16px 14px;position:relative;overflow:hidden}
+.top .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.top h1{margin:0;font:900 clamp(30px,8vw,48px)/1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);letter-spacing:-.01em}
+.top p{margin:0;color:#fff;flex-basis:100%;font-weight:700}
+.sticker{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:900;font-size:13px;transform:rotate(-4deg);box-shadow:0 3px 0 var(--ink)}
+.top svg{position:absolute;right:-18px;top:-14px;width:120px;height:120px;opacity:.22;transform:rotate(14deg)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 50px}
+.hud{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;position:sticky;top:8px;z-index:20}
+.slots{display:flex;gap:5px}
+.slot{width:32px;height:32px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;color:var(--g2);background:var(--g1);font-size:16px;line-height:1}
+.slot.on{background:var(--red);color:#fff;animation:pop .35s}
+.hearts{font-size:22px;letter-spacing:2px;color:var(--red);margin-right:auto}
+.hearts .x{color:var(--g2)}
+.pill{background:var(--g1);border:3px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.pill b{font-size:16px;font-variant-numeric:tabular-nums}
+.pill.hot{background:var(--red);color:#fff}
+.hbtn{background:#fff;border:3px solid var(--ink);border-radius:99px;width:36px;height:36px;font-weight:900;padding:0}
+.file{margin-top:14px}
+.file h2{margin:0 0 4px;font:900 22px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif}
+.file .ref{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;margin-left:6px;vertical-align:middle}
+.sec{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:1px 10px;font-weight:900;font-size:13px;margin:14px 0 2px;transform:rotate(-1.5deg)}
+.item{margin:10px 0}
+.line{position:relative;display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:11px 12px;transition:transform .08s,box-shadow .08s}
+.line:hover:not(:disabled){background:#fafafb}
+.line:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.line .l{flex:none;min-width:92px;background:var(--g1);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-weight:900;font-size:12px;text-align:center}
+.line .t{flex:1;padding-right:6px}
+.line.found{background:var(--redsoft);border-color:var(--red);box-shadow:0 5px 0 var(--red);transform:none;padding-right:120px}
+.line.nope{background:var(--g1);color:var(--g3);box-shadow:0 5px 0 var(--g2);border-color:var(--g3);padding-right:120px}
+.line.missed{background:#fff;border-style:dashed;border-color:var(--red);box-shadow:0 5px 0 var(--redsoft)}
 .line:disabled{cursor:default}
-.line.hit{background:var(--oksoft)}.line.hit .f{color:var(--ok)}
-.line.fa{background:var(--redsoft)}.line.fa .l+span{text-decoration:line-through;text-decoration-color:var(--red)}
-.line.miss{background:var(--ambsoft);box-shadow:inset 4px 0 0 var(--amb)}.line.miss .f{color:var(--amb)}
-.why{grid-column:2/4;font-size:13px;margin-top:2px}
-.hit .why{color:var(--ok)}.miss .why{color:var(--amb)}.fa .why{color:var(--red)}
-.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:#fafbfc}
-.foot .n{margin-right:auto;color:var(--mut)}
-.btn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:700}
-.btn:hover{background:#a90d17}
-.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.5;cursor:default}
-#score{padding:14px 16px;border-bottom:1px solid var(--line);display:none;gap:4px 18px;flex-wrap:wrap;align-items:baseline;background:#fff}
-#score.on{display:flex}
-#score b{font:700 28px Georgia,serif;color:var(--red)}
-.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,24,36,.6);z-index:50;padding:16px}
+.stamp{position:absolute;right:10px;top:50%;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.9);border-radius:6px;padding:0 8px;font:900 15px/1.5 "Arial Black",system-ui,sans-serif;transform:translateY(-50%) rotate(-8deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}
+.stamp.no{border-color:var(--g3);color:var(--g3);transform:translateY(-50%) rotate(5deg);font-size:13px}
+.why{margin:6px 6px 0 18px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;position:relative}
+.why.ok{border-color:var(--red)}
+.why.ok::before{content:"Why it’s a red flag: ";color:var(--red);font-weight:900}
+.why.miss::before{content:"You missed: ";color:var(--red);font-weight:900}
+.why.no{color:var(--g3);border-color:var(--g3)}
+.shake{animation:shake .35s}
+@keyframes slam{0%{transform:translateY(-50%) rotate(-8deg) scale(3.2);opacity:0}60%{transform:translateY(-50%) rotate(-8deg) scale(.9);opacity:1}100%{transform:translateY(-50%) rotate(-8deg) scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.72);z-index:100;padding:14px}
 .ov.on{display:flex}
-.card{background:#fff;border-radius:10px;padding:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;border-top:6px solid var(--red)}
-.card h2{margin:0 0 6px;font:700 22px Georgia,serif}
-.card p{color:var(--mut);margin:6px 0 12px}
-.card input{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:6px}
-.big{font:700 44px/1 Georgia,serif;color:var(--red);margin:6px 0}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.card ol{margin:8px 0 0;padding-left:20px;color:var(--ink)}
-@media (max-width:720px){.shell{grid-template-columns:1fr}.queue{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.queue h2{grid-column:1/-1;margin:0}.tk{margin:0;padding:8px}.line{grid-template-columns:1fr 24px}.line .l{grid-column:1/-1}.why{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.timer i{transition:none}}
+.card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.card h2{margin:0 0 6px;font:900 26px/1.1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif}
+.card p{margin:6px 0 10px;color:#4a5160}
+.card input{width:100%;padding:11px 12px;border:3px solid var(--ink);border-radius:12px;font:inherit;margin-top:6px}
+.steps{list-style:none;margin:10px 0;padding:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.steps i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:900 16px system-ui;font-style:normal}
+.steps b{display:block}
+.btn{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:11px 20px;font-weight:900;font-size:16px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.big{font:900 54px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:6px 0}
+.rank{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-weight:900;transform:rotate(-2deg)}
+@media (max-width:560px){.line{flex-direction:column;align-items:flex-start;gap:6px}.line.found,.line.nope{padding-right:12px;padding-top:34px}.stamp{top:8px;transform:rotate(-8deg);animation-name:slam2}.stamp.no{transform:rotate(5deg)}}
+@keyframes slam2{0%{transform:rotate(-8deg) scale(3.2);opacity:0}60%{transform:rotate(-8deg) scale(.9);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf{animation:none}.line{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><h1>Red Flag Audit</h1><span>Case File 04. Review each ticket and flag what does not add up.</span></header>
-<div class="shell">
-  <aside class="queue" aria-label="Ticket queue"><h2>Audit queue</h2><div id="q" style="display:contents"></div></aside>
-  <section class="main">
-    <div class="head"><h2 id="ct"></h2><span class="chip" id="st">Under audit</span><span class="chip t" id="tl">1:30</span></div>
-    <div class="timer"><i id="tb"></i></div>
-    <div id="score"></div>
-    <div class="brief">Each ticket hides <b>5 red flags</b>: details that do not match, or notes that assume instead of investigate. Tap a line to flag it, then submit your audit. Correct flag +20, false alarm −10.</div>
-    <div id="rows"></div>
-    <div class="foot"><span class="n" id="fn">0 flagged</span><button class="btn alt" id="re">Restart</button><button class="btn" id="sub">Submit audit</button></div>
-  </section>
-</div>
+<header class="top"><div class="in"><h1>Red Flag Hunt</h1><span class="sticker">Case File 04</span><p>Don’t assume. Investigate.</p></div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 8v86" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M26 12h58l-14 20 14 20H26z" fill="#fff"/></svg></header>
+<main class="wrap">
+  <div class="hud">
+    <div class="slots" id="slots" aria-label="Flags found"></div>
+    <div class="hearts" id="hearts" aria-label="Lives left"></div>
+    <span class="pill">Score <b id="sc">0</b></span>
+    <span class="pill" id="stk">Streak 0</span>
+    <span class="pill">Time <b id="tm">0:00</b></span>
+    <button class="hbtn" id="snd" aria-label="Sound on or off">&#9835;</button>
+    <button class="hbtn" id="hq" aria-label="How to play">?</button>
+  </div>
+  <section class="file"><h2><span id="ct"></span><span class="ref" id="cref"></span></h2><div id="rows"></div></section>
+</main>
 
-<div id="em" class="ov on"><div class="card"><h2>Open the audit desk</h2><p>Enter your UBA email to start. Your email and score are shared with the programme organisers.</p><input id="emi" type="email" inputmode="email" autocomplete="email" aria-label="Your email"><p id="emm"></p><div class="acts"><button class="btn" id="ems">Start audit</button></div></div></div>
-<div id="win" class="ov"><div class="card"><h2>Audit complete</h2><div class="big" id="ws"></div><p id="wt"></p><p id="smsg"></p>
-<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Audit again</button></div>
-<p><b>Don’t assume. Investigate.</b></p><ol><li>Review the complaint and all the information provided.</li><li>Verify records, transactions and evidence.</li><li>Engage the relevant teams.</li><li>Compare findings against the complaint.</li><li>Recommend the next steps.</li></ol></div></div>
+<div id="em" class="ov on"><div class="card"><h2>Ready to hunt?</h2><p>Enter your UBA email to start. Your email and score are shared with the programme organisers.</p><input id="emi" type="email" inputmode="email" autocomplete="email" aria-label="Your email"><p id="emm"></p><div class="acts"><button class="btn" id="ems">Let’s go</button></div></div></div>
+
+<div id="how" class="ov"><div class="card"><h2>How to play</h2>
+<ul class="steps">
+<li><i>1</i><span><b>Read the file.</b>Each ticket is a customer complaint with its records and notes.</span></li>
+<li><i>2</i><span><b>Spot what doesn’t add up.</b>A red flag is a mismatch, a missing step, or a note that assumes instead of checks.</span></li>
+<li><i>3</i><span><b>Slam the stamp.</b>Tap a line to stamp it. Each ticket hides 5 red flags and you have 3 lives. A wrong stamp costs a life.</span></li>
+</ul>
+<p>Each flag is worth 100 points. Catch them back to back for a streak bonus.</p>
+<div class="acts"><button class="btn" id="hgo">Start hunting</button></div></div></div>
+
+<div id="nx" class="ov"><div class="card"><h2 id="nxh"></h2><p id="nxp"></p><div class="acts"><button class="btn" id="nxb">Next ticket</button></div></div></div>
+
+<div id="win" class="ov"><div class="card"><h2>Hunt complete</h2><div class="big" id="ws"></div><span class="rank" id="wr"></span><p id="wt"></p><p id="smsg"></p>
+<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div>
+<p><b>Remember the five steps:</b> Review, Verify, Engage, Compare, Recommend.</p></div></div>
 
 <script>
 /* ===== ORGANISER SETTINGS ===== */
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
-const SECONDS=90;                    // time allowed per ticket
+const LIVES=3, BASE=100, STREAK_BONUS=25;
 /* ================================ */
 
 /* Row: [section, label, text, reason]. A row with a reason is a red flag. */
 const CASES=[
 {ref:'CX-20418',name:'Double debit',rows:[
  ['Complaint','Date received','12 March 2026'],
- ['Complaint','Customer states','“I was debited ₦45,000 twice for one POS purchase on 10 March.”'],
+ ['Complaint','Customer says','“I was debited ₦45,000 twice for one POS purchase on 10 March.”'],
  ['Transactions','Txn 1','10 Mar, 14:02. POS debit ₦45,000. Approved.'],
  ['Transactions','Txn 2','10 Mar, 14:03. POS debit ₦54,000. Approved.','The amount does not match the ₦45,000 the customer reported. It needs checking, not assuming.'],
  ['Transactions','Txn 3','11 Mar, 09:15. Reversal ₦45,000. Pending.'],
@@ -108,7 +133,7 @@ const CASES=[
 ]},
 {ref:'CX-20533',name:'Wrong transfer',rows:[
  ['Complaint','Date received','18 March 2026'],
- ['Complaint','Customer states','“I sent ₦120,000 to the wrong account number on 17 March.”'],
+ ['Complaint','Customer says','“I sent ₦120,000 to the wrong account number on 17 March.”'],
  ['Transactions','Transfer','17 Mar, 16:40. ₦120,000 to account 0123456789. Successful.'],
  ['Transactions','Alert','SMS alert sent to the registered number at 16:41.'],
  ['Transactions','Recipient','Account 0123456780 flagged for review.','The account number differs from the one in the transfer (0123456789).'],
@@ -120,7 +145,7 @@ const CASES=[
 ]},
 {ref:'CX-20671',name:'Cash not dispensed',rows:[
  ['Complaint','Date received','2 April 2026'],
- ['Complaint','Customer states','“The ATM did not dispense ₦20,000 on 1 April, but my account was debited.”'],
+ ['Complaint','Customer says','“The ATM did not dispense ₦20,000 on 1 April, but my account was debited.”'],
  ['Transactions','Withdrawal','1 Apr, 11:20. ₦20,000 at Terminal 0832. Debited.'],
  ['Transactions','ATM journal','Checked Terminal 0457. Cash dispensed successfully.','Wrong terminal. The customer used Terminal 0832.'],
  ['Transactions','Cash count','Not compared with the dispense record. Case closed.','The comparison step was skipped before closing the case.'],
@@ -129,79 +154,98 @@ const CASES=[
  ['Case notes','Customer contact','Called twice. No call record kept.','Engagement was not recorded, so it cannot be verified.'],
  ['Case notes','Resolution','Refund of ₦20,000 pending verification.']
 ]}];
+const NEED=5;
 const $=s=>document.querySelector(s);
-let ci=0,sel=new Set(),scores=[],used=[],left=SECONDS,iv=null,submitted=false,EMAIL='',lastScore=0,lastSecs=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ci=0,found=0,lives=LIVES,streak=0,cs=0,score=0,scores=[],over=false,started=false,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0;
 try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
 $('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const secs=()=>Math.floor((acc+(t0?Date.now()-t0:0))/1000);
+function run(){if(t0)return;t0=Date.now();tick=setInterval(()=>{$('#tm').textContent=fmt(secs());},500);}
+function stop(){if(!t0)return;acc+=Date.now()-t0;t0=0;clearInterval(tick);$('#tm').textContent=fmt(secs());}
 
-function queue(){
-  const q=$('#q');q.textContent='';
-  CASES.forEach((c,i)=>{
-    const b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');
-    b.type='button';b.className='tk'+(i===ci?' cur':'')+(scores[i]!=null?' fin':'');b.disabled=true;
-    n.textContent=c.ref;s.textContent=c.name+(scores[i]!=null?': '+scores[i]+'/100':'');
-    b.append(n,s);q.appendChild(b);
-  });
+function beep(f1,f2,d,type){
+  if(!SND)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+    o.type=type||'square';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);
+    g.gain.setValueAtTime(.1,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d);}catch(e){}
+}
+function burst(el){
+  if(still)return;
+  const r=el.getBoundingClientRect(),x=r.right-60,y=r.top+r.height/2,cols=['#d4111e','#ffffff','#d3d7de','#22262f'];
+  for(let i=0;i<16;i++){
+    const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*80;
+    s.className='cf';s.style.left=x+'px';s.style.top=y+'px';s.style.background=cols[i%4];
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+  }
+}
+function hud(){
+  const sl=$('#slots');sl.textContent='';
+  for(let i=0;i<NEED;i++){const s=document.createElement('span');s.className='slot'+(i<found?' on':'');s.textContent='\u2691';sl.appendChild(s);}
+  const h=$('#hearts');h.textContent='';
+  for(let i=0;i<LIVES;i++){const s=document.createElement('span');s.textContent='\u2665';if(i>=lives)s.className='x';h.appendChild(s);}
+  $('#sc').textContent=score;
+  const k=$('#stk');k.textContent='Streak '+streak;k.className='pill'+(streak>=2?' hot':'');
 }
 function render(){
-  const c=CASES[ci];sel=new Set();submitted=false;left=SECONDS;
-  $('#ct').textContent=c.ref+': '+c.name;$('#st').textContent='Under audit';$('#score').className='';$('#score').textContent='';
-  $('#sub').textContent='Submit audit';$('#sub').disabled=false;$('#fn').textContent='0 flagged';
+  const c=CASES[ci];found=0;lives=LIVES;streak=0;cs=0;over=false;
+  $('#ct').textContent='Ticket '+(ci+1)+' of '+CASES.length+': '+c.name;$('#cref').textContent=c.ref;
   const box=$('#rows');box.textContent='';let last='';
   c.rows.forEach((r,i)=>{
     if(r[0]!==last){const h=document.createElement('div');h.className='sec';h.textContent=r[0];box.appendChild(h);last=r[0];}
-    const b=document.createElement('button'),l=document.createElement('span'),t=document.createElement('span'),f=document.createElement('span');
-    b.type='button';b.className='line';b.setAttribute('aria-pressed','false');
-    l.className='l';l.textContent=r[1];t.textContent=r[2];f.className='f';f.textContent='\u2691';
-    b.append(l,t,f);b.onclick=()=>toggle(i,b);box.appendChild(b);
+    const w=document.createElement('div'),b=document.createElement('button'),l=document.createElement('span'),t=document.createElement('span');
+    w.className='item';b.type='button';b.className='line';l.className='l';l.textContent=r[1];t.className='t';t.textContent=r[2];
+    b.append(l,t);w.appendChild(b);box.appendChild(w);b.onclick=()=>tap(i,b,w);
   });
-  queue();tickUI();clearInterval(iv);iv=setInterval(()=>{left--;tickUI();if(left<=0)submit();},1000);
+  hud();
 }
-function tickUI(){$('#tl').textContent=fmt(Math.max(left,0));$('#tb').style.width=Math.max(left,0)/SECONDS*100+'%';}
-function toggle(i,b){
-  if(submitted)return;
-  if(sel.has(i)){sel.delete(i);b.classList.remove('on');b.setAttribute('aria-pressed','false');}
-  else{sel.add(i);b.classList.add('on');b.setAttribute('aria-pressed','true');}
-  $('#fn').textContent=sel.size+' flagged';
+function say(w,cls,txt){const d=document.createElement('div');d.className='why '+cls;d.append(txt);w.appendChild(d);}
+function stamp(b,ok){const s=document.createElement('span');s.className='stamp'+(ok?'':' no');s.textContent=ok?'RED FLAG':'CHECKS OUT';b.appendChild(s);}
+function tap(i,b,w){
+  if(over||b.dataset.d)return;b.dataset.d=1;
+  const r=CASES[ci].rows[i];
+  if(r[3]){
+    found++;streak++;const pts=BASE+STREAK_BONUS*(streak-1);cs+=pts;score+=pts;
+    b.classList.add('found');stamp(b,true);say(w,'ok',r[3]);burst(b);
+    beep(160,60,.16);setTimeout(()=>beep(520,900,.14),90);if(navigator.vibrate)navigator.vibrate(30);
+    hud();if(found===NEED)endCase(true);
+  }else{
+    lives--;streak=0;b.classList.add('nope');stamp(b,false);say(w,'no','This line is consistent with the rest of the file. You lose a life.');
+    if(!still){const f=$('.file');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
+    beep(220,70,.28,'sawtooth');if(navigator.vibrate)navigator.vibrate([40,40,40]);
+    hud();if(lives<=0)endCase(false);
+  }
 }
-function submit(){
-  if(submitted)return;submitted=true;clearInterval(iv);
-  const c=CASES[ci],btns=[...document.querySelectorAll('.line')];
-  let hit=0,fa=0,miss=0;
-  btns.forEach((b,i)=>{
-    const r=c.rows[i],on=sel.has(i),flag=!!r[3];b.disabled=true;b.classList.remove('on');
-    let cls='',msg='';
-    if(on&&flag){hit++;cls='hit';msg='Correct. '+r[3];}
-    else if(on){fa++;cls='fa';msg='False alarm. This line is consistent with the file.';}
-    else if(flag){miss++;cls='miss';msg='Missed. '+r[3];}
-    if(cls){b.classList.add(cls);const w=document.createElement('span');w.className='why';w.textContent=msg;b.appendChild(w);}
+function endCase(win){
+  over=true;stop();scores[ci]=cs;
+  document.querySelectorAll('.item').forEach((w,i)=>{
+    const b=w.querySelector('.line'),r=CASES[ci].rows[i];b.disabled=true;
+    if(!win&&r[3]&&!b.dataset.d){b.classList.add('missed');say(w,'miss',r[3]);}
   });
-  const sc=Math.max(0,hit*20-fa*10);scores[ci]=sc;used[ci]=SECONDS-Math.max(left,0);
-  $('#st').textContent='Audited';
-  const s=$('#score');s.className='on';s.textContent='';
-  const b=document.createElement('b');b.textContent=sc+'/100';
-  const p=document.createElement('span');p.textContent=hit+' found, '+miss+' missed, '+fa+' false alarm'+(fa===1?'':'s')+(left<=0?'. Time up.':'.');
-  s.append(b,p);
-  $('#sub').textContent=ci<CASES.length-1?'Next ticket':'See final score';
-  queue();window.scrollTo({top:0,behavior:'smooth'});
+  $('#nxh').textContent=win?'Case cleared!':'Out of lives';
+  $('#nxp').textContent=(win?'All 5 red flags found. ':found+' of 5 red flags found. The ones you missed are shown on the file. ')+'You scored '+cs+' points on this ticket.';
+  $('#nxb').textContent=ci<CASES.length-1?'Next ticket':'See my score';
+  setTimeout(()=>$('#nx').classList.add('on'),win?900:1400);
 }
-$('#sub').onclick=()=>{
-  if(!submitted){submit();return;}
-  if(ci<CASES.length-1){ci++;render();}else finish();
-};
-function begin(){clearInterval(iv);ci=0;scores=[];used=[];$('#win').classList.remove('on');render();}
-$('#re').onclick=begin;$('#again').onclick=begin;
+$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(ci<CASES.length-1){ci++;render();window.scrollTo(0,0);run();}else finish();};
+function begin(){stop();ci=0;score=0;scores=[];acc=0;$('#tm').textContent='0:00';$('#nx').classList.remove('on');$('#win').classList.remove('on');render();window.scrollTo(0,0);run();}
+$('#again').onclick=begin;
+$('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
+$('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(!over)run();};
+$('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
-function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Audit \u2014 '+lastScore+'/300 \u2014 '+fmt(lastSecs);}
+function rank(){return score>=1800?'Chief Investigator':score>=1200?'Sharp Eye':score>=600?'Case Cracker':'Rookie Investigator';}
+function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
-  lastScore=scores.reduce((a,b)=>a+b,0);lastSecs=used.reduce((a,b)=>a+b,0);
-  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('radone:'+EMAIL)==='1';}catch(e){}
-  $('#ws').textContent=lastScore+'/300';
-  $('#wt').textContent='Time used: '+fmt(lastSecs)+'. Ticket scores: '+scores.join(', ')+'.';
+  lastSecs=secs();
+  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone:'+EMAIL)==='1';}catch(e){}
+  $('#ws').textContent=score;$('#wr').textContent=rank();
+  $('#wt').textContent='Time: '+fmt(lastSecs)+'. Ticket scores: '+scores.join(', ')+'.';
   $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
   if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
-  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('radone:'+EMAIL,'1');}catch(e){}}
+  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone:'+EMAIL,'1');}catch(e){}}
   $('#win').classList.add('on');
 }
 $('#cp').onclick=async()=>{
@@ -211,7 +255,7 @@ $('#cp').onclick=async()=>{
 };
 function submitResult(){
   if(!SUBMIT_URL||!EMAIL)return;
-  const body=new URLSearchParams();body.set(SUBMIT_FIELDS.email,EMAIL);body.set(SUBMIT_FIELDS.score,lastScore);body.set(SUBMIT_FIELDS.time,fmt(lastSecs));
+  const body=new URLSearchParams();body.set(SUBMIT_FIELDS.email,EMAIL);body.set(SUBMIT_FIELDS.score,score);body.set(SUBMIT_FIELDS.time,fmt(lastSecs));
   fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})
     .then(()=>{$('#smsg').textContent='Your score was sent to the organisers.';})
     .catch(()=>{$('#smsg').textContent='Could not send automatically. Copy your result and send it to the organiser.';});
@@ -221,10 +265,10 @@ $('#ems').onclick=()=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#emm').textContent='Enter a valid email address.';return;}
   if(EMAIL_DOMAIN&&!v.endsWith('@'+EMAIL_DOMAIN.toLowerCase())){$('#emm').textContent='Use your @'+EMAIL_DOMAIN+' email address.';return;}
   EMAIL=v;try{localStorage.setItem('jemail',v);}catch(e){}
-  $('#emm').textContent='';$('#em').classList.remove('on');begin();
+  $('#emm').textContent='';$('#em').classList.remove('on');$('#how').classList.add('on');
 };
 $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
-queue();
+render();
 </script>
 </body>
 </html>
