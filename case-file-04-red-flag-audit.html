@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Flag Audit</title>
+<style>
+:root{--red:#d0101c;--redsoft:#fde8ea;--ink:#1d2330;--mut:#667085;--line:#e3e6ec;--bg:#f2f4f7;--card:#fff;--ok:#12805c;--oksoft:#e3f5ee;--amb:#b45309;--ambsoft:#fff4e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{background:var(--red);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.top h1{margin:0;font:700 21px/1.2 Georgia,"Times New Roman",serif}
+.top span{opacity:.9;font-size:13px}
+.shell{display:grid;grid-template-columns:230px 1fr;gap:16px;max-width:1000px;margin:16px auto;padding:0 14px}
+.queue h2{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600}
+.tk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;color:var(--ink)}
+.tk b{display:block;font-size:14px}
+.tk small{color:var(--mut)}
+.tk.cur{border-left-color:var(--red);box-shadow:0 2px 10px rgba(16,24,40,.08)}
+.tk.fin{border-left-color:var(--ok)}
+.tk:disabled{opacity:.55;cursor:default}
+.main{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.head h2{margin:0;font:700 19px/1.2 Georgia,serif;margin-right:auto}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--redsoft);color:var(--red)}
+.chip.t{background:#eef1f6;color:var(--ink);font-variant-numeric:tabular-nums}
+.timer{height:6px;background:var(--line)}
+.timer i{display:block;height:100%;width:100%;background:var(--red);transition:width .25s linear}
+.brief{padding:12px 16px;color:var(--mut);background:#fafbfc;border-bottom:1px solid var(--line);font-size:14px}
+.sec{padding:12px 16px 4px;font-size:12px;font-weight:700;color:var(--mut)}
+.line{display:grid;grid-template-columns:140px 1fr 28px;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 16px;color:var(--ink)}
+.line .l{font-weight:600;font-size:13px;color:var(--mut)}
+.line .f{font-size:18px;line-height:1;color:transparent;text-align:center}
+.line:hover:not(:disabled){background:#f7f8fa}
+.line.on{background:var(--redsoft)}
+.line.on .f{color:var(--red)}
+.line:disabled{cursor:default}
+.line.hit{background:var(--oksoft)}.line.hit .f{color:var(--ok)}
+.line.fa{background:var(--redsoft)}.line.fa .l+span{text-decoration:line-through;text-decoration-color:var(--red)}
+.line.miss{background:var(--ambsoft);box-shadow:inset 4px 0 0 var(--amb)}.line.miss .f{color:var(--amb)}
+.why{grid-column:2/4;font-size:13px;margin-top:2px}
+.hit .why{color:var(--ok)}.miss .why{color:var(--amb)}.fa .why{color:var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:#fafbfc}
+.foot .n{margin-right:auto;color:var(--mut)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:700}
+.btn:hover{background:#a90d17}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+#score{padding:14px 16px;border-bottom:1px solid var(--line);display:none;gap:4px 18px;flex-wrap:wrap;align-items:baseline;background:#fff}
+#score.on{display:flex}
+#score b{font:700 28px Georgia,serif;color:var(--red)}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,24,36,.6);z-index:50;padding:16px}
+.ov.on{display:flex}
+.card{background:#fff;border-radius:10px;padding:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;border-top:6px solid var(--red)}
+.card h2{margin:0 0 6px;font:700 22px Georgia,serif}
+.card p{color:var(--mut);margin:6px 0 12px}
+.card input{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:6px}
+.big{font:700 44px/1 Georgia,serif;color:var(--red);margin:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card ol{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+@media (max-width:720px){.shell{grid-template-columns:1fr}.queue{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.queue h2{grid-column:1/-1;margin:0}.tk{margin:0;padding:8px}.line{grid-template-columns:1fr 24px}.line .l{grid-column:1/-1}.why{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.timer i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Red Flag Audit</h1><span>Case File 04. Review each ticket and flag what does not add up.</span></header>
+<div class="shell">
+  <aside class="queue" aria-label="Ticket queue"><h2>Audit queue</h2><div id="q" style="display:contents"></div></aside>
+  <section class="main">
+    <div class="head"><h2 id="ct"></h2><span class="chip" id="st">Under audit</span><span class="chip t" id="tl">1:30</span></div>
+    <div class="timer"><i id="tb"></i></div>
+    <div id="score"></div>
+    <div class="brief">Each ticket hides <b>5 red flags</b>: details that do not match, or notes that assume instead of investigate. Tap a line to flag it, then submit your audit. Correct flag +20, false alarm −10.</div>
+    <div id="rows"></div>
+    <div class="foot"><span class="n" id="fn">0 flagged</span><button class="btn alt" id="re">Restart</button><button class="btn" id="sub">Submit audit</button></div>
+  </section>
+</div>
+
+<div id="em" class="ov on"><div class="card"><h2>Open the audit desk</h2><p>Enter your UBA email to start. Your email and score are shared with the programme organisers.</p><input id="emi" type="email" inputmode="email" autocomplete="email" aria-label="Your email"><p id="emm"></p><div class="acts"><button class="btn" id="ems">Start audit</button></div></div></div>
+<div id="win" class="ov"><div class="card"><h2>Audit complete</h2><div class="big" id="ws"></div><p id="wt"></p><p id="smsg"></p>
+<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Audit again</button></div>
+<p><b>Don’t assume. Investigate.</b></p><ol><li>Review the complaint and all the information provided.</li><li>Verify records, transactions and evidence.</li><li>Engage the relevant teams.</li><li>Compare findings against the complaint.</li><li>Recommend the next steps.</li></ol></div></div>
+
+<script>
+/* ===== ORGANISER SETTINGS ===== */
+const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
+const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
+const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
+const SECONDS=90;                    // time allowed per ticket
+/* ================================ */
+
+/* Row: [section, label, text, reason]. A row with a reason is a red flag. */
+const CASES=[
+{ref:'CX-20418',name:'Double debit',rows:[
+ ['Complaint','Date received','12 March 2026'],
+ ['Complaint','Customer states','“I was debited ₦45,000 twice for one POS purchase on 10 March.”'],
+ ['Transactions','Txn 1','10 Mar, 14:02. POS debit ₦45,000. Approved.'],
+ ['Transactions','Txn 2','10 Mar, 14:03. POS debit ₦54,000. Approved.','The amount does not match the ₦45,000 the customer reported. It needs checking, not assuming.'],
+ ['Transactions','Txn 3','11 Mar, 09:15. Reversal ₦45,000. Pending.'],
+ ['Case notes','Branch note','“Customer is clearly mistaken. No need to check the records.”','An assumption. The records must be checked first.'],
+ ['Case notes','Log entry','Case opened 9 March 2026.','The case was opened before the complaint was received on 12 March.'],
+ ['Case notes','Evidence','Customer statement only. No POS slip requested.','Supporting evidence was not requested or verified.'],
+ ['Case notes','Status','Resolved. Customer not contacted.','The customer was not engaged or updated.'],
+ ['Case notes','Resolution','Refund of ₦45,000 to follow once verified.']
+]},
+{ref:'CX-20533',name:'Wrong transfer',rows:[
+ ['Complaint','Date received','18 March 2026'],
+ ['Complaint','Customer states','“I sent ₦120,000 to the wrong account number on 17 March.”'],
+ ['Transactions','Transfer','17 Mar, 16:40. ₦120,000 to account 0123456789. Successful.'],
+ ['Transactions','Alert','SMS alert sent to the registered number at 16:41.'],
+ ['Transactions','Recipient','Account 0123456780 flagged for review.','The account number differs from the one in the transfer (0123456789).'],
+ ['Case notes','Follow-up 1','Recipient bank contacted on 16 March.','Dated before the transfer took place on 17 March.'],
+ ['Case notes','Branch note','“Probably fraud. The customer is lying.”','An assumption with no evidence behind it.'],
+ ['Case notes','Follow-up 2','No update given to the customer for 3 weeks.','The customer was not kept informed.'],
+ ['Case notes','Evidence','Transfer receipt not attached. File marked complete.','The file is marked complete without the key evidence.'],
+ ['Case notes','Next step','Request recall through the recipient bank.']
+]},
+{ref:'CX-20671',name:'Cash not dispensed',rows:[
+ ['Complaint','Date received','2 April 2026'],
+ ['Complaint','Customer states','“The ATM did not dispense ₦20,000 on 1 April, but my account was debited.”'],
+ ['Transactions','Withdrawal','1 Apr, 11:20. ₦20,000 at Terminal 0832. Debited.'],
+ ['Transactions','ATM journal','Checked Terminal 0457. Cash dispensed successfully.','Wrong terminal. The customer used Terminal 0832.'],
+ ['Transactions','Cash count','Not compared with the dispense record. Case closed.','The comparison step was skipped before closing the case.'],
+ ['Case notes','Pattern','Same issue reported by 6 customers at Terminal 0832. Treated as an isolated case.','Six similar reports show a pattern, not an isolated case.'],
+ ['Case notes','SLA clock','Started 9 April 2026.','The clock should start on the day the complaint was received, 2 April.'],
+ ['Case notes','Customer contact','Called twice. No call record kept.','Engagement was not recorded, so it cannot be verified.'],
+ ['Case notes','Resolution','Refund of ₦20,000 pending verification.']
+]}];
+const $=s=>document.querySelector(s);
+let ci=0,sel=new Set(),scores=[],used=[],left=SECONDS,iv=null,submitted=false,EMAIL='',lastScore=0,lastSecs=0;
+try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
+$('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+function queue(){
+  const q=$('#q');q.textContent='';
+  CASES.forEach((c,i)=>{
+    const b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');
+    b.type='button';b.className='tk'+(i===ci?' cur':'')+(scores[i]!=null?' fin':'');b.disabled=true;
+    n.textContent=c.ref;s.textContent=c.name+(scores[i]!=null?': '+scores[i]+'/100':'');
+    b.append(n,s);q.appendChild(b);
+  });
+}
+function render(){
+  const c=CASES[ci];sel=new Set();submitted=false;left=SECONDS;
+  $('#ct').textContent=c.ref+': '+c.name;$('#st').textContent='Under audit';$('#score').className='';$('#score').textContent='';
+  $('#sub').textContent='Submit audit';$('#sub').disabled=false;$('#fn').textContent='0 flagged';
+  const box=$('#rows');box.textContent='';let last='';
+  c.rows.forEach((r,i)=>{
+    if(r[0]!==last){const h=document.createElement('div');h.className='sec';h.textContent=r[0];box.appendChild(h);last=r[0];}
+    const b=document.createElement('button'),l=document.createElement('span'),t=document.createElement('span'),f=document.createElement('span');
+    b.type='button';b.className='line';b.setAttribute('aria-pressed','false');
+    l.className='l';l.textContent=r[1];t.textContent=r[2];f.className='f';f.textContent='\u2691';
+    b.append(l,t,f);b.onclick=()=>toggle(i,b);box.appendChild(b);
+  });
+  queue();tickUI();clearInterval(iv);iv=setInterval(()=>{left--;tickUI();if(left<=0)submit();},1000);
+}
+function tickUI(){$('#tl').textContent=fmt(Math.max(left,0));$('#tb').style.width=Math.max(left,0)/SECONDS*100+'%';}
+function toggle(i,b){
+  if(submitted)return;
+  if(sel.has(i)){sel.delete(i);b.classList.remove('on');b.setAttribute('aria-pressed','false');}
+  else{sel.add(i);b.classList.add('on');b.setAttribute('aria-pressed','true');}
+  $('#fn').textContent=sel.size+' flagged';
+}
+function submit(){
+  if(submitted)return;submitted=true;clearInterval(iv);
+  const c=CASES[ci],btns=[...document.querySelectorAll('.line')];
+  let hit=0,fa=0,miss=0;
+  btns.forEach((b,i)=>{
+    const r=c.rows[i],on=sel.has(i),flag=!!r[3];b.disabled=true;b.classList.remove('on');
+    let cls='',msg='';
+    if(on&&flag){hit++;cls='hit';msg='Correct. '+r[3];}
+    else if(on){fa++;cls='fa';msg='False alarm. This line is consistent with the file.';}
+    else if(flag){miss++;cls='miss';msg='Missed. '+r[3];}
+    if(cls){b.classList.add(cls);const w=document.createElement('span');w.className='why';w.textContent=msg;b.appendChild(w);}
+  });
+  const sc=Math.max(0,hit*20-fa*10);scores[ci]=sc;used[ci]=SECONDS-Math.max(left,0);
+  $('#st').textContent='Audited';
+  const s=$('#score');s.className='on';s.textContent='';
+  const b=document.createElement('b');b.textContent=sc+'/100';
+  const p=document.createElement('span');p.textContent=hit+' found, '+miss+' missed, '+fa+' false alarm'+(fa===1?'':'s')+(left<=0?'. Time up.':'.');
+  s.append(b,p);
+  $('#sub').textContent=ci<CASES.length-1?'Next ticket':'See final score';
+  queue();window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#sub').onclick=()=>{
+  if(!submitted){submit();return;}
+  if(ci<CASES.length-1){ci++;render();}else finish();
+};
+function begin(){clearInterval(iv);ci=0;scores=[];used=[];$('#win').classList.remove('on');render();}
+$('#re').onclick=begin;$('#again').onclick=begin;
+
+function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Audit \u2014 '+lastScore+'/300 \u2014 '+fmt(lastSecs);}
+function finish(){
+  lastScore=scores.reduce((a,b)=>a+b,0);lastSecs=used.reduce((a,b)=>a+b,0);
+  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('radone:'+EMAIL)==='1';}catch(e){}
+  $('#ws').textContent=lastScore+'/300';
+  $('#wt').textContent='Time used: '+fmt(lastSecs)+'. Ticket scores: '+scores.join(', ')+'.';
+  $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
+  if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
+  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('radone:'+EMAIL,'1');}catch(e){}}
+  $('#win').classList.add('on');
+}
+$('#cp').onclick=async()=>{
+  const r=$('#res');r.select();let ok=false;
+  try{await navigator.clipboard.writeText(r.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(e2){}}
+  $('#smsg').textContent=ok?'Copied.':'Press and hold the text above to copy it.';
+};
+function submitResult(){
+  if(!SUBMIT_URL||!EMAIL)return;
+  const body=new URLSearchParams();body.set(SUBMIT_FIELDS.email,EMAIL);body.set(SUBMIT_FIELDS.score,lastScore);body.set(SUBMIT_FIELDS.time,fmt(lastSecs));
+  fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})
+    .then(()=>{$('#smsg').textContent='Your score was sent to the organisers.';})
+    .catch(()=>{$('#smsg').textContent='Could not send automatically. Copy your result and send it to the organiser.';});
+}
+$('#ems').onclick=()=>{
+  const v=$('#emi').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#emm').textContent='Enter a valid email address.';return;}
+  if(EMAIL_DOMAIN&&!v.endsWith('@'+EMAIL_DOMAIN.toLowerCase())){$('#emm').textContent='Use your @'+EMAIL_DOMAIN+' email address.';return;}
+  EMAIL=v;try{localStorage.setItem('jemail',v);}catch(e){}
+  $('#emm').textContent='';$('#em').classList.remove('on');begin();
+};
+$('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
+queue();
+</script>
+</body>
+</html>
