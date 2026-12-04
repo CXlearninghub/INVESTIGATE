@@ -195,7 +195,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <ul class="steps">
 <li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Verify, Engage, Compare and Recommend.</span></li>
 <li><i>2</i><span><b>Every stage looks and plays differently.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
-<li><i>3</i><span><b>Three lives per stage.</b>A wrong move costs a life. Streaks and spare lives earn bonus points.</span></li>
+<li><i>3</i><span><b>Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
 
@@ -211,7 +211,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
-const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=50, PEEK_MS=4000;
+const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=100, PEEK_MS=25000, MISMATCH_MS=1500;
+/* LIVES = total lives for the whole game. LIFE_BONUS = points per spare life at the end.
+   PEEK_MS = how long the Stage 4 cards stay face up. MISMATCH_MS = how long a wrong pair stays visible. */
 /* ================================ */
 
 /* ---- Stage 1: chat. C = customer message, A = agent message (reason = red flag) ---- */
@@ -288,7 +290,7 @@ const ST=[
   story:'The log shows a transfer that timed out. You cannot fix that from your desk. Pick up the phone, but be careful who you call.',
   mis:'Call the 3 right contacts.'},
  {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,
-  story:'The answers are back. Now check Mr Bakare’s story against the records. You get a quick look at the cards before they flip face down.',
+  story:'The answers are back. Now check Mr Bakare’s story against the records. You get a good look at the cards before they flip face down.',
   mis:'Memorise the cards, then match each claim to its record.'},
  {n:'Recommend',ok:'SENT',no:'NO',need:4,
   story:'You know what happened. Now write it up: the message that goes to Mr Bakare, and one line for the team that owns the fix.',
@@ -300,7 +302,7 @@ const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let si=0,found=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,lock=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],drawId=0,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
+let dead=false,si=0,found=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,lock=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],drawId=0,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
 try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
 $('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -403,8 +405,11 @@ function drawMemory(){
     b.type='button';f.append(el('small','',c.k),el('span','',c.t));inn.append(bk,f);b.appendChild(inn);
     b.onclick=()=>flip(i);box.appendChild(b);MB.push(b);
   });
-  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(PEEK_MS/1000)+' seconds.');w.id='why4';box.appendChild(w);
-  setTimeout(()=>{if(id!==drawId||over)return;MB.forEach(b=>b.classList.remove('up'));lock=false;$('#why4').textContent='Find the 4 pairs. A wrong pair costs a life.';},PEEK_MS);
+  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(PEEK_MS/1000)+' seconds, or tap the button when you are ready.');w.id='why4';
+  const rb=el('button','btn','I’m ready');rb.type='button';rb.style.cssText='display:block;margin-top:8px;padding:6px 16px;font-size:14px';w.appendChild(rb);box.appendChild(w);
+  let hidden=false;
+  const hide=()=>{if(hidden||id!==drawId||over)return;hidden=true;MB.forEach(b=>b.classList.remove('up'));lock=false;w.textContent='Find the 4 pairs. A wrong pair costs a life.';};
+  rb.onclick=hide;setTimeout(hide,PEEK_MS);
 }
 function flip(i){
   const b=MB[i];if(over||lock||b.classList.contains('up'))return;
@@ -418,7 +423,7 @@ function flip(i){
   }else{
     lock=true;hurt();
     if(lives<=0){endStage(false);return;}
-    setTimeout(()=>{if(over)return;MB[a].classList.remove('up');b.classList.remove('up');lock=false;},900);
+    setTimeout(()=>{if(over)return;MB[a].classList.remove('up');b.classList.remove('up');lock=false;},MISMATCH_MS);
   }
 }
 /* ---- stage 5: letter ---- */
@@ -460,7 +465,7 @@ const DRAW=[drawChat,drawConsole,drawContacts,drawMemory,drawLetter];
 
 /* ---- stage flow ---- */
 function beginStage(){
-  const s=ST[si];found=0;lives=LIVES;streak=0;cs=0;over=true;playing=false;busy=false;lock=false;first=null;need=s.need;
+  const s=ST[si];found=0;streak=0;cs=0;over=true;playing=false;busy=false;lock=false;first=null;need=s.need;
   document.body.dataset.s=si+1;
   $('#sn').textContent='Stage '+(si+1)+' of '+ST.length;$('#sh').textContent=s.n;$('#sstory').textContent=s.story;$('#smis').textContent=s.mis;
   $('#mis').textContent=s.mis;$('#stage').textContent='';trail();hud();$('#st').classList.add('on');
@@ -480,28 +485,28 @@ function reveal(){
   }
 }
 function endStage(win){
-  over=true;stop();busy=false;lock=false;
-  const bonus=win?lives*LIFE_BONUS:0;cs+=bonus;score+=bonus;sc[si]=cs;hud();
+  over=true;stop();busy=false;lock=false;dead=!win;sc[si]=cs;hud();
   if(!win)reveal();
   document.querySelectorAll('#stage button').forEach(b=>{b.disabled=true;});
   $('#nxh').textContent=win?'Stage cleared!':'Out of lives';
-  $('#nxp').textContent=(win?'Nicely done. ':'You found '+found+' of '+need+'. The answers are now shown on screen. ')+'You scored '+cs+' points this stage'+(bonus?' (including '+bonus+' for spare lives).':'.');
-  $('#nxb').textContent=si<ST.length-1?'Next stage: '+ST[si+1].n:'See my result';
+  $('#nxp').textContent=win?'Nicely done. You scored '+cs+' points this stage. Lives left: '+lives+'.':'You ran out of lives. The answers are now shown on screen. You scored '+cs+' points this stage.';
+  $('#nxb').textContent=(!win||si>=ST.length-1)?'See my result':'Next stage: '+ST[si+1].n;
   setTimeout(()=>$('#nx').classList.add('on'),win?900:1800);
 }
-$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(si<ST.length-1){si++;beginStage();window.scrollTo(0,0);}else finish();};
-function begin(){stop();si=0;score=0;sc=[];acc=0;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
+$('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(!dead&&si<ST.length-1){si++;beginStage();window.scrollTo(0,0);}else finish();};
+function begin(){stop();si=0;score=0;sc=[];acc=0;lives=LIVES;dead=false;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
 $('#again').onclick=begin;
 $('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
 $('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(playing&&!over)run();};
 $('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
-function rank(){return score>=2900?'Chief Investigator':score>=2200?'Sharp Eye':score>=1400?'Case Cracker':'Rookie Investigator';}
+function rank(){return score>=2400?'Chief Investigator':score>=1800?'Sharp Eye':score>=1100?'Case Cracker':'Rookie Investigator';}
 function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
-  playing=false;lastSecs=secs();
+  playing=false;lastSecs=secs();if(!dead)score+=lives*LIFE_BONUS;
   let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone3:'+EMAIL)==='1';}catch(e){}
-  $('#ws').textContent=score;$('#wr').textContent=rank();$('#wst').textContent=ENDING;
+  $('#ws').textContent=score;$('#wr').textContent=rank();
+  $('#wst').textContent=dead?'You ran out of lives before the case was resolved. Review what you missed and try again.':ENDING+' Spare lives bonus: '+lives*LIFE_BONUS+' points.';$('.bigstamp').textContent=dead?'OUT OF LIVES':'CASE CLOSED';
   $('#wt').textContent='Time: '+fmt(lastSecs)+'. Stage scores: '+sc.join(', ')+'.';
   $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
   if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
