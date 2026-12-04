@@ -40,11 +40,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .pill.hot{background:var(--red);color:#fff}
 .hbtn{background:#fff;border:3px solid var(--ink);border-radius:99px;width:36px;height:36px;font-weight:900;padding:0}
 .tag{display:inline-block;margin:18px 0 6px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font:900 19px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--red)}
+.tag b{font:inherit}
 .tag span{font-size:12px;background:var(--red);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
 .mis{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--red);padding:10px 14px;font-weight:800;margin:6px 0 16px}
 .mis b{background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;margin-right:8px}
 .stage{min-height:160px}
-/* shared feedback bits */
 .stamp{position:absolute;right:-8px;top:-16px;z-index:3;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.95);border-radius:6px;padding:0 8px;font:900 13px/1.5 "Arial Black",system-ui,sans-serif;transform:rotate(10deg);animation:slam .38s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;white-space:nowrap}
 .stamp.no{border-color:var(--g3);color:var(--g3);font-size:12px;transform:rotate(-6deg)}
 .rsn{display:block;margin-top:8px;padding-top:6px;border-top:2px dashed var(--red);color:var(--red);font:800 13px/1.35 "Trebuchet MS",system-ui,sans-serif}
@@ -58,7 +58,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
-
 /* STAGE 1: live chat */
 .s1{max-width:560px;margin:0 auto;background:#f6f7f9;border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
 .s1 .cbar{background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
@@ -74,7 +73,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .bub.found{background:var(--redsoft);border-color:var(--red)}
 .bub.nope{background:#fff;color:var(--g3);border-color:var(--g3)}
 .bub.missed{border-style:dashed;border-color:var(--red)}
-
 /* STAGE 2: dark console */
 .s2{background:#0d0f15;border:4px solid var(--red);border-radius:12px;box-shadow:0 0 0 4px var(--ink),0 0 40px rgba(212,17,30,.35);font-family:"Courier New",monospace;color:#e9ecf2;padding-bottom:6px;background-image:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.03) 3px 4px)}
 .s2 .cbar{background:var(--red);color:#fff;font-weight:900;padding:6px 14px}
@@ -91,7 +89,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .trow .rsn.no{color:#8f98ad;border-color:#4a5160}
 .s2 .stamp{right:12px;top:8px;background:var(--red);color:#fff;border:0;border-radius:4px;transform:none;animation:fade .25s both;font:900 11px "Courier New",monospace;padding:0 8px}
 .s2 .stamp.no{background:#3a404d;color:#aab1c2}
-
 /* STAGE 3: contacts */
 .s3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .ct{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:14px;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;box-shadow:0 5px 0 var(--ink);animation:drop .3s both}
@@ -111,7 +108,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .ct.missed{border-style:dashed;border-color:var(--red)}
 .s3 .stamp{right:14px;top:-13px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:99px;transform:rotate(-4deg);animation:fade .25s both;font-size:12px}
 .s3 .stamp.no{background:var(--g3);color:#fff}
-
 /* STAGE 4: card table */
 .s4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:rgba(0,0,0,.18);border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 7px 0 var(--ink)}
 .mc{position:relative;height:160px;border:0;background:none;padding:0;perspective:800px}
@@ -125,7 +121,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .mc.missed .f{border-style:dashed;border-color:var(--red)}
 .why4{grid-column:1/-1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
 .why4 p{margin:4px 0;color:var(--red)}
-
 /* STAGE 5: letter */
 .s5{max-width:680px;margin:0 auto}
 .mail{background:#fff;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
@@ -144,14 +139,14 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .opt{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;font:700 14px/1.4 "Trebuchet MS",sans-serif;box-shadow:0 4px 0 var(--ink);animation:drop .3s both}
 .opt:hover:not(:disabled){background:var(--redsoft)}
 .opt.nope{background:var(--g1);color:var(--g3);border-color:var(--g3);box-shadow:none}
-
 /* overlays */
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,38,47,.78);z-index:100;padding:14px}
 .ov.on{display:flex}
 .card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:470px;width:100%;max-height:92vh;overflow:auto}
 .card h2{margin:0 0 6px;font:900 26px/1.1 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif}
 .card p{margin:6px 0 10px;color:#4a5160}
-.card input{width:100%;padding:11px 12px;border:3px solid var(--ink);border-radius:12px;font:inherit;margin-top:6px}
+.card input,.card select{width:100%;padding:11px 12px;border:3px solid var(--ink);border-radius:12px;font:inherit;margin:4px 0 8px;background:#fff}
+.card label{display:block;font-weight:800;font-size:13px}
 .steps{list-style:none;margin:10px 0;padding:0}
 .steps li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
 .steps i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:900 16px system-ui;font-style:normal}
@@ -182,8 +177,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <span class="pill">Time <b id="tm">0:00</b></span>
     <button class="hbtn" id="snd" aria-label="Sound on or off">&#9835;</button>
     <button class="hbtn" id="hq" aria-label="How to play">?</button>
+    <button class="hbtn" id="otb" style="display:none" aria-label="Owner tools">&#9881;</button>
   </div>
-  <div class="tag">Case CX-30571: The transfer that went nowhere<span>Mr Tunde Bakare, fabric trader</span></div>
+  <div class="tag"><b id="ttl"></b><span id="cus"></span></div>
   <div class="mis"><b>Mission</b><span id="mis">Open the case to begin.</span></div>
   <div class="stage" id="stage"></div>
 </main>
@@ -195,7 +191,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <ul class="steps">
 <li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Verify, Engage, Compare and Recommend.</span></li>
 <li><i>2</i><span><b>Every stage looks and plays differently.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
-<li><i>3</i><span><b>Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
+<li><i>3</i><span><b id="hlv">Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
 
@@ -206,103 +202,252 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div id="win" class="ov"><div class="card"><span class="bigstamp">CASE CLOSED</span><div class="big" id="ws"></div><span class="rank" id="wr"></span><p id="wst"></p><p id="wt"></p><p id="smsg"></p>
 <input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div></div></div>
 
+<div id="ot" class="ov"><div class="card"><h2>Owner tools</h2>
+<p>Choose the scenario and settings, then copy the player link and send it out.</p>
+<label>Scenario<select id="osc"></select></label>
+<label>Lives for the whole game<select id="olv"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>
+<label>Stage 4 card peek (seconds)<select id="opk"><option>10</option><option>20</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select></label>
+<div class="acts"><button class="btn alt" id="opv">Preview this scenario</button><button class="btn" id="ocp">Copy player link</button></div>
+<input id="olk" readonly aria-label="Player link"><p id="otm"></p>
+<div class="acts"><button class="btn alt" id="otx">Close</button></div></div></div>
+
 <script>
 /* ===== ORGANISER SETTINGS ===== */
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
 const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=100, PEEK_MS=25000, MISMATCH_MS=1500;
-/* LIVES = total lives for the whole game. LIFE_BONUS = points per spare life at the end.
-   PEEK_MS = how long the Stage 4 cards stay face up. MISMATCH_MS = how long a wrong pair stays visible. */
+/* LIVES and PEEK_MS are the defaults. The owner tools can change them per link. */
 /* ================================ */
 
-/* ---- Stage 1: chat. C = customer message, A = agent message (reason = red flag) ---- */
+/* ===== SCENARIOS: edit the wording here =====
+   Keep these counts in every scenario: chat 4 red flags, log 4 key lines, con 3 right contacts, pairs 4, let 4 blanks (one right option each).
+   C = customer chat line. A = agent chat line (add a reason to make it a red flag).
+   L = log line (add a reason to make it a key line). K = contact (add a reason to make it a right call).
+   P = card pair. G = the right letter sentence. W = a wrong letter sentence plus why it is wrong. */
 const C=(t,time)=>({w:'c',t,time,x:'That is the customer’s side of the story. Look at how the agent responded.'});
 const A=(t,time,ok,x)=>({w:'a',t,time,ok,x:x||'This part of the agent’s reply is fine.'});
-const CHAT=[
- C('Good afternoon. I sent ₦250,000 to my supplier at 3:12 pm today. My account was debited but she says nothing came in.','3:40 pm'),
- A('Hello Mr Bakare. Please give me the transfer reference.','3:41 pm',0,'Reasonable. Asking for the reference is the right start.'),
- C('It is TRF-8841. Her account number ends in 3306. She is holding my goods until I pay.','3:42 pm'),
- A('Noted. I have logged the supplier account as ending 3360.','3:43 pm','The agent recorded different digits from the ones the customer gave (3306).'),
- A('This is probably your supplier’s bank, not us.','3:44 pm','An assumption. Nobody has checked the records yet.'),
- C('So what should I do now?','3:45 pm'),
- A('Just send it again to be safe. We will sort the first one out later.','3:46 pm','Sending it again before checking the first transfer could double the customer’s loss.'),
- A('Your money will be back today, I promise.','3:47 pm','A promise made before checking the records. It may not be possible to keep.'),
- A('I have noted ₦250,000 and reference TRF-8841 on the case.','3:48 pm',0,'Correct. The key details were recorded accurately.'),
- C('Okay. Thank you.','3:49 pm')
-];
-/* ---- Stage 2: trace log ---- */
 const L=(tm,s,t,ok,x)=>({tm,s,t,ok,x});
-const LOG=[
- L('15:12:03','APP','Transfer request received. ₦250,000 to account ending 3306.',0,'The request itself is normal. The problem comes later.'),
- L('15:12:04','CORE','Debit posted. ₦250,000. Ref TRF-8841.','The money left Mr Bakare’s account here.'),
- L('15:12:05','SWITCH','Request sent to the beneficiary bank.',0,'A routine step. Nothing has gone wrong yet.'),
- L('15:12:35','SWITCH','No response from the beneficiary bank. Status: UNKNOWN.','This is where it broke. The transfer timed out with no confirmation.'),
- L('15:12:36','APP','Customer shown: Transaction successful.','The app said “successful” while the real status was unknown.'),
- L('15:12:40','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain the problem.'),
- L('15:45:00','CORE','Auto-reversal for TRF-8841: not posted.','The debit was never returned, so the customer is still out of pocket.'),
- L('15:50:11','APP','Customer session ended.',0,'Routine. Nothing to learn here.')
-];
-/* ---- Stage 3: contacts ---- */
 const K=(n,ini,t,ok,x)=>({n,ini,t,ok,x});
-const CON=[
- K('Transfers Operations','TO','Confirm the final status of TRF-8841 with the switch.','They can see the true status of the transfer.'),
- K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
- K('Beneficiary Bank Support','BB','Confirm no credit arrived and check for a pending posting.','Only they can confirm what happened on their side.'),
- K('Card Operations','CO','Ask about the card transaction.',0,'This was a transfer, not a card transaction.'),
- K('Mr Bakare','TB','Update him and explain what happens next.','The customer must be kept informed.'),
- K('Mrs Ngozi Eze, supplier','NE','Ask her whether the money arrived.',0,'She is not our customer. Go through her bank and do not share his account details.')
+const P=(c,r,why)=>({c,r,why});
+const G=t=>({t,ok:1});
+const W=(t,w)=>({t,w});
+const SCN=[
+/* 1 */
+{title:'Case CX-30571: The transfer that went nowhere',who:'Mr Bakare',full:'Mr Tunde Bakare',role:'fabric trader',trace:'TRF-8841',subj:'Your transfer TRF-8841',team:'Transfers Operations',
+ story:['Mr Tunde Bakare, a fabric trader, chatted in on Friday afternoon. He sent ₦250,000 to his supplier. His account was debited, but she never got the money and is holding his goods. The first agent handled the chat. Read it closely.','Time to stop guessing and trace the money. The transaction log for TRF-8841 is on your screen. Every line is real, but only some of them tell you what went wrong.','The log shows a transfer that timed out. You cannot fix that from your desk. Pick up the phone, but be careful who you call.','The answers are back. Now check Mr Bakare’s story against the records. You get a good look at the cards before they flip face down.','You know what happened. Now write it up: the message that goes to Mr Bakare, and one line for the team that owns the fix.'],
+ chat:[
+  C('Good afternoon. I sent ₦250,000 to my supplier at 3:12 pm today. My account was debited but she says nothing came in. Her account ends in 3306.','3:40 pm'),
+  A('Hello Mr Bakare. Please give me the transfer reference.','3:41 pm',0,'Reasonable. Asking for the reference is the right start.'),
+  C('It is TRF-8841. She is holding my goods until I pay.','3:42 pm'),
+  A('Noted. I have logged the supplier account as ending 3360.','3:43 pm','The agent recorded different digits from the ones the customer gave (3306).'),
+  A('This is probably your supplier’s bank, not us.','3:44 pm','An assumption. Nobody has checked the records yet.'),
+  C('So what should I do now?','3:45 pm'),
+  A('Just send it again to be safe. We will sort the first one out later.','3:46 pm','Sending it again before checking the first transfer could double the customer’s loss.'),
+  A('Your money will be back today, I promise.','3:47 pm','A promise made before checking the records. It may not be possible to keep.')],
+ log:[
+  L('15:12:03','APP','Transfer request received. ₦250,000 to account ending 3306.',0,'The request itself is normal. The problem comes later.'),
+  L('15:12:04','CORE','Debit posted. ₦250,000. Ref TRF-8841.','The money left Mr Bakare’s account here.'),
+  L('15:12:05','SWITCH','Request sent to the beneficiary bank.',0,'A routine step. Nothing has gone wrong yet.'),
+  L('15:12:35','SWITCH','No response from the beneficiary bank. Status: UNKNOWN.','This is where it broke. The transfer timed out with no confirmation.'),
+  L('15:12:36','APP','Customer shown: Transaction successful.','The app said “successful” while the real status was unknown.'),
+  L('15:12:40','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain the problem.'),
+  L('15:45:00','CORE','Auto-reversal for TRF-8841: not posted.','The debit was never returned, so the customer is still out of pocket.'),
+  L('15:50:11','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
+ con:[
+  K('Transfers Operations','TO','Confirm the final status of TRF-8841 with the switch.','They can see the true status of the transfer.'),
+  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
+  K('Beneficiary Bank Support','BB','Confirm no credit arrived and check for a pending posting.','Only they can confirm what happened on their side.'),
+  K('Card Operations','CO','Ask about the card transaction.',0,'This was a transfer, not a card transaction.'),
+  K('Mr Bakare','TB','Update him and explain what happens next.','The customer must be kept informed.'),
+  K('Mrs Ngozi Eze, supplier','NE','Ask her whether the money arrived.',0,'She is not our customer. Go through her bank and do not share his account details.')],
+ pairs:[
+  P('“I was debited ₦250,000.”','Ledger: debit of ₦250,000, ref TRF-8841, 15:12.','The ledger confirms the debit.'),
+  P('“My supplier never got it.”','Beneficiary bank: no credit received for TRF-8841.','The beneficiary bank confirms nothing arrived.'),
+  P('“My app said it went through.”','Switch log: response timed out, status unknown.','The app said successful while the switch status was unknown.'),
+  P('“I have not been refunded.”','Auto-reversal for TRF-8841: not yet posted.','The reversal has not posted, so no money came back.')],
+ let:[
+  [G('I am sorry for the stress this has caused. Your ₦250,000 left your account but did not reach your supplier.'),W('Your transfer was successful, so please ask your supplier to check again.','The records show the transfer did not complete. This contradicts the evidence.'),W('We cannot comment on transfers to other banks.','This ignores the customer’s problem.')],
+  [W('We think the problem is on your supplier’s side.','An assumption. The evidence points to a timeout, not the supplier.'),G('Our records show the transfer timed out at the interbank step and the reversal has not yet posted.'),W('The system is sometimes slow, so please be patient.','Vague. It does not tell the customer what actually happened.')],
+  [W('Please send the money again and we will refund the first one later.','This risks doubling his loss.'),W('You will be refunded today. We guarantee it.','A guarantee we cannot be sure of yet.'),G('We have asked Transfers Operations and the beneficiary bank to confirm the status, and we will update you within the agreed timeline.')],
+  [G('Review why the app shows “successful” when the switch status is unknown, and fix the root cause.'),W('Tell customers to wait 24 hours before reporting a transfer.','This pushes the problem back onto customers.'),W('No action needed. Timeouts are normal.','Repeat issues mean the root cause was never fixed.')]],
+ ending:'Mr Bakare’s ₦250,000 is back in his account, and he hears it from you first. His supplier releases the goods. The Transfers team is fixing why the app said “successful” when the status was unknown. First time right.'},
+/* 2 */
+{title:'Case CX-20418: The double debit',who:'Mrs Obi',full:'Mrs Adaeze Obi',role:'schoolteacher',trace:'ACCT 4417',subj:'Your POS debit of ₦45,000',team:'Card Operations',
+ story:['Mrs Adaeze Obi, a schoolteacher, chatted in on Saturday. She paid ₦45,000 at Fresh Mart by POS and was debited twice. The first agent handled the chat. Read it closely.','Time to check the facts. Mrs Obi’s account and the POS trace are on screen. Some lines look alike, but only some explain the double debit.','The trace shows two debits and a pending reversal. The branch cannot see how the POS posted them. You need other teams, but be careful who you call.','The replies are in. Now check Mrs Obi’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: a duplicate POS debit and a reversal that never landed. Write the message to Mrs Obi and one line for the team that owns the fix.'],
+ chat:[
+  C('Good morning. I paid ₦45,000 at Fresh Mart with my card yesterday and was debited twice. Please help.','10:05 am'),
+  A('Good morning Mrs Obi. May I have the date and time of the purchase?','10:06 am',0,'Reasonable. The time helps to find the transactions.'),
+  C('Yesterday at about 2 pm. The two alerts came one minute apart.','10:07 am'),
+  A('Customers often misread alerts. I think you were only charged once.','10:08 am','An assumption. Nobody has checked the account yet.'),
+  A('I have recorded the amount as ₦54,000.','10:09 am','The amount is wrong. The customer said ₦45,000.'),
+  C('I need the money back this week, please.','10:10 am'),
+  A('Please just wait and see if it reverses by itself.','10:11 am','Waiting without checking leaves her money stuck and the complaint without an owner.'),
+  A('Don’t worry, I have already refunded you.','10:12 am','A claim that was never checked or done. Nothing has been refunded.')],
+ log:[
+  L('13:58:10','APP','Card tapped at Fresh Mart, Terminal 7731.',0,'Normal. The purchase starts here.'),
+  L('14:02:11','CORE','POS debit ₦45,000. Terminal 7731. Approved.','The first debit for the purchase.'),
+  L('14:03:09','CORE','POS debit ₦45,000. Terminal 7731. Approved.','A second identical debit one minute later.'),
+  L('14:03:10','SWITCH','Repeat request, same terminal and amount. No duplicate check triggered.','The system did not catch the repeat.'),
+  L('14:03:30','SMS','Two debit alerts sent to customer.',0,'Routine alerts. They show what the customer saw, not the cause.'),
+  L('15:30:00','CORE','Reversal ₦45,000 raised. Status: Pending.','A reversal exists, but the money is not back yet.'),
+  L('16:00:00','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
+ con:[
+  K('Card Operations','CO','Confirm how the second POS debit posted and chase the pending reversal.','They own POS posting and reversals.'),
+  K('Branch Manager','BM','Ask for a ₦45,000 refund from petty cash.',0,'This bypasses the process and leaves the real reversal unresolved.'),
+  K('POS Merchant Support','MS','Request the Terminal 7731 log and the Fresh Mart receipt.','The merchant record shows whether it was one sale or two.'),
+  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
+  K('Mrs Obi','AO','Confirm her details and tell her what happens next.','The customer must be kept informed.'),
+  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a POS debit.')],
+ pairs:[
+  P('“I was debited twice.”','Two ₦45,000 POS debits at 14:02 and 14:03, Terminal 7731.','The ledger shows both debits.'),
+  P('“It was one purchase.”','Fresh Mart receipt: one sale of ₦45,000.','The merchant confirms a single sale.'),
+  P('“The alerts came a minute apart.”','SMS log: debit alerts at 14:02 and 14:03.','The alert times match her account.'),
+  P('“I have not been refunded.”','Reversal of ₦45,000 raised 15:30. Status: pending.','The reversal exists but has not credited her.')],
+ let:[
+  [G('I am sorry for the stress this has caused. Your ₦45,000 was debited twice for one purchase.'),W('Your card was charged once, so there is nothing to refund.','The records show two debits. This contradicts the evidence.'),W('We cannot discuss merchant payments.','This ignores the customer’s problem.')],
+  [W('We think you may have made two purchases.','An assumption. The merchant receipt shows one sale.'),W('The system is sometimes slow, so please be patient.','Vague. It does not say what happened.'),G('Our records show two identical POS debits one minute apart, and one reversal is still pending.')],
+  [W('Please contact the shop to ask for your money.','The refund is ours to chase, not hers.'),G('We have asked Card Operations to complete the reversal and will update you within the agreed timeline.'),W('We guarantee you will be refunded tomorrow.','A guarantee we cannot yet make.')],
+  [W('Remind customers to keep their receipts.','This puts the burden on customers and fixes nothing.'),W('No action needed. It was a one-off.','A duplicate can happen again without a root-cause check.'),G('Report the duplicate POS posting on Terminal 7731 for a root-cause review.')]],
+ ending:'Mrs Obi’s ₦45,000 is credited and she hears it from you first. Terminal 7731 goes to Card Operations for a root-cause review. First time right.'},
+/* 3 */
+{title:'Case CX-31204: The ATM that kept the cash',who:'Mr Nwosu',full:'Mr Emeka Nwosu',role:'driver',trace:'ATM 0457',subj:'Your ATM withdrawal of ₦50,000',team:'Settlement and ATM Operations',
+ story:['Mr Emeka Nwosu, a driver, chatted in on Monday morning. He withdrew ₦50,000 at an ATM. The screen showed an error and no cash came out, but his account was debited. The first agent handled the chat. Read it closely.','Time to check the facts. The ATM journal and account log are on screen. Only some lines explain what happened.','The journal points to a dispenser fault. The branch cannot fix that alone. Pick up the phone, but be careful who you call.','The replies are in. Now check Mr Nwosu’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: a failed dispense and a debit that was never reversed. Write the message to Mr Nwosu and one line for the team that owns the fix.'],
+ chat:[
+  C('Hello. I withdrew ₦50,000 at your ATM today. No cash came out but I was debited.','9:12 am'),
+  A('Hello Mr Nwosu. Which ATM was it, and what time?','9:13 am',0,'Reasonable. The location and time are needed.'),
+  C('ATM 0457 near the bus stop, about 8:40 am. The screen said “unable to dispense”.','9:14 am'),
+  A('The ATM never makes mistakes. You probably collected the cash.','9:15 am','An assumption. The ATM journal has not been checked.'),
+  A('I have noted the withdrawal as ₦5,000.','9:16 am','The amount is wrong. The customer said ₦50,000.'),
+  C('Please, I need that money for work today.','9:17 am'),
+  A('Come back to the branch in two weeks if nothing happens.','9:18 am','A two-week wait with no follow-up leaves him without his money and the case without an owner.'),
+  A('It will be back in your account within the hour, I promise.','9:19 am','A promise made before checking the journal. It may not be possible to keep.')],
+ log:[
+  L('08:39:50','ATM','Card inserted. PIN accepted.',0,'Normal. The withdrawal starts here.'),
+  L('08:40:12','CORE','Debit posted. ₦50,000. Terminal 0457.','The money left the account here.'),
+  L('08:40:15','ATM','Cash dispenser fault. Notes not presented.','This is where it broke. The machine did not give out the cash.'),
+  L('08:40:20','ATM','Receipt printed: Transaction failed.',0,'This matches what the customer saw, but it is not the cause.'),
+  L('08:41:00','CORE','Auto-reversal check: no reversal posted.','The debit was not returned.'),
+  L('17:00:00','ATM','End-of-day count: ₦50,000 surplus at Terminal 0457.','The machine holds ₦50,000 more than expected, which backs his claim.'),
+  L('17:05:00','SMS','Debit alert sent to customer.',0,'Routine. Nothing to learn here.')],
+ con:[
+  K('ATM Operations','AO','Confirm the dispenser fault and the end-of-day cash count.','They can read the ATM journal and count.'),
+  K('ATM Vendor','AV','Ask for a replacement machine.',0,'Premature. Confirm what happened first.'),
+  K('Settlement','ST','Ask them to complete the reversal of ₦50,000.','They own reversals for failed ATM transactions.'),
+  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
+  K('Mr Nwosu','EN','Update him and explain what happens next.','The customer must be kept informed.'),
+  K('Branch Manager','BM','Ask for ₦50,000 from petty cash.',0,'This bypasses the process and leaves the real reversal unresolved.')],
+ pairs:[
+  P('“I was debited ₦50,000.”','Ledger: debit of ₦50,000 at 08:40, Terminal 0457.','The ledger confirms the debit.'),
+  P('“No cash came out.”','ATM journal: dispenser fault, notes not presented.','The journal confirms the fault.'),
+  P('“The screen said unable to dispense.”','Receipt log: transaction failed at 08:40.','The receipt matches what he saw.'),
+  P('“I have not been refunded.”','No reversal posted. Cash count shows a ₦50,000 surplus.','No reversal posted, and the surplus backs his claim.')],
+ let:[
+  [W('The ATM records show that you collected the cash.','The journal shows the opposite.'),G('I am sorry for the stress this has caused. Your ₦50,000 was debited but the ATM did not give you the cash.'),W('ATM complaints are handled by the vendor, not us.','The bank owns the customer and the case.')],
+  [G('Our records show a dispenser fault at the ATM and the end-of-day count is ₦50,000 over, which supports your claim.'),W('We think you may have forgotten to take the cash.','An assumption with no evidence behind it.'),W('ATMs sometimes have problems, so please be patient.','Vague. It does not tell him what happened.')],
+  [W('Please come back in two weeks if it has not returned.','This leaves him waiting with no owner for the case.'),W('The money will be back in one hour. We guarantee it.','A guarantee we cannot yet make.'),G('We have asked Settlement to reverse the ₦50,000 and will update you within the agreed timeline.')],
+  [W('Tell customers to use another ATM.','This avoids the problem and fixes nothing.'),G('Review why failed dispenses at ATM 0457 are not reversed automatically, and check the machine.'),W('No action needed. ATM faults are normal.','Repeat issues mean the root cause was never fixed.')]],
+ ending:'Mr Nwosu’s ₦50,000 is back in his account, and he hears it from you first. ATM 0457 is checked and its reversal process is reviewed. First time right.'},
+/* 4 */
+{title:'Case CX-32017: The purchase she never made',who:'Ms Musa',full:'Ms Zainab Musa',role:'nurse',trace:'CARD ****2290',subj:'Your unrecognised card debit',team:'Fraud and Card Operations',
+ story:['Ms Zainab Musa, a nurse, chatted in early on Wednesday. A ₦180,000 online debit hit her card from a shop she has never used. The first agent handled the chat. Read it closely.','Time to trace the card. The card log is on screen. Some lines are routine, but a few show how this debit got through.','The log shows a debit that should have been stopped. You need the right teams, but be careful who you call.','The replies are in. Now check Ms Musa’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: an unusual online debit, a skipped security check and a card left open. Write the message to Ms Musa and one line for the team that owns the fix.'],
+ chat:[
+  C('Hello. There is a ₦180,000 online debit on my card from a shop I have never used. I did not make it.','6:48 am'),
+  A('I am sorry to hear that, Ms Musa. Is your card with you now?','6:49 am',0,'Reasonable. It is a sensible first question.'),
+  C('Yes, it is in my bag. I have not shared my PIN or OTP with anyone.','6:50 am'),
+  A('You must have shared your details. Customers usually do.','6:51 am','An assumption that blames the customer before anything is checked.'),
+  A('There is no need to block the card. Just watch it for a few days.','6:52 am','The card was left open, so more unauthorised debits could follow.'),
+  A('I have recorded the debit as ₦18,000.','6:53 am','The amount is wrong. The customer said ₦180,000.'),
+  C('Please do something, I am very worried.','6:54 am'),
+  A('Your money will definitely be returned today.','6:55 am','A promise made before checking the records. It may not be possible to keep.')],
+ log:[
+  L('02:14:08','SWITCH','Card-not-present request. New merchant. Device not seen before.','An unusual pattern: a new merchant and an unfamiliar device.'),
+  L('02:14:10','CORE','Debit posted. ₦180,000.','The money left the account here.'),
+  L('02:14:11','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain how it got through.'),
+  L('02:14:12','CORE','Extra authentication step not applied to this transaction.','The usual extra security check was skipped.'),
+  L('06:45:00','APP','Customer logged in from her usual phone.',0,'Routine. It does not show the fault.'),
+  L('06:50:00','CORE','Card status: active. No block in place.','The card stayed open, so more debits were possible.'),
+  L('07:10:00','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
+ con:[
+  K('Fraud Desk','FD','Review the transaction and block the card.','They can investigate and stop further debits.'),
+  K('Her employer','HE','Ask her hospital to confirm she was off shift.',0,'Her employer has no part in this and it exposes her private account matters.'),
+  K('Card Operations','CO','Issue a replacement card.','They issue the new card once the old one is blocked.'),
+  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a card debit.'),
+  K('Ms Musa','ZM','Confirm she has the card and explain what happens next.','The customer must be kept informed.'),
+  K('Branch Manager','BM','Approve a ₦180,000 refund now.',0,'A refund before the investigation bypasses the process.')],
+ pairs:[
+  P('“I did not make this purchase.”','Card-not-present request from a new merchant and an unfamiliar device.','The pattern does not match her normal use.'),
+  P('“My card is in my bag.”','Card use log: no in-person use at the time.','The card was not used physically.'),
+  P('“I never shared my PIN or OTP.”','Extra authentication was not applied to this transaction.','No codes were needed because the check was skipped.'),
+  P('“Nobody has blocked my card.”','Card status: active, no block placed.','The card was never blocked.')],
+ let:[
+  [W('You must have shared your card details, so we cannot help.','An assumption that blames the customer.'),W('Please monitor your card for a few days.','Leaving the card open invites more debits.'),G('I am sorry for the worry this has caused. We have blocked your card to stop any further debits.')],
+  [G('Our records show a ₦180,000 online debit from a new merchant, and an extra security check was not applied.'),W('We think a family member used your card.','An assumption with no evidence behind it.'),W('Fraud happens to many customers, so please be patient.','Vague and dismissive.')],
+  [W('You will be refunded today. We guarantee it.','A guarantee we cannot yet make.'),G('We have asked the Fraud team to investigate and will update you within the agreed timeline. A replacement card is on its way.'),W('Please go to the police first and come back with a report.','This delays our own investigation.')],
+  [W('Tell customers to avoid online shopping.','This pushes the problem onto customers.'),W('No action needed. Fraud attempts are normal.','Repeat issues mean the root cause was never fixed.'),G('Review why the extra security check was skipped on this transaction and close the gap.')]],
+ ending:'Ms Musa’s card is blocked, a replacement is on its way, and her ₦180,000 case is with the Fraud team. The skipped security check is being reviewed so it does not happen to the next customer. First time right.'},
+/* 5 */
+{title:'Case CX-33480: The account that went quiet',who:'Mr Okafor',full:'Mr Chidi Okafor',role:'restaurant owner',trace:'ACCT 7716',subj:'Your account restriction',team:'Customer Due Diligence',
+ story:['Mr Chidi Okafor, a restaurant owner, chatted in on Tuesday morning. His transfers keep failing, he has staff to pay, and nobody told him why. The first agent handled the chat. Read it closely.','Time to check the facts. The account log is on screen. Only some lines explain why the account was restricted.','The log shows a restriction the customer knew nothing about. You need the right teams, but be careful who you call.','The replies are in. Now check Mr Okafor’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: an expired ID, a reminder that went astray and a restriction nobody explained. Write the message to Mr Okafor and one line for the team that owns the fix.'],
+ chat:[
+  C('My account is restricted and my transfers keep failing. I have staff to pay today. Nobody told me anything.','8:30 am'),
+  A('I am sorry, Mr Okafor. Let me look into it. May I confirm your account number?','8:31 am',0,'Reasonable. Confirming the account is the right start.'),
+  C('It ends in 7716.','8:32 am'),
+  A('The system did it, so there is nothing we can do.','8:33 am','This brushes the customer off without checking why the restriction was placed.'),
+  A('You probably did something wrong with your account.','8:34 am','An assumption that blames the customer before anything is checked.'),
+  A('I have noted your account as ending 7761.','8:35 am','The digits were recorded wrongly. The customer said 7716.'),
+  C('Please, my staff are waiting.','8:36 am'),
+  A('I will unlock the account myself right now.','8:37 am','Not an agent’s call, and not yet verified. A restriction is cleared through the proper team.')],
+ log:[
+  L('30 Oct','APP','Monthly statement generated.',0,'Routine. Nothing to learn here.'),
+  L('01 Nov','CORE','KYC check: ID document on file expired 28 Oct.','The expired ID is what triggered the restriction.'),
+  L('02 Nov','SMS','KYC reminder sent to the old phone number on file.','The reminder went to an outdated number, so he never got it.'),
+  L('04 Nov','CORE','Account restricted: no outgoing transfers.','The restriction was placed here.'),
+  L('04 Nov','SMS','Restriction notice: not sent.','The customer was never told.'),
+  L('05 Nov','APP','Transfer attempt declined.',0,'This is the symptom he saw, not the cause.'),
+  L('05 Nov','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
+ con:[
+  K('Customer Due Diligence','DD','Confirm what is needed to clear the restriction.','They own KYC checks and restrictions.'),
+  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
+  K('Account Services','AS','Update his phone number and record the new ID.','They can fix the contact details that caused the missed reminder.'),
+  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a restriction.'),
+  K('Mr Okafor','CO','Explain why it happened and what he needs to bring.','The customer must be kept informed.'),
+  K('Branch Manager','BM','Override the restriction today.',0,'An override skips the checks the restriction exists for.')],
+ pairs:[
+  P('“My transfers keep failing.”','Transfer attempts declined: account restricted.','The declines come from the restriction.'),
+  P('“Nobody told me anything.”','Restriction notice: not sent.','No notice went out.'),
+  P('“I never got a reminder.”','KYC reminder sent to an outdated phone number.','The reminder went to the wrong number.'),
+  P('“My ID is fine.”','ID document on file expired 28 Oct.','The ID on file is out of date, which triggered the restriction.')],
+ let:[
+  [W('Your account is fine. Please try the transfer again.','The records show the account is restricted.'),W('Restrictions are automatic, so we cannot help.','This brushes the customer off.'),G('I am sorry for the disruption. Your account has a restriction that stopped your transfers, and nobody told you.')],
+  [W('We think you ignored our reminders.','An assumption. The reminder never reached him.'),G('Our records show the ID on file expired and our reminder went to an old phone number.'),W('There was a system issue and it will be fixed soon.','Vague. It does not say what happened.')],
+  [W('We will lift the restriction today without any documents.','This skips the checks the restriction exists for.'),W('Please wait and the restriction will lift itself.','It will not lift itself. This leaves him waiting.'),G('Please bring your current ID to the branch. We will update your details, clear the restriction through the proper team, and update you within the agreed timeline.')],
+  [G('Review how restriction notices and reminders reach customers, and check that contact numbers are current.'),W('Tell customers to check their accounts every day.','This pushes the problem onto customers.'),W('No action needed. Restrictions are normal.','Repeat issues mean the root cause was never fixed.')]],
+ ending:'Mr Okafor’s account is cleared once he updates his ID, and he knows exactly why it happened. Reminders and restriction notices are being reviewed so customers hear before a restriction, not after. First time right.'}
 ];
-/* ---- Stage 4: memory pairs ---- */
-const PAIRS=[
- {c:'“I was debited ₦250,000.”',r:'Ledger: debit of ₦250,000, ref TRF-8841, 15:12.',why:'The ledger confirms the debit.'},
- {c:'“My supplier never got it.”',r:'Beneficiary bank: no credit received for TRF-8841.',why:'The beneficiary bank confirms nothing arrived.'},
- {c:'“My app said it went through.”',r:'Switch log: response timed out, status unknown.',why:'The app said successful while the switch status was unknown.'},
- {c:'“I have not been refunded.”',r:'Auto-reversal for TRF-8841: not yet posted.',why:'The reversal has not posted, so no money came back.'}
-];
-/* ---- Stage 5: letter blanks ---- */
-const LET=[
- {ph:'[choose how to open]',opts:[
-  {t:'I am sorry for the stress this has caused. Your ₦250,000 left your account but did not reach your supplier.',ok:1},
-  {t:'Your transfer was successful, so please ask your supplier to check again.',w:'The records show the transfer did not complete. This contradicts the evidence.'},
-  {t:'We cannot comment on transfers to other banks.',w:'This ignores the customer’s problem.'}]},
- {ph:'[choose what we found]',opts:[
-  {t:'We think the problem is on your supplier’s side.',w:'An assumption. The evidence points to a timeout, not the supplier.'},
-  {t:'Our records show the transfer timed out at the interbank step and the reversal has not yet posted.',ok:1},
-  {t:'The system is sometimes slow, so please be patient.',w:'Vague. It does not tell the customer what actually happened.'}]},
- {ph:'[choose the next step]',opts:[
-  {t:'Please send the money again and we will refund the first one later.',w:'This risks doubling his loss.'},
-  {t:'You will be refunded today. We guarantee it.',w:'A guarantee we cannot be sure of yet.'},
-  {t:'We have asked Transfers Operations and the beneficiary bank to confirm the status, and we will update you within the agreed timeline.',ok:1}]},
- {ph:'[choose the root-cause fix]',opts:[
-  {t:'Review why the app shows “successful” when the switch status is unknown, and fix the root cause.',ok:1},
-  {t:'Tell customers to wait 24 hours before reporting a transfer.',w:'This pushes the problem back onto customers.'},
-  {t:'No action needed. Timeouts are normal.',w:'Repeat issues mean the root cause was never fixed.'}]}
-];
+const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
- {n:'Review',ok:'RED FLAG',no:'CHECKS OUT',need:4,
-  story:'Mr Tunde Bakare, a fabric trader, chatted in on Friday afternoon. He sent ₦250,000 to his supplier. His account was debited, but she never got the money and is holding his goods. The first agent handled the chat. Read it closely.',
-  mis:'Find the 4 red flags in how the first agent handled the chat.'},
- {n:'Verify',ok:'KEY EVENT',no:'ROUTINE',need:4,
-  story:'Time to stop guessing and trace the money. The transaction log for TRF-8841 is on your screen. Every line is real, but only some of them tell you what went wrong.',
-  mis:'Tap the 4 log lines that show where the money got stuck.'},
- {n:'Engage',ok:'CONNECTED',no:'WRONG NUMBER',need:3,
-  story:'The log shows a transfer that timed out. You cannot fix that from your desk. Pick up the phone, but be careful who you call.',
-  mis:'Call the 3 right contacts.'},
- {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,
-  story:'The answers are back. Now check Mr Bakare’s story against the records. You get a good look at the cards before they flip face down.',
-  mis:'Memorise the cards, then match each claim to its record.'},
- {n:'Recommend',ok:'SENT',no:'NO',need:4,
-  story:'You know what happened. Now write it up: the message that goes to Mr Bakare, and one line for the team that owns the fix.',
-  mis:'Pick the right sentence for each blank in the message.'}
+ {n:'Review',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the first agent handled the chat.'},
+ {n:'Verify',ok:'KEY EVENT',no:'ROUTINE',need:4,mis:'Tap the 4 log lines that show where things went wrong.'},
+ {n:'Engage',ok:'CONNECTED',no:'WRONG NUMBER',need:3,mis:'Call the 3 right contacts.'},
+ {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,mis:'Memorise the cards, then match each claim to its record.'},
+ {n:'Recommend',ok:'SENT',no:'NO',need:4,mis:'Pick the right sentence for each blank in the message.'}
 ];
-const ENDING='Mr Bakare’s ₦250,000 is back in his account, and he hears it from you first. His supplier releases the goods. The Transfers team is fixing why the app said “successful” when the status was unknown. First time right.';
 
 const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let maxLives=LIVES,peekMs=PEEK_MS,sx=0,owner=false;
 let dead=false,si=0,found=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,lock=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],drawId=0,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
+const D=()=>SCN[sx];
+(function(){
+  const h=location.hash,m=h.match(/^#s([1-5])(?:-l(\d)-p(\d{1,3}))?$/);
+  if(m){sx=+m[1]-1;if(m[2]){maxLives=Math.max(1,Math.min(+m[2],9));peekMs=Math.max(5,Math.min(+m[3],120))*1000;}}
+  if(h==='#owner')owner=true;
+  lives=maxLives;
+})();
+addEventListener('hashchange',()=>location.reload());
 try{EMAIL=localStorage.getItem('jemail')||'';}catch(e){}
 $('#emi').value=EMAIL;$('#emi').placeholder='name@'+(EMAIL_DOMAIN||'yourcompany.com');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -310,6 +455,7 @@ const secs=()=>Math.floor((acc+(t0?Date.now()-t0:0))/1000);
 function run(){if(t0)return;t0=Date.now();tick=setInterval(()=>{$('#tm').textContent=fmt(secs());},500);}
 function stop(){if(!t0)return;acc+=Date.now()-t0;t0=0;clearInterval(tick);$('#tm').textContent=fmt(secs());}
 function toast(m){const p=$('#pn');p.textContent=m;p.style.display='block';clearTimeout(pt);pt=setTimeout(()=>{p.style.display='none';},1600);}
+function setTag(){$('#ttl').textContent=D().title;$('#cus').textContent=D().full+', '+D().role;$('#hlv').textContent=maxLives+(maxLives===1?' life':' lives')+' for the whole game.';}
 
 function beep(f1,f2,d,type){
   if(!SND)return;
@@ -335,7 +481,7 @@ function hud(){
   const sl=$('#slots');sl.textContent='';
   for(let i=0;i<need;i++)sl.appendChild(el('span','slot'+(i<found?' on':''),'\u2691'));
   const h=$('#hearts');h.textContent='';
-  for(let i=0;i<LIVES;i++)h.appendChild(el('span',i>=lives?'x':'','\u2665'));
+  for(let i=0;i<maxLives;i++)h.appendChild(el('span',i>=lives?'x':'','\u2665'));
   $('#sc').textContent=score;
   const k=$('#stk');k.textContent='Streak '+streak;k.className='pill'+(streak>=2?' hot':'');
 }
@@ -353,7 +499,6 @@ function hurt(){
 function after(){if(found>=need)endStage(true);}
 function stageBox(){const b=$('#stage');b.className='stage s'+(si+1);b.textContent='';return b;}
 
-/* ---- shared tap logic for stages 1 to 3 ---- */
 function tapPick(b,it){
   if(over||busy||b.dataset.d)return;b.dataset.d=1;
   const go=()=>{
@@ -365,51 +510,47 @@ function tapPick(b,it){
   if(si===2){busy=true;b.classList.add('ringing');const c=b.querySelector('.call');if(c)c.textContent='\u260E Calling...';setTimeout(go,800);}
   else go();
 }
-/* ---- stage 1: chat ---- */
 function drawChat(){
-  const box=stageBox();CUR=CHAT;
-  const bar=el('div','cbar');bar.append(el('i','','T'),el('span','','Mr Tunde Bakare'),el('small','','LIVE CHAT'));
+  const box=stageBox(),d=D();CUR=d.chat;
+  const bar=el('div','cbar');bar.append(el('i','',d.full.replace(/^(Mr|Mrs|Ms) /,'').charAt(0)),el('span','',d.full),el('small','','LIVE CHAT'));
   const ch=el('div','chat');
-  CHAT.forEach((m,i)=>{
+  CUR.forEach((m,i)=>{
     const b=el('button','bub '+m.w);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    b.append(el('span','who',m.w==='c'?'Mr Bakare':'First agent'),el('span','',m.t),el('small','',m.time));
+    b.append(el('span','who',m.w==='c'?d.who:'First agent'),el('span','',m.t),el('small','',m.time));
     b.onclick=()=>tapPick(b,m);ch.appendChild(b);
   });
   box.append(bar,ch);
 }
-/* ---- stage 2: console ---- */
 function drawConsole(){
-  const box=stageBox();CUR=LOG;
-  box.appendChild(el('div','cbar','TRANSACTION TRACE  //  TRF-8841'));
-  LOG.forEach((m,i)=>{
+  const box=stageBox(),d=D();CUR=d.log;
+  box.appendChild(el('div','cbar','TRACE  //  '+d.trace));
+  CUR.forEach((m,i)=>{
     const b=el('button','trow '+m.s);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
     b.append(el('span','tm',m.tm),el('span','sy',m.s),el('span','',m.t));
     b.onclick=()=>tapPick(b,m);box.appendChild(b);
   });
 }
-/* ---- stage 3: contacts ---- */
 function drawContacts(){
-  const box=stageBox();CUR=CON;
-  CON.forEach((m,i)=>{
+  const box=stageBox();CUR=D().con;
+  CUR.forEach((m,i)=>{
     const b=el('button','ct');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
     const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','\u260E Tap to call'));
     b.append(el('span','av',m.ini),tx);b.onclick=()=>tapPick(b,m);box.appendChild(b);
   });
 }
-/* ---- stage 4: memory ---- */
 function drawMemory(){
   const box=stageBox();const id=++drawId;first=null;lock=true;
-  MC=shuffle(PAIRS.flatMap((p,k)=>[{id:k,k:'CLAIM',t:p.c},{id:k,k:'RECORD',t:p.r}]));MB=[];
+  MC=shuffle(D().pairs.flatMap((p,k)=>[{id:k,k:'CLAIM',t:p.c},{id:k,k:'RECORD',t:p.r}]));MB=[];
   MC.forEach((c,i)=>{
     const b=el('button','mc up'),inn=el('span','in'),f=el('span','f'),bk=el('span','b','?');
     b.type='button';f.append(el('small','',c.k),el('span','',c.t));inn.append(bk,f);b.appendChild(inn);
     b.onclick=()=>flip(i);box.appendChild(b);MB.push(b);
   });
-  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(PEEK_MS/1000)+' seconds, or tap the button when you are ready.');w.id='why4';
+  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(peekMs/1000)+' seconds, or tap the button when you are ready.');w.id='why4';
   const rb=el('button','btn','I’m ready');rb.type='button';rb.style.cssText='display:block;margin-top:8px;padding:6px 16px;font-size:14px';w.appendChild(rb);box.appendChild(w);
   let hidden=false;
   const hide=()=>{if(hidden||id!==drawId||over)return;hidden=true;MB.forEach(b=>b.classList.remove('up'));lock=false;w.textContent='Find the 4 pairs. A wrong pair costs a life.';};
-  rb.onclick=hide;setTimeout(hide,PEEK_MS);
+  rb.onclick=hide;setTimeout(hide,peekMs);
 }
 function flip(i){
   const b=MB[i];if(over||lock||b.classList.contains('up'))return;
@@ -419,35 +560,34 @@ function flip(i){
   if(A1.id===B1.id){
     MB[a].classList.add('ok');b.classList.add('ok');
     const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
-    w.appendChild(el('p','',PAIRS[A1.id].why));burst(b);award();after();
+    w.appendChild(el('p','',D().pairs[A1.id].why));burst(b);award();after();
   }else{
     lock=true;hurt();
     if(lives<=0){endStage(false);return;}
     setTimeout(()=>{if(over)return;MB[a].classList.remove('up');b.classList.remove('up');lock=false;},MISMATCH_MS);
   }
 }
-/* ---- stage 5: letter ---- */
 function drawLetter(){
-  const box=stageBox();cur=0;
+  const box=stageBox(),d=D();cur=0;
   const m=el('div','mail'),h=el('div','mhd'),body=el('div','mbody');
-  const to=el('div');to.append(el('b','','To: '),'Mr Tunde Bakare');
-  const sub=el('div');sub.append(el('b','','Subject: '),'Your transfer TRF-8841');
+  const to=el('div');to.append(el('b','','To: '),d.full);
+  const sub=el('div');sub.append(el('b','','Subject: '),d.subj);
   h.append(to,sub);
-  BS=LET.map(x=>el('span','blank',x.ph));
+  BS=PH.map(x=>el('span','blank',x));
   const p1=el('p');p1.appendChild(BS[0]);
   const p2=el('p');p2.append(BS[1],' ',BS[2]);
   const p3=el('p','','Kind regards, Customer Experience Team');
-  const p4=el('p','int','Internal note to Transfers Operations:');
+  const p4=el('p','int','Internal note to '+d.team+':');
   const p5=el('p');p5.appendChild(BS[3]);
-  body.append(el('p','','Dear Mr Bakare,'),p1,p2,p3,p4,p5);
+  body.append(el('p','','Dear '+d.who+','),p1,p2,p3,p4,p5);
   m.append(h,body);
   const o=el('div','opts');o.id='opts';
   box.append(m,o);showOpts();
 }
 function showOpts(){
-  const o=$('#opts');o.textContent='';if(cur>=LET.length)return;
+  const o=$('#opts');o.textContent='';if(cur>=PH.length)return;
   BS.forEach((s,i)=>{if(!s.classList.contains('fill'))s.classList.toggle('act',i===cur);});
-  shuffle(LET[cur].opts).forEach((op,n)=>{
+  shuffle(D().let[cur]).forEach((op,n)=>{
     const b=el('button','opt',op.t);b.type='button';b.style.animationDelay=(n*70)+'ms';b.onclick=()=>pickOpt(b,op);o.appendChild(b);
   });
 }
@@ -463,11 +603,10 @@ function pickOpt(b,op){
 }
 const DRAW=[drawChat,drawConsole,drawContacts,drawMemory,drawLetter];
 
-/* ---- stage flow ---- */
 function beginStage(){
   const s=ST[si];found=0;streak=0;cs=0;over=true;playing=false;busy=false;lock=false;first=null;need=s.need;
-  document.body.dataset.s=si+1;
-  $('#sn').textContent='Stage '+(si+1)+' of '+ST.length;$('#sh').textContent=s.n;$('#sstory').textContent=s.story;$('#smis').textContent=s.mis;
+  document.body.dataset.s=si+1;setTag();
+  $('#sn').textContent='Stage '+(si+1)+' of '+ST.length;$('#sh').textContent=s.n;$('#sstory').textContent=D().story[si];$('#smis').textContent=s.mis;
   $('#mis').textContent=s.mis;$('#stage').textContent='';trail();hud();$('#st').classList.add('on');
 }
 $('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;DRAW[si]();run();window.scrollTo(0,0);};
@@ -478,9 +617,9 @@ function reveal(){
     const done=new Set();MB.forEach((b,i)=>{if(b.classList.contains('ok'))done.add(MC[i].id);});
     MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('up','missed');});
     const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
-    PAIRS.forEach((p,k)=>{if(!done.has(k))w.appendChild(el('p','','You missed: '+p.why));});
+    D().pairs.forEach((p,k)=>{if(!done.has(k))w.appendChild(el('p','','You missed: '+p.why));});
   }else{
-    for(let i=cur;i<LET.length;i++){const o=LET[i].opts.find(x=>x.ok);BS[i].textContent=o.t;BS[i].className='blank fill missed';}
+    for(let i=cur;i<PH.length;i++){const o=D().let[i].find(x=>x.ok);BS[i].textContent=o.t;BS[i].className='blank fill missed';}
     $('#opts').textContent='';
   }
 }
@@ -494,23 +633,25 @@ function endStage(win){
   setTimeout(()=>$('#nx').classList.add('on'),win?900:1800);
 }
 $('#nxb').onclick=()=>{$('#nx').classList.remove('on');if(!dead&&si<ST.length-1){si++;beginStage();window.scrollTo(0,0);}else finish();};
-function begin(){stop();si=0;score=0;sc=[];acc=0;lives=LIVES;dead=false;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
+function begin(){stop();si=0;score=0;sc=[];acc=0;lives=maxLives;dead=false;$('#tm').textContent='0:00';['nx','win','st'].forEach(i=>$('#'+i).classList.remove('on'));beginStage();window.scrollTo(0,0);}
 $('#again').onclick=begin;
 $('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
 $('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(playing&&!over)run();};
 $('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
 function rank(){return score>=2400?'Chief Investigator':score>=1800?'Sharp Eye':score>=1100?'Case Cracker':'Rookie Investigator';}
-function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
+function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt, case '+(sx+1)+' \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
   playing=false;lastSecs=secs();if(!dead)score+=lives*LIFE_BONUS;
-  let practice=false;try{practice=!!EMAIL&&localStorage.getItem('rhdone3:'+EMAIL)==='1';}catch(e){}
+  const key='rhdone4:'+(sx+1)+':'+EMAIL;
+  let practice=false;try{practice=!!EMAIL&&localStorage.getItem(key)==='1';}catch(e){}
   $('#ws').textContent=score;$('#wr').textContent=rank();
-  $('#wst').textContent=dead?'You ran out of lives before the case was resolved. Review what you missed and try again.':ENDING+' Spare lives bonus: '+lives*LIFE_BONUS+' points.';$('.bigstamp').textContent=dead?'OUT OF LIVES':'CASE CLOSED';
+  $('#wst').textContent=dead?'You ran out of lives before the case was resolved. Review what you missed and try again.':D().ending+' Spare lives bonus: '+lives*LIFE_BONUS+' points.';
+  $('.bigstamp').textContent=dead?'OUT OF LIVES':'CASE CLOSED';
   $('#wt').textContent='Time: '+fmt(lastSecs)+'. Stage scores: '+sc.join(', ')+'.';
   $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
   if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
-  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem('rhdone3:'+EMAIL,'1');}catch(e){}}
+  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem(key,'1');}catch(e){}}
   $('#win').classList.add('on');
 }
 $('#cp').onclick=async()=>{
@@ -533,7 +674,27 @@ $('#ems').onclick=()=>{
   $('#emm').textContent='';$('#em').classList.remove('on');$('#how').classList.add('on');
 };
 $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
-trail();need=ST[0].need;hud();
+
+/* ---- owner tools ---- */
+(function(){
+  const s=$('#osc');
+  SCN.forEach((x,i)=>{const o=el('option','',(i+1)+'. '+x.title.replace(/^Case [^:]+: /,''));o.value=i;s.appendChild(o);});
+  s.value=sx;$('#olv').value=String(maxLives);$('#opk').value=String(Math.round(peekMs/1000));
+  const link=()=>location.href.split('#')[0]+'#s'+(+s.value+1)+'-l'+$('#olv').value+'-p'+$('#opk').value;
+  $('#otb').onclick=()=>{$('#otm').textContent='';$('#ot').classList.add('on');};
+  $('#otx').onclick=()=>$('#ot').classList.remove('on');
+  $('#opv').onclick=()=>{
+    sx=+s.value;maxLives=+$('#olv').value;peekMs=+$('#opk').value*1000;
+    $('#ot').classList.remove('on');['em','how'].forEach(i=>$('#'+i).classList.remove('on'));started=true;begin();
+  };
+  $('#ocp').onclick=async()=>{
+    const l=link(),f=$('#olk');f.value=l;f.select();let ok=false;
+    try{await navigator.clipboard.writeText(l);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(e2){}}
+    $('#otm').textContent=ok?'Link copied. Send it to your players.':'Copy the link above and send it.';
+  };
+  if(owner){$('#otb').style.display='';$('#em').classList.remove('on');$('#ot').classList.add('on');}
+})();
+setTag();trail();need=ST[0].need;hud();
 </script>
 </body>
 </html>
