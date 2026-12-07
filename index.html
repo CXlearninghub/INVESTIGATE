@@ -73,7 +73,19 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .bub.found{background:var(--redsoft);border-color:var(--red)}
 .bub.nope{background:#fff;color:var(--g3);border-color:var(--g3)}
 .bub.missed{border-style:dashed;border-color:var(--red)}
-/* STAGE 2: simple branch check */
+/* STAGE 2: interactive branch investigation */
+.investigation{background:#f7f8fa;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--ink)}
+.invest-head{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.invest-head .deskicon{font-size:30px;background:#fff;color:var(--red);border-radius:10px;padding:3px 8px}
+.invest-head b{display:block;font-size:16px}.invest-head small{display:block;color:#e6e8ec;font-size:12px}
+.branch-scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;padding:12px;background:linear-gradient(160deg,#e8edf1,#d8dde3);border:2px solid var(--g2);border-radius:14px}
+.clue{position:relative;min-height:128px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:13px;padding:12px;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.clue:hover:not(:disabled){transform:translateY(-2px);border-color:var(--red);background:#fff8f8}
+.clue .obj{font-size:28px;line-height:1.1}.clue strong{font-size:13px}.clue small{font-size:11px;color:var(--g3);font-weight:800}
+.clue .detail{display:none;font-size:12px;line-height:1.4;color:var(--ink);border-top:1px dashed var(--g2);padding-top:7px;margin-top:2px}
+.clue.inspected{background:var(--redsoft);border-color:var(--red);box-shadow:inset 0 0 0 2px rgba(212,17,30,.08)}
+.clue.inspected .detail{display:block}.clue .stamp{right:5px;top:5px}
+.invest-note{margin:10px 2px 0;color:#4a5160;font-size:12px;font-weight:800}
 .s2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#f7f8fa;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--ink)}
 .s2 .cbar{grid-column:1/-1;background:var(--ink);color:#fff;font-weight:900;padding:10px 14px;border-radius:10px}
 .trow{position:relative;display:grid;grid-template-columns:58px 1fr;gap:6px 10px;width:100%;text-align:left;background:#fff;border:2px solid var(--g2);border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:14px;animation:drop .3s both;min-height:76px}
@@ -236,7 +248,7 @@ const G=t=>({t,ok:1});
 const W=(t,w)=>({t,w});
 const SCN=[
  {title:'Case CX-41001: The deposit not showing',who:'Mrs Bello',full:'Mrs Amaka Bello',role:'shop owner',trace:'DEP-1048',subj:'Your cash deposit of ₦200,000',team:'Branch Operations',
-  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the counter interaction and spot what the first agent got wrong.','The branch has checked the deposit slip, teller record and account statement. Pick the four facts that help explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to speak clearly to Mrs Bello at the branch and recommend a simple fix for the branch.'],
+  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the counter interaction and spot what the first agent got wrong.','Investigate the branch scene. Inspect the deposit slip, teller record, account statement and other items to uncover the four clues that explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to speak clearly to Mrs Bello at the branch and recommend a simple fix for the branch.'],
   chat:[
    C('I paid ₦200,000 into my business account at your branch this morning. I have the receipt, but my balance has not changed.','10:05 am'),
    A('Please share the deposit receipt number so I can check.','10:06 am',0,'A reasonable first step.'),
@@ -273,7 +285,7 @@ const SCN=[
    [G('Review how pending cash deposits are monitored and escalated before customers have to follow up.'),W('Tell customers to check their balances later.','This shifts the responsibility to customers.'),W('No action is needed.','The delay should be reviewed to prevent a repeat.')]],
   ending:'The pending deposit is followed up, Mrs Bello receives a clear update before leaving the branch, and the branch strengthens its checks on deposits that have not posted.'},
  {title:'Case CX-41002: The wrong withdrawal amount',who:'Mr James',full:'Mr Daniel James',role:'small business owner',trace:'WDL-2216',subj:'Your cash withdrawal at the branch',team:'Branch Operations',
-  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','The teller record and cash count are available. Select the four facts that help the branch check the complaint.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear face-to-face response and recommend how the branch can reduce cash-counting errors.'],
+  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','Investigate the teller station. Inspect the withdrawal slip, teller record, cash count and other items to uncover the four clues that explain the short payment.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear face-to-face response and recommend how the branch can reduce cash-counting errors.'],
   chat:[
    C('I withdrew ₦80,000 just now, but the teller gave me ₦70,000.','12:20 pm'),
    A('Please wait while I check the transaction details.','12:21 pm',0,'A reasonable first step.'),
@@ -310,7 +322,7 @@ const SCN=[
    [G('Reinforce teller cash-count checks and ensure customers confirm cash received before leaving the counter.'),W('Ask customers to count their money at home.','The check should happen at the counter.'),W('No action is required.','The branch should learn from the incident.')]],
   ending:'The branch checks the teller record and cash balance, resolves the difference through the right process, and reinforces cash-count checks at the counter.'},
  {title:'Case CX-41003: The account update not done',who:'Mrs Okeke',full:'Mrs Grace Okeke',role:'market trader',trace:'REQ-5502',subj:'Your phone number update',team:'Branch Operations',
-  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the counter interaction and spot the service gaps.','The branch form and account profile are available. Pick the four facts that explain what happened.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
+  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the counter interaction and spot the service gaps.','Investigate the service desk. Inspect the customer form, account profile and other items to uncover the four clues that explain the failed update.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
   chat:[
    C('I submitted a phone number change form yesterday, but alerts are still going to my old number.','9:00 am'),
    A('Please share the date you visited the branch.','9:01 am',0,'A reasonable first step.'),
@@ -347,7 +359,7 @@ const SCN=[
    [G('Track customer requests in the branch register until completion is confirmed and communicated.'),W('Close requests once forms are received.','Receiving a form does not mean the request is complete.'),W('Ask customers to visit every day.','The branch should own the follow-up.')]],
   ending:'Mrs Okeke’s phone number update is completed through the right process at the branch, and the branch strengthens tracking so customer requests are followed through.'},
  {title:'Case CX-41004: The long queue',who:'Mr Yusuf',full:'Mr Ibrahim Yusuf',role:'civil servant',trace:'QUEUE-18',subj:'Your experience at the branch',team:'Branch Service Team',
-  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the counter interaction and identify the service gaps.','The queue record and branch service notes are available. Select the four facts that help explain the experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Give a respectful face-to-face response and recommend a simple improvement for the branch.'],
+  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the counter interaction and identify the service gaps.','Investigate the branch floor. Inspect the queue ticket, service desk roster and other items to uncover the four clues behind the poor experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Give a respectful face-to-face response and recommend a simple improvement for the branch.'],
   chat:[
    C('I waited for almost an hour before anyone attended to me.','1:15 pm'),
    A('I am sorry you had to wait. Let me check what happened.','1:16 pm',0,'A reasonable and empathetic response.'),
@@ -384,7 +396,7 @@ const SCN=[
    [G('Plan lunch-period coverage and remind all staff to remain respectful and helpful, even when the branch is busy.'),W('Tell customers not to visit at lunch time.','Customers should not carry the burden of poor planning.'),W('Ignore the complaint because the branch was busy.','The concern should be addressed.')]],
   ending:'The branch responds to Mr Yusuf at the branch, reviews lunch-period coverage and reinforces respectful customer engagement during busy periods.'},
  {title:'Case CX-41005: The cheque deposit delay',who:'Mrs Eze',full:'Mrs Chika Eze',role:'business owner',trace:'CHQ-7305',subj:'Your cheque deposit',team:'Branch Operations',
-  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the counter interaction and identify the gaps.','The cheque register and branch notes are available. Select the four facts that explain the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear face-to-face response and a practical action to improve cheque deposit follow-up.'],
+  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the counter interaction and identify the gaps.','Investigate the teller station. Inspect the cheque deposit slip, branch register and other items to uncover the four clues behind the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear face-to-face response and a practical action to improve cheque deposit follow-up.'],
   chat:[
    C('I deposited a cheque three working days ago and have not received an update.','11:00 am'),
    A('Please share your deposit receipt number so I can check.','11:01 am',0,'A reasonable first step.'),
@@ -424,7 +436,7 @@ const SCN=[
 const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
  {n:'At the Counter',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the frontline staff member handled the customer face-to-face.'},
- {n:'Branch Check',ok:'USEFUL FACT',no:'NOT NEEDED',need:4,mis:'Select the 4 branch records that help explain the customer’s issue.'},
+ {n:'Red Flag Investigation',ok:'USEFUL CLUE',no:'DISTRACTION',need:4,mis:'Inspect the branch scene, uncover the useful clues and identify what went wrong.'},
  {n:'Branch Team',ok:'RIGHT CONTACT',no:'NOT RELEVANT',need:3,mis:'Select the 3 people or teams in the branch who should help resolve the issue.'},
  {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,mis:'Memorise the cards, then match each claim to its record.'},
  {n:'Respond & Resolve',ok:'RIGHT ACTION',no:'NOT APPROPRIATE',need:4,mis:'Choose the right words to say face-to-face and the action the branch must take.'}
@@ -519,12 +531,24 @@ function drawChat(){
 }
 function drawConsole(){
   const box=stageBox(),d=D();CUR=d.log;
-  box.appendChild(el('div','cbar','BRANCH RECORDS  //  '+d.trace));
+  const scene=el('div','investigation');
+  const head=el('div','invest-head');
+  head.append(el('span','deskicon','🔎'));
+  const heading=el('div');heading.append(el('b','','BRANCH INVESTIGATION'),el('small','',d.trace+'  •  Examine the items on the branch desk'));
+  head.appendChild(heading);scene.appendChild(head);
+  const grid=el('div','branch-scene');
+  const icons={SLIP:'🧾',TELLER:'🖥️',CASH:'💵',BALANCE:'🧮',FORM:'📋',PROFILE:'👤',QUEUE:'🎟️',ROSTER:'🗂️',REGISTER:'📒',REVIEW:'🔍',STATUS:'📌',SMS:'📱',CLEANING:'🧹',RECEIPT:'🧾',ACCOUNT:'🏦',NOTE:'📝'};
   CUR.forEach((m,i)=>{
-    const b=el('button','trow '+m.s);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    b.append(el('span','tm',m.tm),el('span','sy',m.s),el('span','',m.t));
-    b.onclick=()=>tapPick(b,m);box.appendChild(b);
+    const b=el('button','clue');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*55)+'ms';
+    const key=String(m.s||'').toUpperCase();
+    b.append(el('span','obj',icons[key]||'📁'),el('strong','',m.tm||'Branch record'),el('small','','CLICK TO INSPECT'));
+    b.appendChild(el('span','detail',m.t));
+    b.onclick=()=>{if(over||busy||b.dataset.d)return;b.classList.add('inspected');b.querySelector('small').textContent='INSPECTED';tapPick(b,m);};
+    grid.appendChild(b);
   });
+  scene.appendChild(grid);
+  scene.appendChild(el('p','invest-note','Inspect each item. Useful clues will be marked, while unrelated items are distractions. Find all four useful clues to complete the investigation.'));
+  box.appendChild(scene);
 }
 function drawContacts(){
   const box=stageBox();CUR=D().con;
