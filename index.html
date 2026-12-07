@@ -37,7 +37,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .hearts .x{color:var(--g2)}
 .pill{background:var(--g1);border:3px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;white-space:nowrap}
 .pill b{font-size:16px;font-variant-numeric:tabular-nums}
-.pill.hot{background:var(--red);color:#fff}
 .hbtn{background:#fff;border:3px solid var(--ink);border-radius:99px;width:36px;height:36px;font-weight:900;padding:0}
 .tag{display:inline-block;margin:18px 0 6px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font:900 19px/1.2 "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--red)}
 .tag b{font:inherit}
@@ -58,7 +57,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
-/* STAGE 1: face-to-face branch interaction */
+/* STAGE 1: counter */
 .s1{max-width:680px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:16px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
 .s1 .cbar{background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
 .s1 .cbar i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:900}
@@ -73,34 +72,20 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .bub.found{background:var(--redsoft);border-color:var(--red)}
 .bub.nope{background:#fff;color:var(--g3);border-color:var(--g3)}
 .bub.missed{border-style:dashed;border-color:var(--red)}
-/* STAGE 2: interactive branch investigation */
+/* STAGE 2: investigation */
 .investigation{background:#f7f8fa;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--ink)}
 .invest-head{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .invest-head .deskicon{font-size:30px;background:#fff;color:var(--red);border-radius:10px;padding:3px 8px}
 .invest-head b{display:block;font-size:16px}.invest-head small{display:block;color:#e6e8ec;font-size:12px}
+.invest-note{margin:0 0 12px;background:#fff;border:3px solid var(--red);border-radius:12px;padding:10px 14px;color:var(--ink);font-size:14px;font-weight:800}
+.invest-note b{color:var(--red)}
 .branch-scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;padding:12px;background:linear-gradient(160deg,#e8edf1,#d8dde3);border:2px solid var(--g2);border-radius:14px}
-.clue{position:relative;min-height:128px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:13px;padding:12px;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.clue{position:relative;min-height:128px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:13px;padding:12px;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px;animation:drop .3s both}
 .clue:hover:not(:disabled){transform:translateY(-2px);border-color:var(--red);background:#fff8f8}
-.clue .obj{font-size:28px;line-height:1.1}.clue strong{font-size:13px}.clue small{font-size:11px;color:var(--g3);font-weight:800}
+.clue .obj{font-size:28px;line-height:1.1}.clue strong{font-size:14px;line-height:1.2}.clue small{font-size:11px;color:var(--g3);font-weight:800}
 .clue .detail{display:none;font-size:12px;line-height:1.4;color:var(--ink);border-top:1px dashed var(--g2);padding-top:7px;margin-top:2px}
 .clue.inspected{background:var(--redsoft);border-color:var(--red);box-shadow:inset 0 0 0 2px rgba(212,17,30,.08)}
 .clue.inspected .detail{display:block}.clue .stamp{right:5px;top:5px}
-.invest-note{margin:10px 2px 0;color:#4a5160;font-size:12px;font-weight:800}
-.s2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#f7f8fa;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--ink)}
-.s2 .cbar{grid-column:1/-1;background:var(--ink);color:#fff;font-weight:900;padding:10px 14px;border-radius:10px}
-.trow{position:relative;display:grid;grid-template-columns:58px 1fr;gap:6px 10px;width:100%;text-align:left;background:#fff;border:2px solid var(--g2);border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:14px;animation:drop .3s both;min-height:76px}
-.trow:hover:not(:disabled){background:var(--redsoft);border-color:var(--red)}
-.trow .tm{color:var(--red);font-size:12px;font-weight:900}
-.trow .sy{grid-column:1/-1;grid-row:1;font-weight:900;color:var(--red);background:var(--redsoft);border-radius:99px;padding:1px 8px;text-align:center;font-size:10px;width:max-content;height:20px;line-height:18px}
-.trow .sy{background:var(--redsoft);color:var(--red)}
-
-.trow.found{background:var(--redsoft);border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.trow.nope{color:var(--g3);background:var(--g1)}
-.trow.missed{box-shadow:inset 4px 0 0 var(--red);background:#fff}
-.trow .rsn{grid-column:1/-1;color:var(--red);border-color:var(--g2);font-family:inherit}
-.trow .rsn.no{color:var(--g3);border-color:var(--g2)}
-.s2 .stamp{right:8px;top:8px;background:var(--red);color:#fff;border:0;border-radius:99px;transform:none;animation:fade .25s both;font:900 11px system-ui;padding:2px 8px}
-.s2 .stamp.no{background:var(--g3);color:#fff}
 /* STAGE 3: contacts */
 .s3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .ct{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:14px;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;box-shadow:0 5px 0 var(--ink);animation:drop .3s both}
@@ -120,14 +105,13 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .ct.missed{border-style:dashed;border-color:var(--red)}
 .s3 .stamp{right:14px;top:-13px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:99px;transform:rotate(-4deg);animation:fade .25s both;font-size:12px}
 .s3 .stamp.no{background:var(--g3);color:#fff}
-/* STAGE 4: card table */
+/* STAGE 4: match */
 .s4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:rgba(0,0,0,.18);border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 7px 0 var(--ink)}
 .mc{position:relative;height:160px;border:0;background:none;padding:0;perspective:800px}
-.mc .in{position:absolute;inset:0;display:block;transition:transform .45s;transform-style:preserve-3d}
-.mc .in{transform:none}
-.mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
-.mc .b{display:none;background:var(--red);color:#fff;font:900 36px "Arial Black",system-ui,sans-serif}
-.mc .f{background:#fff;color:var(--ink);transform:none;font:700 13px/1.3 Georgia,serif;flex-direction:column;gap:5px}
+.mc .in{position:absolute;inset:0;display:block;transform:none}
+.mc .f,.mc .b{position:absolute;inset:0;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.mc .b{display:none}
+.mc .f{background:#fff;color:var(--ink);font:700 13px/1.3 Georgia,serif;flex-direction:column;gap:5px}
 .mc .f small{color:var(--red);font:900 11px "Trebuchet MS",sans-serif}
 .mc.ok .f{background:var(--redsoft);border-color:var(--red)}
 .mc.selected .f{border-color:var(--ink);box-shadow:0 0 0 3px var(--red)}
@@ -135,7 +119,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .mc.missed .f{border-style:dashed;border-color:var(--red)}
 .why4{grid-column:1/-1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
 .why4 p{margin:4px 0;color:var(--red)}
-/* STAGE 5: letter */
+/* STAGE 5: respond */
 .s5{max-width:680px;margin:0 auto}
 .mail{background:#fff;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
 .mail::before,.mail::after{content:"";display:block;height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#7d8596 28px 42px,#fff 42px 56px)}
@@ -170,14 +154,14 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .btn.alt{background:#fff;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .snum{display:inline-block;font:900 15px "Arial Black",system-ui,sans-serif;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;transform:rotate(-2deg)}
-.sname{font:900 52px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:10px 0 4px}
+.sname{font:900 44px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:10px 0 4px}
 .qt{background:var(--g1);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;color:var(--ink)!important}
 .big{font:900 54px/1 "Arial Black",system-ui,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:6px 0}
 .rank{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-weight:900;transform:rotate(-2deg)}
 .bigstamp{display:block;width:fit-content;margin:2px auto 8px;border:5px solid var(--red);color:var(--red);font:900 26px "Arial Black",system-ui,sans-serif;padding:3px 14px;transform:rotate(-6deg);animation:slam2 .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes slam2{from{transform:rotate(-6deg) scale(2.6);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
-@media (max-width:620px){.s4{grid-template-columns:repeat(2,1fr)}.sname{font-size:40px}.trow{grid-template-columns:62px 56px 1fr;gap:8px;padding:10px}}
-@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf,.bub,.trow,.ct,.opt,.bigstamp,.blank.act,.ct.ringing .av{animation:none}.mc .in{transition:none}}
+@media (max-width:620px){.s4{grid-template-columns:repeat(2,1fr)}.sname{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.stamp,.slot.on,.shake,.cf,.bub,.clue,.ct,.opt,.bigstamp,.blank.act,.ct.ringing .av{animation:none}}
 </style>
 </head>
 <body data-s="1">
@@ -187,7 +171,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <div class="slots" id="slots" aria-label="Progress this stage"></div>
     <div class="hearts" id="hearts" aria-label="Lives left"></div>
     <span class="pill">Score <b id="sc">0</b></span>
-    <span class="pill" id="stk">Streak 0</span>
     <span class="pill">Time <b id="tm">0:00</b></span>
     <button class="hbtn" id="snd" aria-label="Sound on or off">&#9835;</button>
     <button class="hbtn" id="hq" aria-label="How to play">?</button>
@@ -203,9 +186,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 
 <div id="how" class="ov"><div class="card"><h2>How to play</h2>
 <ul class="steps">
-<li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Branch Check, Engage, Compare and Recommend.</span></li>
-<li><i>2</i><span><b>Every stage is simple.</b>Read the mission at the top, then review branch interactions, select the right colleagues and match the records.</span></li>
-<li><i>3</i><span><b id="hlv">Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
+<li><i>1</i><span><b>Follow one customer case.</b>There are five short stages. Read the mission at the top of each one.</span></li>
+<li><i>2</i><span><b>Tap the right answers.</b>Spot the problems, pick the right people and choose the right words.</span></li>
+<li><i>3</i><span><b id="hlv">Three lives for the whole game.</b>A wrong tap costs one life. Spare lives at the end earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
 
@@ -230,34 +213,35 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
-const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=100, PEEK_MS=25000, MISMATCH_MS=1500;
-/* LIVES and PEEK_MS are the defaults. The owner tools can change them per link. */
+const LIVES=3, BASE=100, LIFE_BONUS=100;
+/* LIVES is the default. The owner tools can change it per link. */
 /* ================================ */
 
 /* ===== SCENARIOS: edit the wording here =====
    Keep these counts in every scenario: counter interaction 4 red flags, log 4 key lines, con 3 right contacts, pairs 4, let 4 blanks (one right option each).
-   C = customer statement at the branch. A = frontline staff response (add a reason to make it a red flag).
-   L = log line (add a reason to make it a key line). K = contact (add a reason to make it a right call).
-   P = card pair. G = the right letter sentence. W = a wrong letter sentence plus why it is wrong. */
-const C=(t,time)=>({w:'c',t,time,x:'That is the customer’s side of the story. Look at how the agent responded.'});
-const A=(t,time,ok,x)=>({w:'a',t,time,ok,x:x||'This part of the agent’s reply is fine.'});
+   staff = who the customer first speaks to (Teller or CSO).
+   C = customer statement. A = Teller/CSO reply (add a reason to make it a red flag).
+   L = clue (add a reason to make it a useful clue). K = contact (add a reason to make it a right call).
+   P = card pair. G = the right sentence. W = a wrong sentence plus why it is wrong. */
+const C=(t,time)=>({w:'c',t,time,x:'That is the customer’s side of the story. Look at how the reply was handled.'});
+const A=(t,time,ok,x)=>({w:'a',t,time,ok,x:x||'This reply is fine.'});
 const L=(tm,s,t,ok,x)=>({tm,s,t,ok,x});
 const K=(n,ini,t,ok,x)=>({n,ini,t,ok,x});
 const P=(c,r,why)=>({c,r,why});
 const G=t=>({t,ok:1});
 const W=(t,w)=>({t,w});
 const SCN=[
- {title:'Case CX-41001: The deposit not showing',who:'Mrs Bello',full:'Mrs Amaka Bello',role:'shop owner',trace:'DEP-1048',subj:'Your cash deposit of ₦200,000',team:'Branch Operations',
-  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the counter interaction and spot what the first agent got wrong.','Investigate the branch scene. Inspect the deposit slip, teller record, account statement and other items to uncover the four clues that explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to speak clearly to Mrs Bello at the branch and recommend a simple fix for the branch.'],
+ {title:'Case CX-41001: The deposit not showing',who:'Mrs Bello',full:'Mrs Amaka Bello',role:'shop owner',staff:'Teller',trace:'DEP-1048',subj:'Your cash deposit of ₦200,000',team:'Branch Operations',
+  story:['Mrs Bello paid ₦200,000 into her account and got a receipt, but the money is not showing. Find what the Teller got wrong.','Inspect the items on the desk to find the 4 clues that explain what happened.','Choose the 3 people or teams who can help fix this.','Match what Mrs Bello says to the branch record.','Choose what to say to Mrs Bello and what the branch should do.'],
   chat:[
    C('I paid ₦200,000 into my business account at your branch this morning. I have the receipt, but my balance has not changed.','10:05 am'),
    A('Please share the deposit receipt number so I can check.','10:06 am',0,'A reasonable first step.'),
    C('The receipt number is DEP-1048.','10:07 am'),
-   A('You probably paid into the wrong account.','10:08 am',1,'The agent blamed the customer without checking.'),
-   A('I have written the amount as ₦20,000.','10:09 am',1,'The amount was recorded incorrectly.'),
+   A('You probably paid into the wrong account.','10:08 am',1,'The Teller blamed the customer without checking.'),
+   A('I have written the amount as ₦20,000.','10:09 am',1,'The Teller recorded the amount incorrectly.'),
    C('Please can you help me? I need to pay my supplier.','10:10 am'),
-   A('There is nothing we can do. Just wait until tomorrow.','10:11 am',1,'The agent dismissed the complaint without checking or taking ownership.'),
-   A('Your money will reflect in ten minutes, I guarantee it.','10:12 am',1,'The agent made a promise without confirming the status.')],
+   A('There is nothing we can do. Just wait until tomorrow.','10:11 am',1,'The Teller dismissed the complaint without checking or taking ownership.'),
+   A('Your money will reflect in ten minutes, I guarantee it.','10:12 am',1,'The Teller made a promise without confirming the status.')],
   log:[
    L('10:01','SLIP','Deposit slip shows ₦200,000 into account ending 1048.',1,'The slip confirms the amount and account.'),
    L('10:03','TELLER','Cash received and receipt DEP-1048 printed.',1,'The teller record confirms the cash was received.'),
@@ -268,7 +252,7 @@ const SCN=[
    L('10:08','QUEUE','Queue ticket closed.',0,'This does not explain the missing deposit.')],
   con:[
    K('Branch Operations','BO','Check the teller record and follow up the pending posting.',1,'They can check the branch transaction record.'),
-   K('Mrs Bello','AB','Confirm the receipt details and keep her updated.',1,'The customer needs a clear update.'),
+   K('Teller','TL','Confirm the cash was received and the receipt was printed.',1,'The Teller handled the deposit.'),
    K('Accounts / Operations Support','AO','Confirm the pending posting and advise on correction.',1,'They can help resolve the posting issue.'),
    K('Marketing','MK','Ask about the latest campaign.',0,'This is unrelated to the deposit.'),
    K('Security','SE','Review the branch entrance camera.',0,'There is no indication of a security incident.'),
@@ -284,17 +268,17 @@ const SCN=[
    [G('We are following up with Operations and will update you within the agreed timeline.'),W('Please come back next week.','This gives no ownership or update.'),W('Your money will reflect in ten minutes.','Do not promise an unconfirmed timeline.')],
    [G('Review how pending cash deposits are monitored and escalated before customers have to follow up.'),W('Tell customers to check their balances later.','This shifts the responsibility to customers.'),W('No action is needed.','The delay should be reviewed to prevent a repeat.')]],
   ending:'The pending deposit is followed up, Mrs Bello receives a clear update before leaving the branch, and the branch strengthens its checks on deposits that have not posted.'},
- {title:'Case CX-41002: The wrong withdrawal amount',who:'Mr James',full:'Mr Daniel James',role:'small business owner',trace:'WDL-2216',subj:'Your cash withdrawal at the branch',team:'Branch Operations',
-  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','Investigate the teller station. Inspect the withdrawal slip, teller record, cash count and other items to uncover the four clues that explain the short payment.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear face-to-face response and recommend how the branch can reduce cash-counting errors.'],
+ {title:'Case CX-41002: The wrong withdrawal amount',who:'Mr James',full:'Mr Daniel James',role:'small business owner',staff:'CSO',trace:'WDL-2216',subj:'Your cash withdrawal at the branch',team:'Branch Operations',
+  story:['Mr James withdrew ₦80,000 but was handed ₦70,000. He reported it before leaving. Review how the CSO responded.','Inspect the items at the teller station to find the 4 clues that explain the short payment.','Choose the 3 people or teams who can help check the cash.','Match what Mr James says to the branch record.','Choose what to say to Mr James and what the branch should do.'],
   chat:[
    C('I withdrew ₦80,000 just now, but the teller gave me ₦70,000.','12:20 pm'),
    A('Please wait while I check the transaction details.','12:21 pm',0,'A reasonable first step.'),
    C('I am still inside the branch. Please help me resolve it.','12:22 pm'),
-   A('You must have counted the money wrongly.','12:23 pm',1,'The agent blamed the customer without checking.'),
-   A('I have recorded your complaint as ₦8,000.','12:24 pm',1,'The amount was recorded incorrectly.'),
+   A('You must have counted the money wrongly.','12:23 pm',1,'The CSO blamed the customer without checking.'),
+   A('I have recorded your complaint as ₦8,000.','12:24 pm',1,'The CSO recorded the amount incorrectly.'),
    C('Can someone check the teller counter, please?','12:25 pm'),
    A('The teller is busy. You should come back another day.','12:26 pm',1,'The customer is still at the branch and should not be turned away.'),
-   A('I am sure the full amount was paid.','12:27 pm',1,'The agent assumed the transaction was correct without checking.')],
+   A('I am sure the full amount was paid.','12:27 pm',1,'The CSO assumed the transaction was correct without checking.')],
   log:[
    L('12:10','VOUCHER','Withdrawal voucher approved for ₦80,000.',1,'The approved amount was ₦80,000.'),
    L('12:15','TELLER','Cash issued: ₦70,000 recorded.',1,'The teller record shows only ₦70,000 issued.'),
@@ -305,8 +289,8 @@ const SCN=[
    L('12:21','BRANCH','Counter 2 opened.',0,'This is routine branch information.')],
   con:[
    K('Branch Manager','BM','Arrange an immediate check of the teller transaction and cash balance.',1,'The manager can coordinate the branch review.'),
-   K('Teller','TL','Confirm the amount counted and handed to the customer.',1,'The teller handled the cash.'),
-   K('Mr James','DJ','Confirm the amount received and keep him informed.',1,'The customer should be part of the resolution.'),
+   K('Teller','TL','Confirm the amount counted and handed to the customer.',1,'The Teller handled the cash.'),
+   K('Head Teller','HT','Review the teller cash count and balance records.',1,'The Head Teller can check the cash balance.'),
    K('Marketing','MK','Ask for the latest campaign materials.',0,'This is unrelated to the complaint.'),
    K('IT Helpdesk','IT','Request a new staff laptop.',0,'This does not address the cash difference.'),
    K('Another customer','AC','Ask another customer to confirm the amount.',0,'Customer account matters must remain private.')],
@@ -321,17 +305,17 @@ const SCN=[
    [G('The Branch Manager and teller are checking the cash record, and we will update you shortly.'),W('Please return next week.','The customer is already at the branch.'),W('We will pay you from the counter now.','Do not bypass the required checks.')],
    [G('Reinforce teller cash-count checks and ensure customers confirm cash received before leaving the counter.'),W('Ask customers to count their money at home.','The check should happen at the counter.'),W('No action is required.','The branch should learn from the incident.')]],
   ending:'The branch checks the teller record and cash balance, resolves the difference through the right process, and reinforces cash-count checks at the counter.'},
- {title:'Case CX-41003: The account update not done',who:'Mrs Okeke',full:'Mrs Grace Okeke',role:'market trader',trace:'REQ-5502',subj:'Your phone number update',team:'Branch Operations',
-  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the counter interaction and spot the service gaps.','Investigate the service desk. Inspect the customer form, account profile and other items to uncover the four clues that explain the failed update.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
+ {title:'Case CX-41003: The account update not done',who:'Mrs Okeke',full:'Mrs Grace Okeke',role:'market trader',staff:'CSO',trace:'REQ-5502',subj:'Your phone number update',team:'Branch Operations',
+  story:['Mrs Okeke filled a form to update her phone number, but her old number is still on the account. Find what the CSO got wrong.','Inspect the items at the service desk to find the 4 clues that explain the failed update.','Choose the 3 people or teams who can complete the update.','Match what Mrs Okeke says to the branch record.','Choose what to say to Mrs Okeke and what the branch should do.'],
   chat:[
    C('I submitted a phone number change form yesterday, but alerts are still going to my old number.','9:00 am'),
    A('Please share the date you visited the branch.','9:01 am',0,'A reasonable first step.'),
    C('I came yesterday afternoon and submitted the signed form.','9:02 am'),
-   A('You probably did not complete the form properly.','9:03 am',1,'The agent blamed the customer without checking.'),
-   A('I have recorded your request as an email update.','9:04 am',1,'The request type was recorded incorrectly.'),
+   A('You probably did not complete the form properly.','9:03 am',1,'The CSO blamed the customer without checking.'),
+   A('I have recorded your request as an email update.','9:04 am',1,'The CSO recorded the request type incorrectly.'),
    C('I need the new number updated, please.','9:05 am'),
-   A('There is nothing we can do. Try again next month.','9:06 am',1,'The agent dismissed the request instead of checking its status.'),
-   A('It has been updated already. Just wait for an alert.','9:07 am',1,'The agent claimed completion without checking the profile.')],
+   A('There is nothing we can do. Try again next month.','9:06 am',1,'The CSO dismissed the request instead of checking its status.'),
+   A('It has been updated already. Just wait for an alert.','9:07 am',1,'The CSO claimed it was done without checking the profile.')],
   log:[
    L('Day 1','FORM','Signed phone number update form received.',1,'The branch received the signed form.'),
    L('Day 1','REGISTER','Request entered in branch register as REQ-5502.',1,'The request was recorded.'),
@@ -342,33 +326,33 @@ const SCN=[
    L('Day 2','APP','Customer logged into mobile banking.',0,'This does not explain the branch request.')],
   con:[
    K('Branch Operations','BO','Check REQ-5502 and complete the profile update through the right process.',1,'They can trace the branch request.'),
-   K('Mrs Okeke','GO','Confirm the new number and tell her what happens next.',1,'The customer should confirm the details.'),
+   K('Customer Service Officer (CSO)','CS','Confirm the new number with the customer and explain what happens next.',1,'The CSO owns the customer request.'),
    K('Branch Manager','BM','Monitor the request until the update is confirmed.',1,'The manager can ensure the request is followed through.'),
    K('Marketing','MK','Ask for a promotional SMS.',0,'This is unrelated to the request.'),
    K('Security','SE','Review the branch entrance.',0,'There is no security issue in this case.'),
    K('Another customer','AC','Ask another customer to test the new number.',0,'Customer information must remain private.')],
   pairs:[
-   P('“I submitted the form.”','Branch register: REQ-5502 received.', 'The register confirms the request was received.'),
-   P('“It was a phone number change.”','Form type: phone number update.', 'The form shows the correct request type.'),
-   P('“Alerts still go to my old number.”','Profile: old phone number still displayed.', 'The profile was not updated.'),
-   P('“Nobody confirmed the update.”','Request record: no completion confirmation.', 'The request was not confirmed as complete.')],
+   P('“I submitted the form.”','Branch register: REQ-5502 received.','The register confirms the request was received.'),
+   P('“It was a phone number change.”','Form type: phone number update.','The form shows the correct request type.'),
+   P('“Alerts still go to my old number.”','Profile: old phone number still displayed.','The profile was not updated.'),
+   P('“Nobody confirmed the update.”','Request record: no completion confirmation.','The request was not confirmed as complete.')],
   let:[
    [G('I am sorry your phone number update has not been completed. I will check the request.'),W('You probably filled the form wrongly.','The branch should check the form first.'),W('Please submit another request next month.','The existing request needs to be followed up.')],
    [W('Your new number is already active.','The profile still shows the old number.'),G('Our branch register confirms that we received your signed phone number update form.'),W('The system has deleted your request.','The record shows the request was received.')],
    [G('We are following up with Branch Operations and will confirm once the profile has been updated.'),W('Please keep using the old number.','This does not resolve the request.'),W('We have updated it without checking the new number.','The details must be confirmed before an update.')],
    [G('Track customer requests in the branch register until completion is confirmed and communicated.'),W('Close requests once forms are received.','Receiving a form does not mean the request is complete.'),W('Ask customers to visit every day.','The branch should own the follow-up.')]],
   ending:'Mrs Okeke’s phone number update is completed through the right process at the branch, and the branch strengthens tracking so customer requests are followed through.'},
- {title:'Case CX-41004: The long queue',who:'Mr Yusuf',full:'Mr Ibrahim Yusuf',role:'civil servant',trace:'QUEUE-18',subj:'Your experience at the branch',team:'Branch Service Team',
-  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the counter interaction and identify the service gaps.','Investigate the branch floor. Inspect the queue ticket, service desk roster and other items to uncover the four clues behind the poor experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Give a respectful face-to-face response and recommend a simple improvement for the branch.'],
+ {title:'Case CX-41004: The long queue',who:'Mr Yusuf',full:'Mr Ibrahim Yusuf',role:'civil servant',staff:'CSO',trace:'QUEUE-18',subj:'Your experience at the branch',team:'Branch Service Team',
+  story:['Mr Yusuf waited a long time at lunch hour, and a staff member spoke rudely to him. Find what the CSO got wrong.','Inspect the items on the branch floor to find the 4 clues behind the poor experience.','Choose the 3 people or teams who can fix the queue and the conduct issue.','Match what Mr Yusuf says to the branch record.','Choose what to say to Mr Yusuf and what the branch should do.'],
   chat:[
    C('I waited for almost an hour before anyone attended to me.','1:15 pm'),
    A('I am sorry you had to wait. Let me check what happened.','1:16 pm',0,'A reasonable and empathetic response.'),
    C('When I asked for help, the staff member told me to stop disturbing them.','1:17 pm'),
-   A('You should have come earlier.','1:18 pm',1,'The agent blamed the customer instead of addressing the concern.'),
-   A('I have recorded your complaint as a cash issue.','1:19 pm',1,'The complaint type was recorded incorrectly.'),
+   A('You should have come earlier.','1:18 pm',1,'The CSO blamed the customer instead of addressing the concern.'),
+   A('I have recorded your complaint as a cash issue.','1:19 pm',1,'The CSO recorded the complaint type incorrectly.'),
    C('I only wanted someone to guide me.','1:20 pm'),
-   A('That is how busy branches work. You have to be patient.','1:21 pm',1,'The response normalised poor service and dismissed the customer.'),
-   A('I cannot help because I was not on duty yesterday.','1:22 pm',1,'The agent refused ownership instead of taking the complaint forward.')],
+   A('That is how busy branches work. You have to be patient.','1:21 pm',1,'The CSO normalised poor service and dismissed the customer.'),
+   A('I cannot help because I was not on duty yesterday.','1:22 pm',1,'The CSO refused ownership instead of taking the complaint forward.')],
   log:[
    L('12:10','QUEUE','18 customers waiting in the banking hall.',1,'The queue was unusually long.'),
    L('12:25','STAFF','One service desk unattended during lunch period.',1,'There was a gap in service coverage.'),
@@ -380,32 +364,32 @@ const SCN=[
   con:[
    K('Branch Manager','BM','Review queue coverage and address the staff conduct concern.',1,'The manager can address staffing and service conduct.'),
    K('Floor Supervisor','FS','Confirm what happened on the banking hall floor.',1,'The supervisor can check the customer interaction.'),
-   K('Mr Yusuf','IY','Apologise and explain the action the branch is taking.',1,'The customer deserves a direct response.'),
+   K('Customer Service Officer (CSO)','CS','Record the complaint correctly and follow it up.',1,'The CSO can log and follow up the complaint.'),
    K('Marketing','MK','Request new posters for a campaign.',0,'This does not address the service issue.'),
    K('IT Helpdesk','IT','Replace a staff computer.',0,'There is no computer issue in the complaint.'),
    K('Another customer','AC','Ask other customers to confront the staff member.',0,'The branch should handle the concern professionally.')],
   pairs:[
-   P('“I waited almost an hour.”','Queue record: 18 customers waiting.', 'The queue record supports the long wait.'),
-   P('“A service desk was unattended.”','Staff note: one desk had no coverage at lunch.', 'The branch had a service coverage gap.'),
-   P('“I asked for help.”','Feedback note: customer requested assistance.', 'The request for help was recorded.'),
-   P('“The staff member spoke rudely.”','Supervisor note: interaction concern recorded.', 'The supervisor noted a conduct concern.')],
+   P('“I waited almost an hour.”','Queue record: 18 customers waiting.','The queue record supports the long wait.'),
+   P('“A service desk was unattended.”','Staff note: one desk had no coverage at lunch.','The branch had a service coverage gap.'),
+   P('“I asked for help.”','Feedback note: customer requested assistance.','The request for help was recorded.'),
+   P('“The staff member spoke rudely.”','Supervisor note: interaction concern recorded.','The supervisor noted a conduct concern.')],
   let:[
    [G('I am sorry about the long wait and the way you were spoken to.'),W('You should have visited at a quieter time.','This blames the customer.'),W('That is normal when the branch is busy.','A busy branch is not an excuse for poor service.')],
    [W('There was no queue at the branch.','The queue record shows 18 customers waiting.'),G('Our branch notes show that one service desk was unattended during the lunch period.'),W('The staff member was probably having a bad day.','This excuses the conduct instead of addressing it.')],
    [G('The Branch Manager and Floor Supervisor are reviewing the service coverage and interaction, and we will update you.'),W('Please speak to the staff member yourself.','The branch should own the complaint.'),W('We cannot do anything about the queue.','The branch can review service coverage.')],
    [G('Plan lunch-period coverage and remind all staff to remain respectful and helpful, even when the branch is busy.'),W('Tell customers not to visit at lunch time.','Customers should not carry the burden of poor planning.'),W('Ignore the complaint because the branch was busy.','The concern should be addressed.')]],
   ending:'The branch responds to Mr Yusuf at the branch, reviews lunch-period coverage and reinforces respectful customer engagement during busy periods.'},
- {title:'Case CX-41005: The cheque deposit delay',who:'Mrs Eze',full:'Mrs Chika Eze',role:'business owner',trace:'CHQ-7305',subj:'Your cheque deposit',team:'Branch Operations',
-  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the counter interaction and identify the gaps.','Investigate the teller station. Inspect the cheque deposit slip, branch register and other items to uncover the four clues behind the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear face-to-face response and a practical action to improve cheque deposit follow-up.'],
+ {title:'Case CX-41005: The cheque deposit delay',who:'Mrs Eze',full:'Mrs Chika Eze',role:'business owner',staff:'Teller',trace:'CHQ-7305',subj:'Your cheque deposit',team:'Branch Operations',
+  story:['Mrs Eze deposited a cheque three working days ago and nobody has updated her. Find what the Teller got wrong.','Inspect the items at the teller station to find the 4 clues behind the delay.','Choose the 3 people or teams who can confirm the cheque status.','Match what Mrs Eze says to the branch record.','Choose what to say to Mrs Eze and what the branch should do.'],
   chat:[
    C('I deposited a cheque three working days ago and have not received an update.','11:00 am'),
    A('Please share your deposit receipt number so I can check.','11:01 am',0,'A reasonable first step.'),
    C('It is CHQ-7305.','11:02 am'),
-   A('The cheque should have cleared by now.','11:03 am',1,'The agent assumed the status without checking.'),
-   A('I have recorded the amount as ₦15,000.','11:04 am',1,'The deposit amount was recorded incorrectly.'),
+   A('The cheque should have cleared by now.','11:03 am',1,'The Teller assumed the status without checking.'),
+   A('I have recorded the amount as ₦15,000.','11:04 am',1,'The Teller recorded the deposit amount incorrectly.'),
    C('Can you please tell me what is happening?','11:05 am'),
-   A('Just keep checking your account.','11:06 am',1,'The agent left the customer to follow up alone.'),
-   A('It will clear today, I promise.','11:07 am',1,'The agent promised an outcome without confirming the status.')],
+   A('Just keep checking your account.','11:06 am',1,'The Teller left the customer to follow up alone.'),
+   A('It will clear today, I promise.','11:07 am',1,'The Teller promised an outcome without confirming the status.')],
   log:[
    L('Day 1','SLIP','Cheque deposit slip CHQ-7305 received.',1,'The branch received the cheque.'),
    L('Day 1','REGISTER','Cheque entered in the branch register.',1,'The deposit was recorded.'),
@@ -416,16 +400,16 @@ const SCN=[
    L('Day 3','CLEANING','Branch cleaning completed.',0,'This is unrelated to the deposit.')],
   con:[
    K('Branch Operations','BO','Check the cheque register and confirm the current processing status.',1,'They can trace the branch deposit.'),
-   K('Mrs Eze','CE','Confirm the receipt details and provide a clear update.',1,'The customer should be kept informed.'),
+   K('Teller','TL','Confirm the cheque slip and receipt that were issued.',1,'The Teller received the cheque.'),
    K('Cheque Processing Team','CP','Confirm what is outstanding and the expected next step.',1,'They can confirm the processing status.'),
    K('Marketing','MK','Ask for a new branch banner.',0,'This is unrelated to the cheque.'),
    K('Security','SE','Review the car park camera.',0,'There is no security concern in this case.'),
    K('Another customer','AC','Ask another customer whether their cheque cleared.',0,'Another customer’s banking details are private.')],
   pairs:[
-   P('“I deposited a cheque.”','Deposit slip CHQ-7305 received.', 'The slip confirms the deposit.'),
-   P('“The branch accepted it.”','Cheque register: deposit recorded.', 'The branch register confirms receipt.'),
-   P('“It was sent for processing.”','Branch note: cheque sent on Day 2.', 'The branch sent the cheque for processing.'),
-   P('“I have not received an update.”','Status: processing still pending; no customer update recorded.', 'The status is pending and no update was sent.')],
+   P('“I deposited a cheque.”','Deposit slip CHQ-7305 received.','The slip confirms the deposit.'),
+   P('“The branch accepted it.”','Cheque register: deposit recorded.','The branch register confirms receipt.'),
+   P('“It was sent for processing.”','Branch note: cheque sent on Day 2.','The branch sent the cheque for processing.'),
+   P('“I have not received an update.”','Status: processing still pending; no customer update recorded.','The status is pending and no update was sent.')],
   let:[
    [G('I am sorry you have had to follow up for an update on your cheque deposit.'),W('Your cheque should have cleared by now.','The status must be checked before making a claim.'),W('Please keep checking your account.','The branch should provide an update.')],
    [W('The cheque has cleared successfully.','The processing status is still pending.'),G('Our records show that cheque CHQ-7305 was received and sent for processing, but the status is still pending.'),W('We cannot trace cheque deposits.','The branch has a register and should follow up.')],
@@ -435,23 +419,23 @@ const SCN=[
 ];
 const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
- {n:'At the Counter',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the frontline staff member handled the customer face-to-face.'},
- {n:'Red Flag Investigation',ok:'USEFUL CLUE',no:'DISTRACTION',need:4,mis:'Inspect the branch scene, uncover the useful clues and identify what went wrong.'},
- {n:'Branch Team',ok:'RIGHT CONTACT',no:'NOT RELEVANT',need:3,mis:'Select the 3 people or teams in the branch who should help resolve the issue.'},
- {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,mis:'Memorise the cards, then match each claim to its record.'},
- {n:'Respond & Resolve',ok:'RIGHT ACTION',no:'NOT APPROPRIATE',need:4,mis:'Choose the right words to say face-to-face and the action the branch must take.'}
+ {n:'At the Counter',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Tap the 4 replies where the Teller or CSO handled the customer badly.'},
+ {n:'Investigate',ok:'USEFUL CLUE',no:'DISTRACTION',need:4,mis:'Tap each item to inspect it. Find the 4 useful clues.'},
+ {n:'Call the Team',ok:'RIGHT CONTACT',no:'NOT RELEVANT',need:3,mis:'Tap the 3 people or teams who can help fix this.'},
+ {n:'Match',ok:'MATCH',no:'NO MATCH',need:4,mis:'Tap a claim, then tap the record that matches it.'},
+ {n:'Respond',ok:'RIGHT ACTION',no:'NOT APPROPRIATE',need:4,mis:'Pick the right words to say and the right action for the branch.'}
 ];
 
 const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let maxLives=LIVES,peekMs=PEEK_MS,sx=0,owner=false;
-let dead=false,si=0,found=0,need=0,lives=LIVES,streak=0,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,lock=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],drawId=0,acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
+let maxLives=LIVES,sx=0,owner=false;
+let dead=false,si=0,found=0,need=0,lives=LIVES,cs=0,score=0,sc=[],over=true,playing=false,started=false,busy=false,first=null,cur=0,CUR=[],MB=[],MC=[],BS=[],acc=0,t0=0,tick=null,EMAIL='',SND=true,ac,lastSecs=0,pt;
 const D=()=>SCN[sx];
 (function(){
-  const h=location.hash,m=h.match(/^#s([1-5])(?:-l(\d)-p(\d{1,3}))?$/);
-  if(m){sx=+m[1]-1;if(m[2]){maxLives=Math.max(1,Math.min(+m[2],9));peekMs=Math.max(5,Math.min(+m[3],120))*1000;}}
+  const h=location.hash,m=h.match(/^#s([1-5])(?:-l(\d)(?:-p\d{1,3})?)?$/);
+  if(m){sx=+m[1]-1;if(m[2]){maxLives=Math.max(1,Math.min(+m[2],9));}}
   if(h==='#owner')owner=true;
   lives=maxLives;
 })();
@@ -462,7 +446,6 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const secs=()=>Math.floor((acc+(t0?Date.now()-t0:0))/1000);
 function run(){if(t0)return;t0=Date.now();tick=setInterval(()=>{$('#tm').textContent=fmt(secs());},500);}
 function stop(){if(!t0)return;acc+=Date.now()-t0;t0=0;clearInterval(tick);$('#tm').textContent=fmt(secs());}
-function toast(m){const p=$('#pn');p.textContent=m;p.style.display='block';clearTimeout(pt);pt=setTimeout(()=>{p.style.display='none';},1600);}
 function setTag(){$('#ttl').textContent=D().title;$('#cus').textContent=D().full+', '+D().role;$('#hlv').textContent=maxLives+(maxLives===1?' life':' lives')+' for the whole game.';}
 
 function beep(f1,f2,d,type){
@@ -491,16 +474,15 @@ function hud(){
   const h=$('#hearts');h.textContent='';
   for(let i=0;i<maxLives;i++)h.appendChild(el('span',i>=lives?'x':'','\u2665'));
   $('#sc').textContent=score;
-  const k=$('#stk');k.textContent='Streak '+streak;k.className='pill'+(streak>=2?' hot':'');
 }
 function say(b,cls,txt){return b.appendChild(el('span','rsn '+cls,txt));}
 function stamp(b,txt,ok){return b.appendChild(el('span','stamp'+(ok?'':' no'),txt));}
 function award(){
-  found++;streak++;const p=BASE+STREAK_BONUS*(streak-1);cs+=p;score+=p;
+  found++;cs+=BASE;score+=BASE;
   beep(160,60,.16);setTimeout(()=>beep(520,900,.14),90);if(navigator.vibrate)navigator.vibrate(30);hud();
 }
 function hurt(){
-  lives--;streak=0;
+  lives--;
   if(!still){const f=$('#stage');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}
   beep(220,70,.28,'sawtooth');if(navigator.vibrate)navigator.vibrate([40,40,40]);hud();
 }
@@ -524,49 +506,55 @@ function drawChat(){
   const ch=el('div','chat');
   CUR.forEach((m,i)=>{
     const b=el('button','bub '+m.w);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    b.append(el('span','who',m.w==='c'?d.who:'Frontline staff'),el('span','',m.t),el('small','',m.time));
+    b.append(el('span','who',m.w==='c'?d.who:d.staff),el('span','',m.t),el('small','',m.time));
     b.onclick=()=>tapPick(b,m);ch.appendChild(b);
   });
   box.append(bar,ch);
 }
+/* Stage 2: every item has an icon AND a plain-English name */
+const ICONS={SLIP:'🧾',TELLER:'🖥️',CORE:'💻',ACCOUNT:'🏦',BRANCH:'🏢',SMS:'📱',QUEUE:'🎟️',VOUCHER:'📄',CASH:'💵',CUSTOMER:'🗣️',FORM:'📋',REGISTER:'📒',PROFILE:'👤',CHECK:'✅',APP:'📲',STAFF:'🗂️',FEEDBACK:'📝',ATM:'🏧',CLEANING:'🧹',REVIEW:'🔍',STATUS:'📌'};
+const LABELS={SLIP:'Deposit slip',TELLER:'Teller record',CORE:'Core banking system',ACCOUNT:'Account statement',BRANCH:'Branch note',SMS:'SMS alert',QUEUE:'Queue ticket',VOUCHER:'Withdrawal voucher',CASH:'Cash balance check',CUSTOMER:'Customer complaint note',FORM:'Customer form',REGISTER:'Branch register',PROFILE:'Account profile',CHECK:'Completion check',APP:'Mobile banking app',STAFF:'Staff coverage note',FEEDBACK:'Feedback note',ATM:'ATM',CLEANING:'Cleaning log',REVIEW:'Processing note',STATUS:'Cheque status'};
 function drawConsole(){
   const box=stageBox(),d=D();CUR=d.log;
   const scene=el('div','investigation');
   const head=el('div','invest-head');
   head.append(el('span','deskicon','🔎'));
-  const heading=el('div');heading.append(el('b','','BRANCH INVESTIGATION'),el('small','',d.trace+'  •  Examine the items on the branch desk'));
+  const heading=el('div');heading.append(el('b','','BRANCH INVESTIGATION'),el('small','',d.trace));
   head.appendChild(heading);scene.appendChild(head);
+  const note=el('div','invest-note');
+  note.append(el('b','','What to do: '),'Tap each item to inspect it. Items that explain the problem are useful clues. Items that do not are distractions. Find all 4 useful clues.');
+  scene.appendChild(note);
   const grid=el('div','branch-scene');
-  const icons={SLIP:'🧾',TELLER:'🖥️',CASH:'💵',BALANCE:'🧮',FORM:'📋',PROFILE:'👤',QUEUE:'🎟️',ROSTER:'🗂️',REGISTER:'📒',REVIEW:'🔍',STATUS:'📌',SMS:'📱',CLEANING:'🧹',RECEIPT:'🧾',ACCOUNT:'🏦',NOTE:'📝'};
   CUR.forEach((m,i)=>{
     const b=el('button','clue');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*55)+'ms';
     const key=String(m.s||'').toUpperCase();
-    b.append(el('span','obj',icons[key]||'📁'),el('strong','',m.tm||'Branch record'),el('small','','CLICK TO INSPECT'));
+    const label=LABELS[key]||(key.charAt(0)+key.slice(1).toLowerCase());
+    b.append(el('span','obj',ICONS[key]||'📁'),el('strong','',label),el('small','','TAP TO INSPECT'));
     b.appendChild(el('span','detail',m.t));
     b.onclick=()=>{if(over||busy||b.dataset.d)return;b.classList.add('inspected');b.querySelector('small').textContent='INSPECTED';tapPick(b,m);};
     grid.appendChild(b);
   });
   scene.appendChild(grid);
-  scene.appendChild(el('p','invest-note','Inspect each item. Useful clues will be marked, while unrelated items are distractions. Find all four useful clues to complete the investigation.'));
   box.appendChild(scene);
 }
 function drawContacts(){
   const box=stageBox();CUR=D().con;
   CUR.forEach((m,i)=>{
     const b=el('button','ct');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','Select this person'));
+    const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','Select'));
     b.append(el('span','av',m.ini),tx);b.onclick=()=>tapPick(b,m);box.appendChild(b);
   });
 }
 function drawMemory(){
-  const box=stageBox();++drawId;first=null;lock=false;
+  const box=stageBox();first=null;
   MC=shuffle(D().pairs.flatMap((p,k)=>[{id:k,k:'CLAIM',t:p.c},{id:k,k:'RECORD',t:p.r}]));MB=[];
   MC.forEach((c,i)=>{
-    const b=el('button','mc up'),inn=el('span','in'),f=el('span','f'),bk=el('span','b','✓');
-    b.type='button';f.append(el('small','',c.k),el('span','',c.t));inn.append(bk,f);b.appendChild(inn);
+    const b=el('button','mc'),inn=el('span','in'),f=el('span','f');
+    b.type='button';f.append(el('small','',c.k),el('span','',c.t));
+    inn.appendChild(f);b.appendChild(inn);
     b.onclick=()=>flip(i);box.appendChild(b);MB.push(b);
   });
-  const w=el('div','why4','All cards stay open. Select a claim, then select the record that matches it.');w.id='why4';box.appendChild(w);
+  const w=el('div','why4','Tap a claim, then tap the record that matches it.');w.id='why4';box.appendChild(w);
 }
 function flip(i){
   const b=MB[i];if(over||b.classList.contains('ok'))return;
@@ -587,16 +575,15 @@ function flip(i){
 function drawLetter(){
   const box=stageBox(),d=D();cur=0;
   const m=el('div','mail'),h=el('div','mhd'),body=el('div','mbody');
-  const to=el('div');to.append(el('b','','IN-PERSON CUSTOMER RESPONSE: '),d.full);
+  const to=el('div');to.append(el('b','','SPEAKING TO: '),d.full);
   const sub=el('div');sub.append(el('b','','BRANCH ACTION: '),d.team);
   h.append(to,sub);
   BS=PH.map(x=>el('span','blank',x));
   const p1=el('p');p1.appendChild(BS[0]);
   const p2=el('p');p2.append(BS[1],' ',BS[2]);
-  const p3=el('p','','(Continue the conversation respectfully, explain the next step and confirm when the customer will receive an update.)');
   const p4=el('p','int','ACTION FOR THE BRANCH TEAM ('+d.team+'):');
   const p5=el('p');p5.appendChild(BS[3]);
-  body.append(el('p','','What would you say to '+d.who+' while attending to them in the branch?'),p1,p2,p3,p4,p5);
+  body.append(el('p','','What would you say to '+d.who+' at the branch?'),p1,p2,p4,p5);
   m.append(h,body);
   const o=el('div','opts');o.id='opts';
   box.append(m,o);showOpts();
@@ -621,7 +608,7 @@ function pickOpt(b,op){
 const DRAW=[drawChat,drawConsole,drawContacts,drawMemory,drawLetter];
 
 function beginStage(){
-  const s=ST[si];found=0;streak=0;cs=0;over=true;playing=false;busy=false;lock=false;first=null;need=s.need;
+  const s=ST[si];found=0;cs=0;over=true;playing=false;busy=false;first=null;need=s.need;
   document.body.dataset.s=si+1;setTag();
   $('#sn').textContent='Stage '+(si+1)+' of '+ST.length;$('#sh').textContent=s.n;$('#sstory').textContent=D().story[si];$('#smis').textContent=s.mis;
   $('#mis').textContent=s.mis;$('#stage').textContent='';trail();hud();$('#st').classList.add('on');
@@ -629,10 +616,10 @@ function beginStage(){
 $('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;DRAW[si]();run();window.scrollTo(0,0);};
 function reveal(){
   if(si<3){
-    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');say(b,'ok','You missed: '+it.ok);}});
+    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');if(si===1)b.classList.add('inspected');say(b,'ok','You missed: '+it.ok);}});
   }else if(si===3){
     const done=new Set();MB.forEach((b,i)=>{if(b.classList.contains('ok'))done.add(MC[i].id);});
-    MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('up','missed');});
+    MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('missed');});
     const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
     D().pairs.forEach((p,k)=>{if(!done.has(k))w.appendChild(el('p','','You missed: '+p.why));});
   }else{
@@ -641,7 +628,7 @@ function reveal(){
   }
 }
 function endStage(win){
-  over=true;stop();busy=false;lock=false;dead=!win;sc[si]=cs;hud();
+  over=true;stop();busy=false;dead=!win;sc[si]=cs;hud();
   if(!win)reveal();
   document.querySelectorAll('#stage button').forEach(b=>{b.disabled=true;});
   $('#nxh').textContent=win?'Stage cleared!':'Out of lives';
@@ -656,7 +643,7 @@ $('#hq').onclick=()=>{stop();$('#how').classList.add('on');};
 $('#hgo').onclick=()=>{$('#how').classList.remove('on');if(!started){started=true;begin();}else if(playing&&!over)run();};
 $('#snd').onclick=()=>{SND=!SND;$('#snd').style.opacity=SND?1:.4;};
 
-function rank(){return score>=2400?'Chief Investigator':score>=1800?'Sharp Eye':score>=1100?'Case Cracker':'Rookie Investigator';}
+function rank(){return score>=2000?'Chief Investigator':score>=1700?'Sharp Eye':score>=1100?'Case Cracker':'Rookie Investigator';}
 function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt, case '+(sx+1)+' \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
   playing=false;lastSecs=secs();if(!dead)score+=lives*LIFE_BONUS;
@@ -697,7 +684,7 @@ $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
   const s=$('#osc');
   SCN.forEach((x,i)=>{const o=el('option','',(i+1)+'. '+x.title.replace(/^Case [^:]+: /,''));o.value=i;s.appendChild(o);});
   s.value=sx;$('#olv').value=String(maxLives);
-  const link=()=>location.href.split('#')[0]+'#s'+(+s.value+1)+'-l'+$('#olv').value+'-p25';
+  const link=()=>location.href.split('#')[0]+'#s'+(+s.value+1)+'-l'+$('#olv').value;
   $('#otb').onclick=()=>{$('#otm').textContent='';$('#ot').classList.add('on');};
   $('#otx').onclick=()=>$('#ot').classList.remove('on');
   $('#opv').onclick=()=>{
