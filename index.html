@@ -58,15 +58,15 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .cf{position:fixed;width:10px;height:10px;border:2px solid var(--ink);pointer-events:none;z-index:99;animation:cf .75s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
-/* STAGE 1: live chat */
-.s1{max-width:560px;margin:0 auto;background:#f6f7f9;border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
-.s1 .cbar{background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
+/* STAGE 1: face-to-face branch interaction */
+.s1{max-width:680px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:16px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
+.s1 .cbar{background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
 .s1 .cbar i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:900}
 .s1 .cbar small{margin-left:auto;background:var(--red);border-radius:99px;padding:1px 10px;font-size:11px;font-weight:900}
-.s1 .chat{padding:14px 12px 20px;display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.025) 22px 44px)}
-.bub{position:relative;max-width:84%;text-align:left;border:3px solid var(--ink);border-radius:18px;padding:8px 13px 7px;animation:drop .3s both}
-.bub.c{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
-.bub.a{align-self:flex-end;background:var(--g2);border-bottom-right-radius:4px}
+.s1 .chat{padding:14px;display:grid;grid-template-columns:1fr;gap:9px;background:#f6f7f9}
+.bub{position:relative;width:100%;max-width:none;text-align:left;border:2px solid var(--g2);border-left:6px solid var(--red);border-radius:10px;padding:10px 13px 9px;animation:drop .3s both;background:#fff}
+.bub.c{align-self:stretch;background:#fff;border-left-color:var(--red)}
+.bub.a{align-self:stretch;background:#eceef1;border-left-color:var(--ink)}
 .bub .who{display:block;font-size:11px;font-weight:900;color:var(--red);margin-bottom:2px}
 .bub small{display:block;font-size:11px;color:var(--g3);font-weight:800;margin-top:3px}
 .bub:hover:not(:disabled){transform:translateY(-2px)}
@@ -192,7 +192,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div id="how" class="ov"><div class="card"><h2>How to play</h2>
 <ul class="steps">
 <li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Branch Check, Engage, Compare and Recommend.</span></li>
-<li><i>2</i><span><b>Every stage is simple.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
+<li><i>2</i><span><b>Every stage is simple.</b>Read the mission at the top, then review branch interactions, select the right colleagues and match the records.</span></li>
 <li><i>3</i><span><b id="hlv">Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
@@ -223,8 +223,8 @@ const LIVES=3, BASE=100, STREAK_BONUS=25, LIFE_BONUS=100, PEEK_MS=25000, MISMATC
 /* ================================ */
 
 /* ===== SCENARIOS: edit the wording here =====
-   Keep these counts in every scenario: chat 4 red flags, log 4 key lines, con 3 right contacts, pairs 4, let 4 blanks (one right option each).
-   C = customer chat line. A = agent chat line (add a reason to make it a red flag).
+   Keep these counts in every scenario: counter interaction 4 red flags, log 4 key lines, con 3 right contacts, pairs 4, let 4 blanks (one right option each).
+   C = customer statement at the branch. A = frontline staff response (add a reason to make it a red flag).
    L = log line (add a reason to make it a key line). K = contact (add a reason to make it a right call).
    P = card pair. G = the right letter sentence. W = a wrong letter sentence plus why it is wrong. */
 const C=(t,time)=>({w:'c',t,time,x:'That is the customer’s side of the story. Look at how the agent responded.'});
@@ -236,7 +236,7 @@ const G=t=>({t,ok:1});
 const W=(t,w)=>({t,w});
 const SCN=[
  {title:'Case CX-41001: The deposit not showing',who:'Mrs Bello',full:'Mrs Amaka Bello',role:'shop owner',trace:'DEP-1048',subj:'Your cash deposit of ₦200,000',team:'Branch Operations',
-  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the chat and spot what the first agent got wrong.','The branch has checked the deposit slip, teller record and account statement. Pick the four facts that help explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to respond clearly to Mrs Bello and recommend a simple fix for the branch.'],
+  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the counter interaction and spot what the first agent got wrong.','The branch has checked the deposit slip, teller record and account statement. Pick the four facts that help explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to speak clearly to Mrs Bello at the branch and recommend a simple fix for the branch.'],
   chat:[
    C('I paid ₦200,000 into my business account at your branch this morning. I have the receipt, but my balance has not changed.','10:05 am'),
    A('Please share the deposit receipt number so I can check.','10:06 am',0,'A reasonable first step.'),
@@ -271,9 +271,9 @@ const SCN=[
    [W('Your money has already reflected.','The account statement does not show the deposit.'),G('Our branch record confirms that the cash was received, but the posting is still pending.'),W('The system is slow. There is nothing to check.','The branch should follow up the pending posting.')],
    [G('We are following up with Operations and will update you within the agreed timeline.'),W('Please come back next week.','This gives no ownership or update.'),W('Your money will reflect in ten minutes.','Do not promise an unconfirmed timeline.')],
    [G('Review how pending cash deposits are monitored and escalated before customers have to follow up.'),W('Tell customers to check their balances later.','This shifts the responsibility to customers.'),W('No action is needed.','The delay should be reviewed to prevent a repeat.')]],
-  ending:'The pending deposit is followed up, Mrs Bello receives a clear update, and the branch strengthens its checks on deposits that have not posted.'},
+  ending:'The pending deposit is followed up, Mrs Bello receives a clear update before leaving the branch, and the branch strengthens its checks on deposits that have not posted.'},
  {title:'Case CX-41002: The wrong withdrawal amount',who:'Mr James',full:'Mr Daniel James',role:'small business owner',trace:'WDL-2216',subj:'Your cash withdrawal at the branch',team:'Branch Operations',
-  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','The teller record and cash count are available. Select the four facts that help the branch check the complaint.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear response and recommend how the branch can reduce cash-counting errors.'],
+  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','The teller record and cash count are available. Select the four facts that help the branch check the complaint.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear face-to-face response and recommend how the branch can reduce cash-counting errors.'],
   chat:[
    C('I withdrew ₦80,000 just now, but the teller gave me ₦70,000.','12:20 pm'),
    A('Please wait while I check the transaction details.','12:21 pm',0,'A reasonable first step.'),
@@ -310,7 +310,7 @@ const SCN=[
    [G('Reinforce teller cash-count checks and ensure customers confirm cash received before leaving the counter.'),W('Ask customers to count their money at home.','The check should happen at the counter.'),W('No action is required.','The branch should learn from the incident.')]],
   ending:'The branch checks the teller record and cash balance, resolves the difference through the right process, and reinforces cash-count checks at the counter.'},
  {title:'Case CX-41003: The account update not done',who:'Mrs Okeke',full:'Mrs Grace Okeke',role:'market trader',trace:'REQ-5502',subj:'Your phone number update',team:'Branch Operations',
-  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the chat and spot the service gaps.','The branch form and account profile are available. Pick the four facts that explain what happened.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
+  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the counter interaction and spot the service gaps.','The branch form and account profile are available. Pick the four facts that explain what happened.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
   chat:[
    C('I submitted a phone number change form yesterday, but alerts are still going to my old number.','9:00 am'),
    A('Please share the date you visited the branch.','9:01 am',0,'A reasonable first step.'),
@@ -345,9 +345,9 @@ const SCN=[
    [W('Your new number is already active.','The profile still shows the old number.'),G('Our branch register confirms that we received your signed phone number update form.'),W('The system has deleted your request.','The record shows the request was received.')],
    [G('We are following up with Branch Operations and will confirm once the profile has been updated.'),W('Please keep using the old number.','This does not resolve the request.'),W('We have updated it without checking the new number.','The details must be confirmed before an update.')],
    [G('Track customer requests in the branch register until completion is confirmed and communicated.'),W('Close requests once forms are received.','Receiving a form does not mean the request is complete.'),W('Ask customers to visit every day.','The branch should own the follow-up.')]],
-  ending:'Mrs Okeke’s phone number update is completed through the right process, and the branch strengthens tracking so customer requests are followed through.'},
+  ending:'Mrs Okeke’s phone number update is completed through the right process at the branch, and the branch strengthens tracking so customer requests are followed through.'},
  {title:'Case CX-41004: The long queue',who:'Mr Yusuf',full:'Mr Ibrahim Yusuf',role:'civil servant',trace:'QUEUE-18',subj:'Your experience at the branch',team:'Branch Service Team',
-  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the chat and identify the service gaps.','The queue record and branch service notes are available. Select the four facts that help explain the experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Send a respectful response and recommend a simple improvement for the branch.'],
+  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the counter interaction and identify the service gaps.','The queue record and branch service notes are available. Select the four facts that help explain the experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Give a respectful face-to-face response and recommend a simple improvement for the branch.'],
   chat:[
    C('I waited for almost an hour before anyone attended to me.','1:15 pm'),
    A('I am sorry you had to wait. Let me check what happened.','1:16 pm',0,'A reasonable and empathetic response.'),
@@ -382,9 +382,9 @@ const SCN=[
    [W('There was no queue at the branch.','The queue record shows 18 customers waiting.'),G('Our branch notes show that one service desk was unattended during the lunch period.'),W('The staff member was probably having a bad day.','This excuses the conduct instead of addressing it.')],
    [G('The Branch Manager and Floor Supervisor are reviewing the service coverage and interaction, and we will update you.'),W('Please speak to the staff member yourself.','The branch should own the complaint.'),W('We cannot do anything about the queue.','The branch can review service coverage.')],
    [G('Plan lunch-period coverage and remind all staff to remain respectful and helpful, even when the branch is busy.'),W('Tell customers not to visit at lunch time.','Customers should not carry the burden of poor planning.'),W('Ignore the complaint because the branch was busy.','The concern should be addressed.')]],
-  ending:'The branch responds to Mr Yusuf, reviews lunch-period coverage and reinforces respectful customer engagement during busy periods.'},
+  ending:'The branch responds to Mr Yusuf at the branch, reviews lunch-period coverage and reinforces respectful customer engagement during busy periods.'},
  {title:'Case CX-41005: The cheque deposit delay',who:'Mrs Eze',full:'Mrs Chika Eze',role:'business owner',trace:'CHQ-7305',subj:'Your cheque deposit',team:'Branch Operations',
-  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the chat and identify the gaps.','The cheque register and branch notes are available. Select the four facts that explain the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear response and a practical action to improve cheque deposit follow-up.'],
+  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the counter interaction and identify the gaps.','The cheque register and branch notes are available. Select the four facts that explain the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear face-to-face response and a practical action to improve cheque deposit follow-up.'],
   chat:[
    C('I deposited a cheque three working days ago and have not received an update.','11:00 am'),
    A('Please share your deposit receipt number so I can check.','11:01 am',0,'A reasonable first step.'),
@@ -419,15 +419,15 @@ const SCN=[
    [W('The cheque has cleared successfully.','The processing status is still pending.'),G('Our records show that cheque CHQ-7305 was received and sent for processing, but the status is still pending.'),W('We cannot trace cheque deposits.','The branch has a register and should follow up.')],
    [G('We are checking with the processing team and will update you within the agreed timeline.'),W('Please come back in another three days.','This gives no clear ownership.'),W('It will clear today, definitely.','Do not promise an unconfirmed outcome.')],
    [G('Track pending cheque deposits and ensure customers receive updates at each agreed stage.'),W('Ask customers to call every day.','This shifts follow-up to the customer.'),W('Close the request once the cheque is sent.','The branch should follow through until the status is confirmed.')]],
-  ending:'The cheque status is confirmed, Mrs Eze receives an update, and the branch improves follow-up on pending cheque deposits.'}
+  ending:'The cheque status is confirmed, Mrs Eze receives an update at the branch, and the branch improves follow-up on pending cheque deposits.'}
 ];
 const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
- {n:'Review',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the first agent handled the chat.'},
+ {n:'At the Counter',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the frontline staff member handled the customer face-to-face.'},
  {n:'Branch Check',ok:'USEFUL FACT',no:'NOT NEEDED',need:4,mis:'Select the 4 branch records that help explain the customer’s issue.'},
- {n:'Engage',ok:'CONNECTED',no:'WRONG NUMBER',need:3,mis:'Call the 3 right contacts.'},
+ {n:'Branch Team',ok:'RIGHT CONTACT',no:'NOT RELEVANT',need:3,mis:'Select the 3 people or teams in the branch who should help resolve the issue.'},
  {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,mis:'Memorise the cards, then match each claim to its record.'},
- {n:'Recommend',ok:'SENT',no:'NO',need:4,mis:'Pick the right sentence for each blank in the message.'}
+ {n:'Respond & Resolve',ok:'RIGHT ACTION',no:'NOT APPROPRIATE',need:4,mis:'Choose the right words to say face-to-face and the action the branch must take.'}
 ];
 
 const $=s=>document.querySelector(s);
@@ -500,19 +500,19 @@ function tapPick(b,it){
   const go=()=>{
     busy=false;b.classList.remove('ringing');if(over)return;
     const call=b.querySelector('.call');
-    if(it.ok){b.classList.add('found');stamp(b,ST[si].ok,1);say(b,'ok','Why: '+it.ok);if(call)call.textContent='\u260E Connected';burst(b);award();after();}
-    else{b.classList.add('nope');stamp(b,ST[si].no,0);say(b,'no',(it.x||'This one checks out.')+' You lose a life.');if(call)call.textContent='\u260E Wrong number';hurt();if(lives<=0)endStage(false);}
+    if(it.ok){b.classList.add('found');stamp(b,ST[si].ok,1);say(b,'ok','Why: '+it.ok);if(call)call.textContent='\u260E Selected';burst(b);award();after();}
+    else{b.classList.add('nope');stamp(b,ST[si].no,0);say(b,'no',(it.x||'This one checks out.')+' You lose a life.');if(call)call.textContent='\u260E Not relevant';hurt();if(lives<=0)endStage(false);}
   };
-  if(si===2){busy=true;b.classList.add('ringing');const c=b.querySelector('.call');if(c)c.textContent='\u260E Calling...';setTimeout(go,800);}
+  if(si===2){busy=true;b.classList.add('ringing');const c=b.querySelector('.call');if(c)c.textContent='Checking...';setTimeout(go,500);}
   else go();
 }
 function drawChat(){
   const box=stageBox(),d=D();CUR=d.chat;
-  const bar=el('div','cbar');bar.append(el('i','',d.full.replace(/^(Mr|Mrs|Ms) /,'').charAt(0)),el('span','',d.full),el('small','','LIVE CHAT'));
+  const bar=el('div','cbar');bar.append(el('i','',d.full.replace(/^(Mr|Mrs|Ms) /,'').charAt(0)),el('span','',d.full),el('small','','AT THE COUNTER'));
   const ch=el('div','chat');
   CUR.forEach((m,i)=>{
     const b=el('button','bub '+m.w);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    b.append(el('span','who',m.w==='c'?d.who:'First agent'),el('span','',m.t),el('small','',m.time));
+    b.append(el('span','who',m.w==='c'?d.who:'Frontline staff'),el('span','',m.t),el('small','',m.time));
     b.onclick=()=>tapPick(b,m);ch.appendChild(b);
   });
   box.append(bar,ch);
@@ -530,7 +530,7 @@ function drawContacts(){
   const box=stageBox();CUR=D().con;
   CUR.forEach((m,i)=>{
     const b=el('button','ct');b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
-    const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','\u260E Tap to call'));
+    const tx=el('div');tx.append(el('b','',m.n),el('span','ask',m.t),el('span','call','Select this person'));
     b.append(el('span','av',m.ini),tx);b.onclick=()=>tapPick(b,m);box.appendChild(b);
   });
 }
@@ -563,16 +563,16 @@ function flip(i){
 function drawLetter(){
   const box=stageBox(),d=D();cur=0;
   const m=el('div','mail'),h=el('div','mhd'),body=el('div','mbody');
-  const to=el('div');to.append(el('b','','To: '),d.full);
-  const sub=el('div');sub.append(el('b','','Subject: '),d.subj);
+  const to=el('div');to.append(el('b','','IN-PERSON CUSTOMER RESPONSE: '),d.full);
+  const sub=el('div');sub.append(el('b','','BRANCH ACTION: '),d.team);
   h.append(to,sub);
   BS=PH.map(x=>el('span','blank',x));
   const p1=el('p');p1.appendChild(BS[0]);
   const p2=el('p');p2.append(BS[1],' ',BS[2]);
-  const p3=el('p','','Kind regards, Customer Experience Team');
-  const p4=el('p','int','Internal note to '+d.team+':');
+  const p3=el('p','','(Continue the conversation respectfully, explain the next step and confirm when the customer will receive an update.)');
+  const p4=el('p','int','ACTION FOR THE BRANCH TEAM ('+d.team+'):');
   const p5=el('p');p5.appendChild(BS[3]);
-  body.append(el('p','','Dear '+d.who+','),p1,p2,p3,p4,p5);
+  body.append(el('p','','What would you say to '+d.who+' while attending to them in the branch?'),p1,p2,p3,p4,p5);
   m.append(h,body);
   const o=el('div','opts');o.id='opts';
   box.append(m,o);showOpts();
