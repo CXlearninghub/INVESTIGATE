@@ -73,22 +73,22 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .bub.found{background:var(--redsoft);border-color:var(--red)}
 .bub.nope{background:#fff;color:var(--g3);border-color:var(--g3)}
 .bub.missed{border-style:dashed;border-color:var(--red)}
-/* STAGE 2: dark console */
-.s2{background:#0d0f15;border:4px solid var(--red);border-radius:12px;box-shadow:0 0 0 4px var(--ink),0 0 40px rgba(212,17,30,.35);font-family:"Courier New",monospace;color:#e9ecf2;padding-bottom:6px;background-image:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.03) 3px 4px)}
-.s2 .cbar{background:var(--red);color:#fff;font-weight:900;padding:6px 14px}
-.trow{position:relative;display:grid;grid-template-columns:76px 64px 1fr;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #2a2f3b;padding:11px 14px;color:#e9ecf2;font:inherit;font-size:14px;animation:drop .3s both}
-.trow:hover:not(:disabled){background:#1b1f2a}
-.trow .tm{color:#8f98ad;font-size:12px}
-.trow .sy{font-weight:900;color:#0d0f15;background:var(--g2);border-radius:4px;padding:0 6px;text-align:center;font-size:12px;height:20px;line-height:20px}
-.trow.CORE .sy{background:var(--red);color:#fff}
-.trow.SWITCH .sy{background:#fff}
-.trow.found{background:rgba(212,17,30,.22);box-shadow:inset 4px 0 0 var(--red)}
-.trow.nope{color:#6d7587}
-.trow.missed{box-shadow:inset 4px 0 0 #fff;background:#1b1f2a}
-.trow .rsn{grid-column:1/-1;color:#ff8a92;border-color:#ff8a92;font-family:"Courier New",monospace}
-.trow .rsn.no{color:#8f98ad;border-color:#4a5160}
-.s2 .stamp{right:12px;top:8px;background:var(--red);color:#fff;border:0;border-radius:4px;transform:none;animation:fade .25s both;font:900 11px "Courier New",monospace;padding:0 8px}
-.s2 .stamp.no{background:#3a404d;color:#aab1c2}
+/* STAGE 2: simple branch check */
+.s2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#f7f8fa;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--ink)}
+.s2 .cbar{grid-column:1/-1;background:var(--ink);color:#fff;font-weight:900;padding:10px 14px;border-radius:10px}
+.trow{position:relative;display:grid;grid-template-columns:58px 1fr;gap:6px 10px;width:100%;text-align:left;background:#fff;border:2px solid var(--g2);border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:14px;animation:drop .3s both;min-height:76px}
+.trow:hover:not(:disabled){background:var(--redsoft);border-color:var(--red)}
+.trow .tm{color:var(--red);font-size:12px;font-weight:900}
+.trow .sy{grid-column:1/-1;grid-row:1;font-weight:900;color:var(--red);background:var(--redsoft);border-radius:99px;padding:1px 8px;text-align:center;font-size:10px;width:max-content;height:20px;line-height:18px}
+.trow .sy{background:var(--redsoft);color:var(--red)}
+
+.trow.found{background:var(--redsoft);border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.trow.nope{color:var(--g3);background:var(--g1)}
+.trow.missed{box-shadow:inset 4px 0 0 var(--red);background:#fff}
+.trow .rsn{grid-column:1/-1;color:var(--red);border-color:var(--g2);font-family:inherit}
+.trow .rsn.no{color:var(--g3);border-color:var(--g2)}
+.s2 .stamp{right:8px;top:8px;background:var(--red);color:#fff;border:0;border-radius:99px;transform:none;animation:fade .25s both;font:900 11px system-ui;padding:2px 8px}
+.s2 .stamp.no{background:var(--g3);color:#fff}
 /* STAGE 3: contacts */
 .s3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .ct{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:14px;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;box-shadow:0 5px 0 var(--ink);animation:drop .3s both}
@@ -112,12 +112,14 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .s4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:rgba(0,0,0,.18);border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 7px 0 var(--ink)}
 .mc{position:relative;height:160px;border:0;background:none;padding:0;perspective:800px}
 .mc .in{position:absolute;inset:0;display:block;transition:transform .45s;transform-style:preserve-3d}
-.mc.up .in{transform:rotateY(180deg)}
+.mc .in{transform:none}
 .mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
-.mc .b{background:var(--red) repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px);color:#fff;font:900 36px "Arial Black",system-ui,sans-serif}
-.mc .f{background:#fff;color:var(--ink);transform:rotateY(180deg);font:700 13px/1.3 Georgia,serif;flex-direction:column;gap:5px}
+.mc .b{display:none;background:var(--red);color:#fff;font:900 36px "Arial Black",system-ui,sans-serif}
+.mc .f{background:#fff;color:var(--ink);transform:none;font:700 13px/1.3 Georgia,serif;flex-direction:column;gap:5px}
 .mc .f small{color:var(--red);font:900 11px "Trebuchet MS",sans-serif}
 .mc.ok .f{background:var(--redsoft);border-color:var(--red)}
+.mc.selected .f{border-color:var(--ink);box-shadow:0 0 0 3px var(--red)}
+.mc.wrong .f{border-color:var(--g3);background:var(--g1)}
 .mc.missed .f{border-style:dashed;border-color:var(--red)}
 .why4{grid-column:1/-1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
 .why4 p{margin:4px 0;color:var(--red)}
@@ -189,8 +191,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 
 <div id="how" class="ov"><div class="card"><h2>How to play</h2>
 <ul class="steps">
-<li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Verify, Engage, Compare and Recommend.</span></li>
-<li><i>2</i><span><b>Every stage looks and plays differently.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
+<li><i>1</i><span><b>One case, five stages.</b>Follow a customer complaint through Review, Branch Check, Engage, Compare and Recommend.</span></li>
+<li><i>2</i><span><b>Every stage is simple.</b>Read the mission at the top, then tap, call or match your way through it.</span></li>
 <li><i>3</i><span><b id="hlv">Three lives for the whole game.</b>A wrong move costs a life and lives do not come back. Streaks and spare lives at the end earn bonus points.</span></li>
 </ul>
 <div class="acts"><button class="btn" id="hgo">Open the case</button></div></div></div>
@@ -206,7 +208,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <p>Choose the scenario and settings, then copy the player link and send it out.</p>
 <label>Scenario<select id="osc"></select></label>
 <label>Lives for the whole game<select id="olv"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>
-<label>Stage 4 card peek (seconds)<select id="opk"><option>10</option><option>20</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select></label>
+
 <div class="acts"><button class="btn alt" id="opv">Preview this scenario</button><button class="btn" id="ocp">Copy player link</button></div>
 <input id="olk" readonly aria-label="Player link"><p id="otm"></p>
 <div class="acts"><button class="btn alt" id="otx">Close</button></div></div></div>
@@ -233,202 +235,196 @@ const P=(c,r,why)=>({c,r,why});
 const G=t=>({t,ok:1});
 const W=(t,w)=>({t,w});
 const SCN=[
-/* 1 */
-{title:'Case CX-30571: The transfer that went nowhere',who:'Mr Bakare',full:'Mr Tunde Bakare',role:'fabric trader',trace:'TRF-8841',subj:'Your transfer TRF-8841',team:'Transfers Operations',
- story:['Mr Tunde Bakare, a fabric trader, chatted in on Friday afternoon. He sent ₦250,000 to his supplier. His account was debited, but she never got the money and is holding his goods. The first agent handled the chat. Read it closely.','Time to stop guessing and trace the money. The transaction log for TRF-8841 is on your screen. Every line is real, but only some of them tell you what went wrong.','The log shows a transfer that timed out. You cannot fix that from your desk. Pick up the phone, but be careful who you call.','The answers are back. Now check Mr Bakare’s story against the records. You get a good look at the cards before they flip face down.','You know what happened. Now write it up: the message that goes to Mr Bakare, and one line for the team that owns the fix.'],
- chat:[
-  C('Good afternoon. I sent ₦250,000 to my supplier at 3:12 pm today. My account was debited but she says nothing came in. Her account ends in 3306.','3:40 pm'),
-  A('Hello Mr Bakare. Please give me the transfer reference.','3:41 pm',0,'Reasonable. Asking for the reference is the right start.'),
-  C('It is TRF-8841. She is holding my goods until I pay.','3:42 pm'),
-  A('Noted. I have logged the supplier account as ending 3360.','3:43 pm','The agent recorded different digits from the ones the customer gave (3306).'),
-  A('This is probably your supplier’s bank, not us.','3:44 pm','An assumption. Nobody has checked the records yet.'),
-  C('So what should I do now?','3:45 pm'),
-  A('Just send it again to be safe. We will sort the first one out later.','3:46 pm','Sending it again before checking the first transfer could double the customer’s loss.'),
-  A('Your money will be back today, I promise.','3:47 pm','A promise made before checking the records. It may not be possible to keep.')],
- log:[
-  L('15:12:03','APP','Transfer request received. ₦250,000 to account ending 3306.',0,'The request itself is normal. The problem comes later.'),
-  L('15:12:04','CORE','Debit posted. ₦250,000. Ref TRF-8841.','The money left Mr Bakare’s account here.'),
-  L('15:12:05','SWITCH','Request sent to the beneficiary bank.',0,'A routine step. Nothing has gone wrong yet.'),
-  L('15:12:35','SWITCH','No response from the beneficiary bank. Status: UNKNOWN.','This is where it broke. The transfer timed out with no confirmation.'),
-  L('15:12:36','APP','Customer shown: Transaction successful.','The app said “successful” while the real status was unknown.'),
-  L('15:12:40','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain the problem.'),
-  L('15:45:00','CORE','Auto-reversal for TRF-8841: not posted.','The debit was never returned, so the customer is still out of pocket.'),
-  L('15:50:11','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
- con:[
-  K('Transfers Operations','TO','Confirm the final status of TRF-8841 with the switch.','They can see the true status of the transfer.'),
-  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
-  K('Beneficiary Bank Support','BB','Confirm no credit arrived and check for a pending posting.','Only they can confirm what happened on their side.'),
-  K('Card Operations','CO','Ask about the card transaction.',0,'This was a transfer, not a card transaction.'),
-  K('Mr Bakare','TB','Update him and explain what happens next.','The customer must be kept informed.'),
-  K('Mrs Ngozi Eze, supplier','NE','Ask her whether the money arrived.',0,'She is not our customer. Go through her bank and do not share his account details.')],
- pairs:[
-  P('“I was debited ₦250,000.”','Ledger: debit of ₦250,000, ref TRF-8841, 15:12.','The ledger confirms the debit.'),
-  P('“My supplier never got it.”','Beneficiary bank: no credit received for TRF-8841.','The beneficiary bank confirms nothing arrived.'),
-  P('“My app said it went through.”','Switch log: response timed out, status unknown.','The app said successful while the switch status was unknown.'),
-  P('“I have not been refunded.”','Auto-reversal for TRF-8841: not yet posted.','The reversal has not posted, so no money came back.')],
- let:[
-  [G('I am sorry for the stress this has caused. Your ₦250,000 left your account but did not reach your supplier.'),W('Your transfer was successful, so please ask your supplier to check again.','The records show the transfer did not complete. This contradicts the evidence.'),W('We cannot comment on transfers to other banks.','This ignores the customer’s problem.')],
-  [W('We think the problem is on your supplier’s side.','An assumption. The evidence points to a timeout, not the supplier.'),G('Our records show the transfer timed out at the interbank step and the reversal has not yet posted.'),W('The system is sometimes slow, so please be patient.','Vague. It does not tell the customer what actually happened.')],
-  [W('Please send the money again and we will refund the first one later.','This risks doubling his loss.'),W('You will be refunded today. We guarantee it.','A guarantee we cannot be sure of yet.'),G('We have asked Transfers Operations and the beneficiary bank to confirm the status, and we will update you within the agreed timeline.')],
-  [G('Review why the app shows “successful” when the switch status is unknown, and fix the root cause.'),W('Tell customers to wait 24 hours before reporting a transfer.','This pushes the problem back onto customers.'),W('No action needed. Timeouts are normal.','Repeat issues mean the root cause was never fixed.')]],
- ending:'Mr Bakare’s ₦250,000 is back in his account, and he hears it from you first. His supplier releases the goods. The Transfers team is fixing why the app said “successful” when the status was unknown. First time right.'},
-/* 2 */
-{title:'Case CX-20418: The double debit',who:'Mrs Obi',full:'Mrs Adaeze Obi',role:'schoolteacher',trace:'ACCT 4417',subj:'Your POS debit of ₦45,000',team:'Card Operations',
- story:['Mrs Adaeze Obi, a schoolteacher, chatted in on Saturday. She paid ₦45,000 at Fresh Mart by POS and was debited twice. The first agent handled the chat. Read it closely.','Time to check the facts. Mrs Obi’s account and the POS trace are on screen. Some lines look alike, but only some explain the double debit.','The trace shows two debits and a pending reversal. The branch cannot see how the POS posted them. You need other teams, but be careful who you call.','The replies are in. Now check Mrs Obi’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: a duplicate POS debit and a reversal that never landed. Write the message to Mrs Obi and one line for the team that owns the fix.'],
- chat:[
-  C('Good morning. I paid ₦45,000 at Fresh Mart with my card yesterday and was debited twice. Please help.','10:05 am'),
-  A('Good morning Mrs Obi. May I have the date and time of the purchase?','10:06 am',0,'Reasonable. The time helps to find the transactions.'),
-  C('Yesterday at about 2 pm. The two alerts came one minute apart.','10:07 am'),
-  A('Customers often misread alerts. I think you were only charged once.','10:08 am','An assumption. Nobody has checked the account yet.'),
-  A('I have recorded the amount as ₦54,000.','10:09 am','The amount is wrong. The customer said ₦45,000.'),
-  C('I need the money back this week, please.','10:10 am'),
-  A('Please just wait and see if it reverses by itself.','10:11 am','Waiting without checking leaves her money stuck and the complaint without an owner.'),
-  A('Don’t worry, I have already refunded you.','10:12 am','A claim that was never checked or done. Nothing has been refunded.')],
- log:[
-  L('13:58:10','APP','Card tapped at Fresh Mart, Terminal 7731.',0,'Normal. The purchase starts here.'),
-  L('14:02:11','CORE','POS debit ₦45,000. Terminal 7731. Approved.','The first debit for the purchase.'),
-  L('14:03:09','CORE','POS debit ₦45,000. Terminal 7731. Approved.','A second identical debit one minute later.'),
-  L('14:03:10','SWITCH','Repeat request, same terminal and amount. No duplicate check triggered.','The system did not catch the repeat.'),
-  L('14:03:30','SMS','Two debit alerts sent to customer.',0,'Routine alerts. They show what the customer saw, not the cause.'),
-  L('15:30:00','CORE','Reversal ₦45,000 raised. Status: Pending.','A reversal exists, but the money is not back yet.'),
-  L('16:00:00','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
- con:[
-  K('Card Operations','CO','Confirm how the second POS debit posted and chase the pending reversal.','They own POS posting and reversals.'),
-  K('Branch Manager','BM','Ask for a ₦45,000 refund from petty cash.',0,'This bypasses the process and leaves the real reversal unresolved.'),
-  K('POS Merchant Support','MS','Request the Terminal 7731 log and the Fresh Mart receipt.','The merchant record shows whether it was one sale or two.'),
-  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
-  K('Mrs Obi','AO','Confirm her details and tell her what happens next.','The customer must be kept informed.'),
-  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a POS debit.')],
- pairs:[
-  P('“I was debited twice.”','Two ₦45,000 POS debits at 14:02 and 14:03, Terminal 7731.','The ledger shows both debits.'),
-  P('“It was one purchase.”','Fresh Mart receipt: one sale of ₦45,000.','The merchant confirms a single sale.'),
-  P('“The alerts came a minute apart.”','SMS log: debit alerts at 14:02 and 14:03.','The alert times match her account.'),
-  P('“I have not been refunded.”','Reversal of ₦45,000 raised 15:30. Status: pending.','The reversal exists but has not credited her.')],
- let:[
-  [G('I am sorry for the stress this has caused. Your ₦45,000 was debited twice for one purchase.'),W('Your card was charged once, so there is nothing to refund.','The records show two debits. This contradicts the evidence.'),W('We cannot discuss merchant payments.','This ignores the customer’s problem.')],
-  [W('We think you may have made two purchases.','An assumption. The merchant receipt shows one sale.'),W('The system is sometimes slow, so please be patient.','Vague. It does not say what happened.'),G('Our records show two identical POS debits one minute apart, and one reversal is still pending.')],
-  [W('Please contact the shop to ask for your money.','The refund is ours to chase, not hers.'),G('We have asked Card Operations to complete the reversal and will update you within the agreed timeline.'),W('We guarantee you will be refunded tomorrow.','A guarantee we cannot yet make.')],
-  [W('Remind customers to keep their receipts.','This puts the burden on customers and fixes nothing.'),W('No action needed. It was a one-off.','A duplicate can happen again without a root-cause check.'),G('Report the duplicate POS posting on Terminal 7731 for a root-cause review.')]],
- ending:'Mrs Obi’s ₦45,000 is credited and she hears it from you first. Terminal 7731 goes to Card Operations for a root-cause review. First time right.'},
-/* 3 */
-{title:'Case CX-31204: The ATM that kept the cash',who:'Mr Nwosu',full:'Mr Emeka Nwosu',role:'driver',trace:'ATM 0457',subj:'Your ATM withdrawal of ₦50,000',team:'Settlement and ATM Operations',
- story:['Mr Emeka Nwosu, a driver, chatted in on Monday morning. He withdrew ₦50,000 at an ATM. The screen showed an error and no cash came out, but his account was debited. The first agent handled the chat. Read it closely.','Time to check the facts. The ATM journal and account log are on screen. Only some lines explain what happened.','The journal points to a dispenser fault. The branch cannot fix that alone. Pick up the phone, but be careful who you call.','The replies are in. Now check Mr Nwosu’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: a failed dispense and a debit that was never reversed. Write the message to Mr Nwosu and one line for the team that owns the fix.'],
- chat:[
-  C('Hello. I withdrew ₦50,000 at your ATM today. No cash came out but I was debited.','9:12 am'),
-  A('Hello Mr Nwosu. Which ATM was it, and what time?','9:13 am',0,'Reasonable. The location and time are needed.'),
-  C('ATM 0457 near the bus stop, about 8:40 am. The screen said “unable to dispense”.','9:14 am'),
-  A('The ATM never makes mistakes. You probably collected the cash.','9:15 am','An assumption. The ATM journal has not been checked.'),
-  A('I have noted the withdrawal as ₦5,000.','9:16 am','The amount is wrong. The customer said ₦50,000.'),
-  C('Please, I need that money for work today.','9:17 am'),
-  A('Come back to the branch in two weeks if nothing happens.','9:18 am','A two-week wait with no follow-up leaves him without his money and the case without an owner.'),
-  A('It will be back in your account within the hour, I promise.','9:19 am','A promise made before checking the journal. It may not be possible to keep.')],
- log:[
-  L('08:39:50','ATM','Card inserted. PIN accepted.',0,'Normal. The withdrawal starts here.'),
-  L('08:40:12','CORE','Debit posted. ₦50,000. Terminal 0457.','The money left the account here.'),
-  L('08:40:15','ATM','Cash dispenser fault. Notes not presented.','This is where it broke. The machine did not give out the cash.'),
-  L('08:40:20','ATM','Receipt printed: Transaction failed.',0,'This matches what the customer saw, but it is not the cause.'),
-  L('08:41:00','CORE','Auto-reversal check: no reversal posted.','The debit was not returned.'),
-  L('17:00:00','ATM','End-of-day count: ₦50,000 surplus at Terminal 0457.','The machine holds ₦50,000 more than expected, which backs his claim.'),
-  L('17:05:00','SMS','Debit alert sent to customer.',0,'Routine. Nothing to learn here.')],
- con:[
-  K('ATM Operations','AO','Confirm the dispenser fault and the end-of-day cash count.','They can read the ATM journal and count.'),
-  K('ATM Vendor','AV','Ask for a replacement machine.',0,'Premature. Confirm what happened first.'),
-  K('Settlement','ST','Ask them to complete the reversal of ₦50,000.','They own reversals for failed ATM transactions.'),
-  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
-  K('Mr Nwosu','EN','Update him and explain what happens next.','The customer must be kept informed.'),
-  K('Branch Manager','BM','Ask for ₦50,000 from petty cash.',0,'This bypasses the process and leaves the real reversal unresolved.')],
- pairs:[
-  P('“I was debited ₦50,000.”','Ledger: debit of ₦50,000 at 08:40, Terminal 0457.','The ledger confirms the debit.'),
-  P('“No cash came out.”','ATM journal: dispenser fault, notes not presented.','The journal confirms the fault.'),
-  P('“The screen said unable to dispense.”','Receipt log: transaction failed at 08:40.','The receipt matches what he saw.'),
-  P('“I have not been refunded.”','No reversal posted. Cash count shows a ₦50,000 surplus.','No reversal posted, and the surplus backs his claim.')],
- let:[
-  [W('The ATM records show that you collected the cash.','The journal shows the opposite.'),G('I am sorry for the stress this has caused. Your ₦50,000 was debited but the ATM did not give you the cash.'),W('ATM complaints are handled by the vendor, not us.','The bank owns the customer and the case.')],
-  [G('Our records show a dispenser fault at the ATM and the end-of-day count is ₦50,000 over, which supports your claim.'),W('We think you may have forgotten to take the cash.','An assumption with no evidence behind it.'),W('ATMs sometimes have problems, so please be patient.','Vague. It does not tell him what happened.')],
-  [W('Please come back in two weeks if it has not returned.','This leaves him waiting with no owner for the case.'),W('The money will be back in one hour. We guarantee it.','A guarantee we cannot yet make.'),G('We have asked Settlement to reverse the ₦50,000 and will update you within the agreed timeline.')],
-  [W('Tell customers to use another ATM.','This avoids the problem and fixes nothing.'),G('Review why failed dispenses at ATM 0457 are not reversed automatically, and check the machine.'),W('No action needed. ATM faults are normal.','Repeat issues mean the root cause was never fixed.')]],
- ending:'Mr Nwosu’s ₦50,000 is back in his account, and he hears it from you first. ATM 0457 is checked and its reversal process is reviewed. First time right.'},
-/* 4 */
-{title:'Case CX-32017: The purchase she never made',who:'Ms Musa',full:'Ms Zainab Musa',role:'nurse',trace:'CARD ****2290',subj:'Your unrecognised card debit',team:'Fraud and Card Operations',
- story:['Ms Zainab Musa, a nurse, chatted in early on Wednesday. A ₦180,000 online debit hit her card from a shop she has never used. The first agent handled the chat. Read it closely.','Time to trace the card. The card log is on screen. Some lines are routine, but a few show how this debit got through.','The log shows a debit that should have been stopped. You need the right teams, but be careful who you call.','The replies are in. Now check Ms Musa’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: an unusual online debit, a skipped security check and a card left open. Write the message to Ms Musa and one line for the team that owns the fix.'],
- chat:[
-  C('Hello. There is a ₦180,000 online debit on my card from a shop I have never used. I did not make it.','6:48 am'),
-  A('I am sorry to hear that, Ms Musa. Is your card with you now?','6:49 am',0,'Reasonable. It is a sensible first question.'),
-  C('Yes, it is in my bag. I have not shared my PIN or OTP with anyone.','6:50 am'),
-  A('You must have shared your details. Customers usually do.','6:51 am','An assumption that blames the customer before anything is checked.'),
-  A('There is no need to block the card. Just watch it for a few days.','6:52 am','The card was left open, so more unauthorised debits could follow.'),
-  A('I have recorded the debit as ₦18,000.','6:53 am','The amount is wrong. The customer said ₦180,000.'),
-  C('Please do something, I am very worried.','6:54 am'),
-  A('Your money will definitely be returned today.','6:55 am','A promise made before checking the records. It may not be possible to keep.')],
- log:[
-  L('02:14:08','SWITCH','Card-not-present request. New merchant. Device not seen before.','An unusual pattern: a new merchant and an unfamiliar device.'),
-  L('02:14:10','CORE','Debit posted. ₦180,000.','The money left the account here.'),
-  L('02:14:11','SMS','Debit alert sent to customer.',0,'A routine alert. It does not explain how it got through.'),
-  L('02:14:12','CORE','Extra authentication step not applied to this transaction.','The usual extra security check was skipped.'),
-  L('06:45:00','APP','Customer logged in from her usual phone.',0,'Routine. It does not show the fault.'),
-  L('06:50:00','CORE','Card status: active. No block in place.','The card stayed open, so more debits were possible.'),
-  L('07:10:00','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
- con:[
-  K('Fraud Desk','FD','Review the transaction and block the card.','They can investigate and stop further debits.'),
-  K('Her employer','HE','Ask her hospital to confirm she was off shift.',0,'Her employer has no part in this and it exposes her private account matters.'),
-  K('Card Operations','CO','Issue a replacement card.','They issue the new card once the old one is blocked.'),
-  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a card debit.'),
-  K('Ms Musa','ZM','Confirm she has the card and explain what happens next.','The customer must be kept informed.'),
-  K('Branch Manager','BM','Approve a ₦180,000 refund now.',0,'A refund before the investigation bypasses the process.')],
- pairs:[
-  P('“I did not make this purchase.”','Card-not-present request from a new merchant and an unfamiliar device.','The pattern does not match her normal use.'),
-  P('“My card is in my bag.”','Card use log: no in-person use at the time.','The card was not used physically.'),
-  P('“I never shared my PIN or OTP.”','Extra authentication was not applied to this transaction.','No codes were needed because the check was skipped.'),
-  P('“Nobody has blocked my card.”','Card status: active, no block placed.','The card was never blocked.')],
- let:[
-  [W('You must have shared your card details, so we cannot help.','An assumption that blames the customer.'),W('Please monitor your card for a few days.','Leaving the card open invites more debits.'),G('I am sorry for the worry this has caused. We have blocked your card to stop any further debits.')],
-  [G('Our records show a ₦180,000 online debit from a new merchant, and an extra security check was not applied.'),W('We think a family member used your card.','An assumption with no evidence behind it.'),W('Fraud happens to many customers, so please be patient.','Vague and dismissive.')],
-  [W('You will be refunded today. We guarantee it.','A guarantee we cannot yet make.'),G('We have asked the Fraud team to investigate and will update you within the agreed timeline. A replacement card is on its way.'),W('Please go to the police first and come back with a report.','This delays our own investigation.')],
-  [W('Tell customers to avoid online shopping.','This pushes the problem onto customers.'),W('No action needed. Fraud attempts are normal.','Repeat issues mean the root cause was never fixed.'),G('Review why the extra security check was skipped on this transaction and close the gap.')]],
- ending:'Ms Musa’s card is blocked, a replacement is on its way, and her ₦180,000 case is with the Fraud team. The skipped security check is being reviewed so it does not happen to the next customer. First time right.'},
-/* 5 */
-{title:'Case CX-33480: The account that went quiet',who:'Mr Okafor',full:'Mr Chidi Okafor',role:'restaurant owner',trace:'ACCT 7716',subj:'Your account restriction',team:'Customer Due Diligence',
- story:['Mr Chidi Okafor, a restaurant owner, chatted in on Tuesday morning. His transfers keep failing, he has staff to pay, and nobody told him why. The first agent handled the chat. Read it closely.','Time to check the facts. The account log is on screen. Only some lines explain why the account was restricted.','The log shows a restriction the customer knew nothing about. You need the right teams, but be careful who you call.','The replies are in. Now check Mr Okafor’s story against the records. You get a good look at the cards before they flip face down.','You have the full picture: an expired ID, a reminder that went astray and a restriction nobody explained. Write the message to Mr Okafor and one line for the team that owns the fix.'],
- chat:[
-  C('My account is restricted and my transfers keep failing. I have staff to pay today. Nobody told me anything.','8:30 am'),
-  A('I am sorry, Mr Okafor. Let me look into it. May I confirm your account number?','8:31 am',0,'Reasonable. Confirming the account is the right start.'),
-  C('It ends in 7716.','8:32 am'),
-  A('The system did it, so there is nothing we can do.','8:33 am','This brushes the customer off without checking why the restriction was placed.'),
-  A('You probably did something wrong with your account.','8:34 am','An assumption that blames the customer before anything is checked.'),
-  A('I have noted your account as ending 7761.','8:35 am','The digits were recorded wrongly. The customer said 7716.'),
-  C('Please, my staff are waiting.','8:36 am'),
-  A('I will unlock the account myself right now.','8:37 am','Not an agent’s call, and not yet verified. A restriction is cleared through the proper team.')],
- log:[
-  L('30 Oct','APP','Monthly statement generated.',0,'Routine. Nothing to learn here.'),
-  L('01 Nov','CORE','KYC check: ID document on file expired 28 Oct.','The expired ID is what triggered the restriction.'),
-  L('02 Nov','SMS','KYC reminder sent to the old phone number on file.','The reminder went to an outdated number, so he never got it.'),
-  L('04 Nov','CORE','Account restricted: no outgoing transfers.','The restriction was placed here.'),
-  L('04 Nov','SMS','Restriction notice: not sent.','The customer was never told.'),
-  L('05 Nov','APP','Transfer attempt declined.',0,'This is the symptom he saw, not the cause.'),
-  L('05 Nov','APP','Customer session ended.',0,'Routine. Nothing to learn here.')],
- con:[
-  K('Customer Due Diligence','DD','Confirm what is needed to clear the restriction.','They own KYC checks and restrictions.'),
-  K('Fraud Desk','FD','Report this as suspected fraud.',0,'Nothing points to fraud. This assumes the worst before the facts are in.'),
-  K('Account Services','AS','Update his phone number and record the new ID.','They can fix the contact details that caused the missed reminder.'),
-  K('Marketing','MK','Ask for the latest campaign calendar.',0,'Nothing to do with a restriction.'),
-  K('Mr Okafor','CO','Explain why it happened and what he needs to bring.','The customer must be kept informed.'),
-  K('Branch Manager','BM','Override the restriction today.',0,'An override skips the checks the restriction exists for.')],
- pairs:[
-  P('“My transfers keep failing.”','Transfer attempts declined: account restricted.','The declines come from the restriction.'),
-  P('“Nobody told me anything.”','Restriction notice: not sent.','No notice went out.'),
-  P('“I never got a reminder.”','KYC reminder sent to an outdated phone number.','The reminder went to the wrong number.'),
-  P('“My ID is fine.”','ID document on file expired 28 Oct.','The ID on file is out of date, which triggered the restriction.')],
- let:[
-  [W('Your account is fine. Please try the transfer again.','The records show the account is restricted.'),W('Restrictions are automatic, so we cannot help.','This brushes the customer off.'),G('I am sorry for the disruption. Your account has a restriction that stopped your transfers, and nobody told you.')],
-  [W('We think you ignored our reminders.','An assumption. The reminder never reached him.'),G('Our records show the ID on file expired and our reminder went to an old phone number.'),W('There was a system issue and it will be fixed soon.','Vague. It does not say what happened.')],
-  [W('We will lift the restriction today without any documents.','This skips the checks the restriction exists for.'),W('Please wait and the restriction will lift itself.','It will not lift itself. This leaves him waiting.'),G('Please bring your current ID to the branch. We will update your details, clear the restriction through the proper team, and update you within the agreed timeline.')],
-  [G('Review how restriction notices and reminders reach customers, and check that contact numbers are current.'),W('Tell customers to check their accounts every day.','This pushes the problem onto customers.'),W('No action needed. Restrictions are normal.','Repeat issues mean the root cause was never fixed.')]],
- ending:'Mr Okafor’s account is cleared once he updates his ID, and he knows exactly why it happened. Reminders and restriction notices are being reviewed so customers hear before a restriction, not after. First time right.'}
+ {title:'Case CX-41001: The deposit not showing',who:'Mrs Bello',full:'Mrs Amaka Bello',role:'shop owner',trace:'DEP-1048',subj:'Your cash deposit of ₦200,000',team:'Branch Operations',
+  story:['Mrs Amaka Bello visited the branch to deposit ₦200,000 into her business account. She received a teller receipt, but the money is not showing. Read the chat and spot what the first agent got wrong.','The branch has checked the deposit slip, teller record and account statement. Pick the four facts that help explain what happened.','You need help from the right people to confirm the deposit and correct the account. Choose who to contact.','The customer has explained what happened. Match each part of her story to the branch record. All the cards will stay open.','You now have enough information to respond clearly to Mrs Bello and recommend a simple fix for the branch.'],
+  chat:[
+   C('I paid ₦200,000 into my business account at your branch this morning. I have the receipt, but my balance has not changed.','10:05 am'),
+   A('Please share the deposit receipt number so I can check.','10:06 am',0,'A reasonable first step.'),
+   C('The receipt number is DEP-1048.','10:07 am'),
+   A('You probably paid into the wrong account.','10:08 am',1,'The agent blamed the customer without checking.'),
+   A('I have written the amount as ₦20,000.','10:09 am',1,'The amount was recorded incorrectly.'),
+   C('Please can you help me? I need to pay my supplier.','10:10 am'),
+   A('There is nothing we can do. Just wait until tomorrow.','10:11 am',1,'The agent dismissed the complaint without checking or taking ownership.'),
+   A('Your money will reflect in ten minutes, I guarantee it.','10:12 am',1,'The agent made a promise without confirming the status.')],
+  log:[
+   L('10:01','SLIP','Deposit slip shows ₦200,000 into account ending 1048.',1,'The slip confirms the amount and account.'),
+   L('10:03','TELLER','Cash received and receipt DEP-1048 printed.',1,'The teller record confirms the cash was received.'),
+   L('10:04','CORE','Deposit posting status: pending.',1,'The deposit has not posted to the account yet.'),
+   L('10:05','ACCOUNT','Account statement does not show the deposit.',1,'This confirms why the customer cannot see the money.'),
+   L('10:06','BRANCH','Customer served at counter 3.',0,'This is routine service information.'),
+   L('10:07','SMS','Customer received a transaction alert for an earlier payment.',0,'This alert is unrelated to the deposit.'),
+   L('10:08','QUEUE','Queue ticket closed.',0,'This does not explain the missing deposit.')],
+  con:[
+   K('Branch Operations','BO','Check the teller record and follow up the pending posting.',1,'They can check the branch transaction record.'),
+   K('Mrs Bello','AB','Confirm the receipt details and keep her updated.',1,'The customer needs a clear update.'),
+   K('Accounts / Operations Support','AO','Confirm the pending posting and advise on correction.',1,'They can help resolve the posting issue.'),
+   K('Marketing','MK','Ask about the latest campaign.',0,'This is unrelated to the deposit.'),
+   K('Security','SE','Review the branch entrance camera.',0,'There is no indication of a security incident.'),
+   K('Another customer','AC','Ask whether they saw the deposit.',0,'Another customer should not be involved in her account matter.')],
+  pairs:[
+   P('“I paid ₦200,000.”','Deposit slip: ₦200,000.','The slip confirms the amount.'),
+   P('“I paid into my account.”','Slip: account ending 1048.','The account number matches the customer’s account.'),
+   P('“I was given a receipt.”','Teller record: receipt DEP-1048 printed.','The teller record confirms the receipt.'),
+   P('“The money is not showing.”','Core record: deposit posting is pending.','The deposit has not posted yet.')],
+  let:[
+   [G('I am sorry for the inconvenience. I have checked your deposit receipt for ₦200,000.'),W('You may have paid into the wrong account.','The slip shows the correct account.'),W('Please make another deposit.','This could make the customer pay twice.')],
+   [W('Your money has already reflected.','The account statement does not show the deposit.'),G('Our branch record confirms that the cash was received, but the posting is still pending.'),W('The system is slow. There is nothing to check.','The branch should follow up the pending posting.')],
+   [G('We are following up with Operations and will update you within the agreed timeline.'),W('Please come back next week.','This gives no ownership or update.'),W('Your money will reflect in ten minutes.','Do not promise an unconfirmed timeline.')],
+   [G('Review how pending cash deposits are monitored and escalated before customers have to follow up.'),W('Tell customers to check their balances later.','This shifts the responsibility to customers.'),W('No action is needed.','The delay should be reviewed to prevent a repeat.')]],
+  ending:'The pending deposit is followed up, Mrs Bello receives a clear update, and the branch strengthens its checks on deposits that have not posted.'},
+ {title:'Case CX-41002: The wrong withdrawal amount',who:'Mr James',full:'Mr Daniel James',role:'small business owner',trace:'WDL-2216',subj:'Your cash withdrawal at the branch',team:'Branch Operations',
+  story:['Mr Daniel James withdrew ₦80,000 at the branch, but says the cash handed to him was ₦70,000. He reported it before leaving. Review the first agent’s response.','The teller record and cash count are available. Select the four facts that help the branch check the complaint.','The branch needs the right people to check the teller transaction and cash balance. Choose who to contact.','Match Mr James’s statements to the branch records. Keep every card visible as you work.','Prepare a clear response and recommend how the branch can reduce cash-counting errors.'],
+  chat:[
+   C('I withdrew ₦80,000 just now, but the teller gave me ₦70,000.','12:20 pm'),
+   A('Please wait while I check the transaction details.','12:21 pm',0,'A reasonable first step.'),
+   C('I am still inside the branch. Please help me resolve it.','12:22 pm'),
+   A('You must have counted the money wrongly.','12:23 pm',1,'The agent blamed the customer without checking.'),
+   A('I have recorded your complaint as ₦8,000.','12:24 pm',1,'The amount was recorded incorrectly.'),
+   C('Can someone check the teller counter, please?','12:25 pm'),
+   A('The teller is busy. You should come back another day.','12:26 pm',1,'The customer is still at the branch and should not be turned away.'),
+   A('I am sure the full amount was paid.','12:27 pm',1,'The agent assumed the transaction was correct without checking.')],
+  log:[
+   L('12:10','VOUCHER','Withdrawal voucher approved for ₦80,000.',1,'The approved amount was ₦80,000.'),
+   L('12:15','TELLER','Cash issued: ₦70,000 recorded.',1,'The teller record shows only ₦70,000 issued.'),
+   L('12:16','CUSTOMER','Customer reported a ₦10,000 difference before leaving.',1,'The customer reported the issue immediately.'),
+   L('12:18','CASH','Teller cash balance check requested.',1,'A cash check is needed to confirm the difference.'),
+   L('12:19','QUEUE','Next customer called.',0,'This does not explain the withdrawal difference.'),
+   L('12:20','SMS','Withdrawal alert sent.',0,'The alert shows the debit, not the cash handed over.'),
+   L('12:21','BRANCH','Counter 2 opened.',0,'This is routine branch information.')],
+  con:[
+   K('Branch Manager','BM','Arrange an immediate check of the teller transaction and cash balance.',1,'The manager can coordinate the branch review.'),
+   K('Teller','TL','Confirm the amount counted and handed to the customer.',1,'The teller handled the cash.'),
+   K('Mr James','DJ','Confirm the amount received and keep him informed.',1,'The customer should be part of the resolution.'),
+   K('Marketing','MK','Ask for the latest campaign materials.',0,'This is unrelated to the complaint.'),
+   K('IT Helpdesk','IT','Request a new staff laptop.',0,'This does not address the cash difference.'),
+   K('Another customer','AC','Ask another customer to confirm the amount.',0,'Customer account matters must remain private.')],
+  pairs:[
+   P('“I requested ₦80,000.”','Withdrawal voucher: ₦80,000 approved.','The voucher confirms the requested amount.'),
+   P('“I received ₦70,000.”','Teller record: ₦70,000 cash issued.','The teller record matches the customer’s report.'),
+   P('“I reported it immediately.”','Complaint note: reported before leaving the branch.','The complaint was raised while the customer was still present.'),
+   P('“There may be a cash difference.”','Teller cash balance check requested.','The cash balance needs to be checked.')],
+  let:[
+   [G('I am sorry about the difference in the cash you received. We are checking the transaction now.'),W('You must have counted the money wrongly.','The branch should check before reaching a conclusion.'),W('There is nothing we can do once cash has been paid.','The customer reported the issue before leaving.')],
+   [W('Our record shows you received ₦80,000.','The teller record shows ₦70,000 issued.'),G('The voucher was for ₦80,000, while the teller record shows ₦70,000 issued.'),W('The difference is too small to investigate.','Every customer difference should be checked.')],
+   [G('The Branch Manager and teller are checking the cash record, and we will update you shortly.'),W('Please return next week.','The customer is already at the branch.'),W('We will pay you from the counter now.','Do not bypass the required checks.')],
+   [G('Reinforce teller cash-count checks and ensure customers confirm cash received before leaving the counter.'),W('Ask customers to count their money at home.','The check should happen at the counter.'),W('No action is required.','The branch should learn from the incident.')]],
+  ending:'The branch checks the teller record and cash balance, resolves the difference through the right process, and reinforces cash-count checks at the counter.'},
+ {title:'Case CX-41003: The account update not done',who:'Mrs Okeke',full:'Mrs Grace Okeke',role:'market trader',trace:'REQ-5502',subj:'Your phone number update',team:'Branch Operations',
+  story:['Mrs Grace Okeke visited the branch to update her phone number. She completed the form, but her old number is still on the account. Read the chat and spot the service gaps.','The branch form and account profile are available. Pick the four facts that explain what happened.','The branch needs the right people to complete the update and keep the customer informed. Choose who to contact.','Match Mrs Okeke’s statements to the branch records. The cards will remain open.','Choose the right customer response and a practical action for the branch.'],
+  chat:[
+   C('I submitted a phone number change form yesterday, but alerts are still going to my old number.','9:00 am'),
+   A('Please share the date you visited the branch.','9:01 am',0,'A reasonable first step.'),
+   C('I came yesterday afternoon and submitted the signed form.','9:02 am'),
+   A('You probably did not complete the form properly.','9:03 am',1,'The agent blamed the customer without checking.'),
+   A('I have recorded your request as an email update.','9:04 am',1,'The request type was recorded incorrectly.'),
+   C('I need the new number updated, please.','9:05 am'),
+   A('There is nothing we can do. Try again next month.','9:06 am',1,'The agent dismissed the request instead of checking its status.'),
+   A('It has been updated already. Just wait for an alert.','9:07 am',1,'The agent claimed completion without checking the profile.')],
+  log:[
+   L('Day 1','FORM','Signed phone number update form received.',1,'The branch received the signed form.'),
+   L('Day 1','REGISTER','Request entered in branch register as REQ-5502.',1,'The request was recorded.'),
+   L('Day 1','PROFILE','Account profile still shows the old phone number.',1,'The update has not been completed.'),
+   L('Day 1','CHECK','No completion confirmation recorded.',1,'Nobody confirmed that the change was done.'),
+   L('Day 1','QUEUE','Customer served at the branch.',0,'This does not explain the delay.'),
+   L('Day 1','SMS','Alert sent to the old number.',0,'This is a result of the update not being completed.'),
+   L('Day 2','APP','Customer logged into mobile banking.',0,'This does not explain the branch request.')],
+  con:[
+   K('Branch Operations','BO','Check REQ-5502 and complete the profile update through the right process.',1,'They can trace the branch request.'),
+   K('Mrs Okeke','GO','Confirm the new number and tell her what happens next.',1,'The customer should confirm the details.'),
+   K('Branch Manager','BM','Monitor the request until the update is confirmed.',1,'The manager can ensure the request is followed through.'),
+   K('Marketing','MK','Ask for a promotional SMS.',0,'This is unrelated to the request.'),
+   K('Security','SE','Review the branch entrance.',0,'There is no security issue in this case.'),
+   K('Another customer','AC','Ask another customer to test the new number.',0,'Customer information must remain private.')],
+  pairs:[
+   P('“I submitted the form.”','Branch register: REQ-5502 received.', 'The register confirms the request was received.'),
+   P('“It was a phone number change.”','Form type: phone number update.', 'The form shows the correct request type.'),
+   P('“Alerts still go to my old number.”','Profile: old phone number still displayed.', 'The profile was not updated.'),
+   P('“Nobody confirmed the update.”','Request record: no completion confirmation.', 'The request was not confirmed as complete.')],
+  let:[
+   [G('I am sorry your phone number update has not been completed. I will check the request.'),W('You probably filled the form wrongly.','The branch should check the form first.'),W('Please submit another request next month.','The existing request needs to be followed up.')],
+   [W('Your new number is already active.','The profile still shows the old number.'),G('Our branch register confirms that we received your signed phone number update form.'),W('The system has deleted your request.','The record shows the request was received.')],
+   [G('We are following up with Branch Operations and will confirm once the profile has been updated.'),W('Please keep using the old number.','This does not resolve the request.'),W('We have updated it without checking the new number.','The details must be confirmed before an update.')],
+   [G('Track customer requests in the branch register until completion is confirmed and communicated.'),W('Close requests once forms are received.','Receiving a form does not mean the request is complete.'),W('Ask customers to visit every day.','The branch should own the follow-up.')]],
+  ending:'Mrs Okeke’s phone number update is completed through the right process, and the branch strengthens tracking so customer requests are followed through.'},
+ {title:'Case CX-41004: The long queue',who:'Mr Yusuf',full:'Mr Ibrahim Yusuf',role:'civil servant',trace:'QUEUE-18',subj:'Your experience at the branch',team:'Branch Service Team',
+  story:['Mr Ibrahim Yusuf visited the branch during lunch hour. The queue was long, and when he asked for help, a staff member spoke rudely to him. Read the chat and identify the service gaps.','The queue record and branch service notes are available. Select the four facts that help explain the experience.','The branch needs the right people to address the queue and customer interaction. Choose who to contact.','Match Mr Yusuf’s experience to the branch records. Every card stays visible.','Send a respectful response and recommend a simple improvement for the branch.'],
+  chat:[
+   C('I waited for almost an hour before anyone attended to me.','1:15 pm'),
+   A('I am sorry you had to wait. Let me check what happened.','1:16 pm',0,'A reasonable and empathetic response.'),
+   C('When I asked for help, the staff member told me to stop disturbing them.','1:17 pm'),
+   A('You should have come earlier.','1:18 pm',1,'The agent blamed the customer instead of addressing the concern.'),
+   A('I have recorded your complaint as a cash issue.','1:19 pm',1,'The complaint type was recorded incorrectly.'),
+   C('I only wanted someone to guide me.','1:20 pm'),
+   A('That is how busy branches work. You have to be patient.','1:21 pm',1,'The response normalised poor service and dismissed the customer.'),
+   A('I cannot help because I was not on duty yesterday.','1:22 pm',1,'The agent refused ownership instead of taking the complaint forward.')],
+  log:[
+   L('12:10','QUEUE','18 customers waiting in the banking hall.',1,'The queue was unusually long.'),
+   L('12:25','STAFF','One service desk unattended during lunch period.',1,'There was a gap in service coverage.'),
+   L('12:40','FEEDBACK','Customer asked for assistance at the service desk.',1,'The customer requested help.'),
+   L('12:42','FEEDBACK','Customer interaction concern recorded by floor supervisor.',1,'The interaction concern was noted.'),
+   L('12:45','ATM','ATM available outside the branch.',0,'The customer was not asking about ATM access.'),
+   L('12:50','CLEANING','Banking hall cleaning completed.',0,'This does not explain the queue or staff response.'),
+   L('1:00','TELLER','Cash counter transaction completed.',0,'This is unrelated to the customer’s complaint.')],
+  con:[
+   K('Branch Manager','BM','Review queue coverage and address the staff conduct concern.',1,'The manager can address staffing and service conduct.'),
+   K('Floor Supervisor','FS','Confirm what happened on the banking hall floor.',1,'The supervisor can check the customer interaction.'),
+   K('Mr Yusuf','IY','Apologise and explain the action the branch is taking.',1,'The customer deserves a direct response.'),
+   K('Marketing','MK','Request new posters for a campaign.',0,'This does not address the service issue.'),
+   K('IT Helpdesk','IT','Replace a staff computer.',0,'There is no computer issue in the complaint.'),
+   K('Another customer','AC','Ask other customers to confront the staff member.',0,'The branch should handle the concern professionally.')],
+  pairs:[
+   P('“I waited almost an hour.”','Queue record: 18 customers waiting.', 'The queue record supports the long wait.'),
+   P('“A service desk was unattended.”','Staff note: one desk had no coverage at lunch.', 'The branch had a service coverage gap.'),
+   P('“I asked for help.”','Feedback note: customer requested assistance.', 'The request for help was recorded.'),
+   P('“The staff member spoke rudely.”','Supervisor note: interaction concern recorded.', 'The supervisor noted a conduct concern.')],
+  let:[
+   [G('I am sorry about the long wait and the way you were spoken to.'),W('You should have visited at a quieter time.','This blames the customer.'),W('That is normal when the branch is busy.','A busy branch is not an excuse for poor service.')],
+   [W('There was no queue at the branch.','The queue record shows 18 customers waiting.'),G('Our branch notes show that one service desk was unattended during the lunch period.'),W('The staff member was probably having a bad day.','This excuses the conduct instead of addressing it.')],
+   [G('The Branch Manager and Floor Supervisor are reviewing the service coverage and interaction, and we will update you.'),W('Please speak to the staff member yourself.','The branch should own the complaint.'),W('We cannot do anything about the queue.','The branch can review service coverage.')],
+   [G('Plan lunch-period coverage and remind all staff to remain respectful and helpful, even when the branch is busy.'),W('Tell customers not to visit at lunch time.','Customers should not carry the burden of poor planning.'),W('Ignore the complaint because the branch was busy.','The concern should be addressed.')]],
+  ending:'The branch responds to Mr Yusuf, reviews lunch-period coverage and reinforces respectful customer engagement during busy periods.'},
+ {title:'Case CX-41005: The cheque deposit delay',who:'Mrs Eze',full:'Mrs Chika Eze',role:'business owner',trace:'CHQ-7305',subj:'Your cheque deposit',team:'Branch Operations',
+  story:['Mrs Chika Eze deposited a cheque at the branch three working days ago. She expected an update, but nobody has contacted her. Read the chat and identify the gaps.','The cheque register and branch notes are available. Select the four facts that explain the delay.','The branch needs the right people to confirm the cheque status and update the customer. Choose who to contact.','Match Mrs Eze’s statements to the branch records. Keep all cards open while matching.','Choose a clear response and a practical action to improve cheque deposit follow-up.'],
+  chat:[
+   C('I deposited a cheque three working days ago and have not received an update.','11:00 am'),
+   A('Please share your deposit receipt number so I can check.','11:01 am',0,'A reasonable first step.'),
+   C('It is CHQ-7305.','11:02 am'),
+   A('The cheque should have cleared by now.','11:03 am',1,'The agent assumed the status without checking.'),
+   A('I have recorded the amount as ₦15,000.','11:04 am',1,'The deposit amount was recorded incorrectly.'),
+   C('Can you please tell me what is happening?','11:05 am'),
+   A('Just keep checking your account.','11:06 am',1,'The agent left the customer to follow up alone.'),
+   A('It will clear today, I promise.','11:07 am',1,'The agent promised an outcome without confirming the status.')],
+  log:[
+   L('Day 1','SLIP','Cheque deposit slip CHQ-7305 received.',1,'The branch received the cheque.'),
+   L('Day 1','REGISTER','Cheque entered in the branch register.',1,'The deposit was recorded.'),
+   L('Day 2','REVIEW','Cheque sent for processing.',1,'The cheque was sent for processing.'),
+   L('Day 3','STATUS','Processing status still pending.',1,'The cheque has not cleared yet.'),
+   L('Day 3','QUEUE','Customer served at counter 1.',0,'This does not explain the cheque status.'),
+   L('Day 3','SMS','General service message sent.',0,'This is not an update on the cheque.'),
+   L('Day 3','CLEANING','Branch cleaning completed.',0,'This is unrelated to the deposit.')],
+  con:[
+   K('Branch Operations','BO','Check the cheque register and confirm the current processing status.',1,'They can trace the branch deposit.'),
+   K('Mrs Eze','CE','Confirm the receipt details and provide a clear update.',1,'The customer should be kept informed.'),
+   K('Cheque Processing Team','CP','Confirm what is outstanding and the expected next step.',1,'They can confirm the processing status.'),
+   K('Marketing','MK','Ask for a new branch banner.',0,'This is unrelated to the cheque.'),
+   K('Security','SE','Review the car park camera.',0,'There is no security concern in this case.'),
+   K('Another customer','AC','Ask another customer whether their cheque cleared.',0,'Another customer’s banking details are private.')],
+  pairs:[
+   P('“I deposited a cheque.”','Deposit slip CHQ-7305 received.', 'The slip confirms the deposit.'),
+   P('“The branch accepted it.”','Cheque register: deposit recorded.', 'The branch register confirms receipt.'),
+   P('“It was sent for processing.”','Branch note: cheque sent on Day 2.', 'The branch sent the cheque for processing.'),
+   P('“I have not received an update.”','Status: processing still pending; no customer update recorded.', 'The status is pending and no update was sent.')],
+  let:[
+   [G('I am sorry you have had to follow up for an update on your cheque deposit.'),W('Your cheque should have cleared by now.','The status must be checked before making a claim.'),W('Please keep checking your account.','The branch should provide an update.')],
+   [W('The cheque has cleared successfully.','The processing status is still pending.'),G('Our records show that cheque CHQ-7305 was received and sent for processing, but the status is still pending.'),W('We cannot trace cheque deposits.','The branch has a register and should follow up.')],
+   [G('We are checking with the processing team and will update you within the agreed timeline.'),W('Please come back in another three days.','This gives no clear ownership.'),W('It will clear today, definitely.','Do not promise an unconfirmed outcome.')],
+   [G('Track pending cheque deposits and ensure customers receive updates at each agreed stage.'),W('Ask customers to call every day.','This shifts follow-up to the customer.'),W('Close the request once the cheque is sent.','The branch should follow through until the status is confirmed.')]],
+  ending:'The cheque status is confirmed, Mrs Eze receives an update, and the branch improves follow-up on pending cheque deposits.'}
 ];
 const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
  {n:'Review',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Find the 4 red flags in how the first agent handled the chat.'},
- {n:'Verify',ok:'KEY EVENT',no:'ROUTINE',need:4,mis:'Tap the 4 log lines that show where things went wrong.'},
+ {n:'Branch Check',ok:'USEFUL FACT',no:'NOT NEEDED',need:4,mis:'Select the 4 branch records that help explain the customer’s issue.'},
  {n:'Engage',ok:'CONNECTED',no:'WRONG NUMBER',need:3,mis:'Call the 3 right contacts.'},
  {n:'Compare',ok:'MATCH',no:'NO MATCH',need:4,mis:'Memorise the cards, then match each claim to its record.'},
  {n:'Recommend',ok:'SENT',no:'NO',need:4,mis:'Pick the right sentence for each blank in the message.'}
@@ -523,7 +519,7 @@ function drawChat(){
 }
 function drawConsole(){
   const box=stageBox(),d=D();CUR=d.log;
-  box.appendChild(el('div','cbar','TRACE  //  '+d.trace));
+  box.appendChild(el('div','cbar','BRANCH RECORDS  //  '+d.trace));
   CUR.forEach((m,i)=>{
     const b=el('button','trow '+m.s);b.type='button';b.dataset.i=i;b.style.animationDelay=(i*70)+'ms';
     b.append(el('span','tm',m.tm),el('span','sy',m.s),el('span','',m.t));
@@ -539,32 +535,29 @@ function drawContacts(){
   });
 }
 function drawMemory(){
-  const box=stageBox();const id=++drawId;first=null;lock=true;
+  const box=stageBox();++drawId;first=null;lock=false;
   MC=shuffle(D().pairs.flatMap((p,k)=>[{id:k,k:'CLAIM',t:p.c},{id:k,k:'RECORD',t:p.r}]));MB=[];
   MC.forEach((c,i)=>{
-    const b=el('button','mc up'),inn=el('span','in'),f=el('span','f'),bk=el('span','b','?');
+    const b=el('button','mc up'),inn=el('span','in'),f=el('span','f'),bk=el('span','b','✓');
     b.type='button';f.append(el('small','',c.k),el('span','',c.t));inn.append(bk,f);b.appendChild(inn);
     b.onclick=()=>flip(i);box.appendChild(b);MB.push(b);
   });
-  const w=el('div','why4','Memorise the cards. They flip face down in '+Math.round(peekMs/1000)+' seconds, or tap the button when you are ready.');w.id='why4';
-  const rb=el('button','btn','I’m ready');rb.type='button';rb.style.cssText='display:block;margin-top:8px;padding:6px 16px;font-size:14px';w.appendChild(rb);box.appendChild(w);
-  let hidden=false;
-  const hide=()=>{if(hidden||id!==drawId||over)return;hidden=true;MB.forEach(b=>b.classList.remove('up'));lock=false;w.textContent='Find the 4 pairs. A wrong pair costs a life.';};
-  rb.onclick=hide;setTimeout(hide,peekMs);
+  const w=el('div','why4','All cards stay open. Select a claim, then select the record that matches it.');w.id='why4';box.appendChild(w);
 }
 function flip(i){
-  const b=MB[i];if(over||lock||b.classList.contains('up'))return;
-  b.classList.add('up');beep(300,380,.05);
-  if(first===null){first=i;return;}
-  const a=first;first=null;const A1=MC[a],B1=MC[i];
+  const b=MB[i];if(over||b.classList.contains('ok'))return;
+  if(first===null){first=i;b.classList.add('selected');beep(300,380,.05);return;}
+  if(first===i)return;
+  const a=first;first=null;MB[a].classList.remove('selected');
+  const A1=MC[a],B1=MC[i];
   if(A1.id===B1.id){
     MB[a].classList.add('ok');b.classList.add('ok');
-    const w=$('#why4');if(!w.dataset.m){w.textContent='';w.dataset.m=1;}
-    w.appendChild(el('p','',D().pairs[A1.id].why));burst(b);award();after();
+    const w=$('#why4');w.appendChild(el('p','',D().pairs[A1.id].why));
+    burst(b);award();after();
   }else{
-    lock=true;hurt();
-    if(lives<=0){endStage(false);return;}
-    setTimeout(()=>{if(over)return;MB[a].classList.remove('up');b.classList.remove('up');lock=false;},MISMATCH_MS);
+    b.classList.add('wrong');MB[a].classList.add('wrong');hurt();
+    setTimeout(()=>{MB[a].classList.remove('wrong');b.classList.remove('wrong');},550);
+    if(lives<=0)endStage(false);
   }
 }
 function drawLetter(){
@@ -679,12 +672,12 @@ $('#emi').onkeydown=e=>{if(e.key==='Enter')$('#ems').click();};
 (function(){
   const s=$('#osc');
   SCN.forEach((x,i)=>{const o=el('option','',(i+1)+'. '+x.title.replace(/^Case [^:]+: /,''));o.value=i;s.appendChild(o);});
-  s.value=sx;$('#olv').value=String(maxLives);$('#opk').value=String(Math.round(peekMs/1000));
-  const link=()=>location.href.split('#')[0]+'#s'+(+s.value+1)+'-l'+$('#olv').value+'-p'+$('#opk').value;
+  s.value=sx;$('#olv').value=String(maxLives);
+  const link=()=>location.href.split('#')[0]+'#s'+(+s.value+1)+'-l'+$('#olv').value+'-p25';
   $('#otb').onclick=()=>{$('#otm').textContent='';$('#ot').classList.add('on');};
   $('#otx').onclick=()=>$('#ot').classList.remove('on');
   $('#opv').onclick=()=>{
-    sx=+s.value;maxLives=+$('#olv').value;peekMs=+$('#opk').value*1000;
+    sx=+s.value;maxLives=+$('#olv').value;
     $('#ot').classList.remove('on');['em','how'].forEach(i=>$('#'+i).classList.remove('on'));started=true;begin();
   };
   $('#ocp').onclick=async()=>{
