@@ -493,16 +493,17 @@ function stageBox(){const b=$('#stage');b.className='stage s'+(si+1);b.textConte
 
 function tapPick(b,it){
   if(over||busy||b.dataset.d)return;b.dataset.d=1;
+  const why=typeof it.ok==='string'?it.ok:(it.x||'');
   const go=()=>{
     busy=false;b.classList.remove('ringing');if(over)return;
     const call=b.querySelector('.call');
-    if(it.ok){b.classList.add('found');stamp(b,ST[si].ok,1);say(b,'ok','Why: '+it.ok);if(call)call.textContent='\u260E Selected';burst(b);award();after();}
+    if(it.ok){b.classList.add('found');stamp(b,ST[si].ok,1);say(b,'ok','Why: '+why);if(call)call.textContent='\u260E Selected';burst(b);award();after();}
     else{b.classList.add('nope');stamp(b,ST[si].no,0);say(b,'no',(it.x||'This one checks out.')+' You lose a life.');if(call)call.textContent='\u260E Not relevant';hurt();if(lives<=0)endStage(false);}
   };
   if(si===2){busy=true;b.classList.add('ringing');const c=b.querySelector('.call');if(c)c.textContent='Checking...';setTimeout(go,500);}
   else go();
 }
-function drawChat(){
+  function drawChat(){
   const box=stageBox(),d=D();CUR=d.chat;
   const bar=el('div','cbar');bar.append(el('i','',d.full.replace(/^(Mr|Mrs|Ms) /,'').charAt(0)),el('span','',d.full),el('small','','AT THE COUNTER'));
   const ch=el('div','chat');
@@ -618,7 +619,7 @@ function beginStage(){
 $('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;DRAW[si]();run();window.scrollTo(0,0);};
 function reveal(){
   if(si<3){
-    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');if(si===1)b.classList.add('inspected');say(b,'ok','You missed: '+(typeof it.ok==='string'?it.ok:it.x));}});
+    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');if(si===1)b.classList.add('inspected');say(b,'ok','You missed: '+(typeof it.ok==='string'?it.ok:(it.x||'')));}});
   }else if(si===3){
     const done=new Set();MB.forEach((b,i)=>{if(b.classList.contains('ok'))done.add(MC[i].id);});
     MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('missed');});
