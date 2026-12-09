@@ -197,7 +197,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div id="nx" class="ov"><div class="card"><h2 id="nxh"></h2><p id="nxp"></p><div class="acts"><button class="btn" id="nxb">Next stage</button></div></div></div>
 
 <div id="win" class="ov"><div class="card"><span class="bigstamp">CASE CLOSED</span><div class="big" id="ws"></div><span class="rank" id="wr"></span><p id="wst"></p><p id="wt"></p><p id="smsg"></p>
-<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div></div></div>
+<input id="res" readonly aria-label="Your result"><div class="acts"><button class="btn" id="fs" style="display:none">Submit my result</button><button class="btn alt" id="cp">Copy result</button><button class="btn" id="again">Hunt again</button></div></div></div>
 
 <div id="ot" class="ov"><div class="card"><h2>Owner tools</h2>
 <p>Choose the scenario and settings, then copy the player link and send it out.</p>
@@ -213,6 +213,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 const EMAIL_DOMAIN='ubagroup.com';   // Accept only this email domain. Leave '' to accept any email.
 const SUBMIT_URL='';                 // Google Form address ending in /formResponse. Leave '' to use Copy result.
 const SUBMIT_FIELDS={email:'',score:'',time:''}; // e.g. 'entry.1234567890' for each field
+const FORM_LINK='';   // Microsoft Forms pre-filled link. Paste it between the quotes. Leave '' to hide the Submit button.
+const FORM_WORDS={email:'EMAILX',case:'CASEX',score:'SCOREX',time:'TIMEX',result:'RESULTX'}; // the placeholder words you typed in the pre-filled link
 const LIVES=3, BASE=100, LIFE_BONUS=100;
 /* LIVES is the default. The owner tools can change it per link. */
 /* ================================ */
@@ -647,21 +649,26 @@ function rank(){return score>=2000?'Chief Investigator':score>=1700?'Sharp Eye':
 function resultText(){return (EMAIL||'Player')+' \u2014 Red Flag Hunt, case '+(sx+1)+' \u2014 '+score+' points \u2014 '+fmt(lastSecs);}
 function finish(){
   playing=false;lastSecs=secs();if(!dead)score+=lives*LIFE_BONUS;
-  const key='rhdone4:'+(sx+1)+':'+EMAIL;
-  let practice=false;try{practice=!!EMAIL&&localStorage.getItem(key)==='1';}catch(e){}
   $('#ws').textContent=score;$('#wr').textContent=rank();
   $('#wst').textContent=dead?'You ran out of lives before the case was resolved. Review what you missed and try again.':D().ending+' Spare lives bonus: '+lives*LIFE_BONUS+' points.';
   $('.bigstamp').textContent=dead?'OUT OF LIVES':'CASE CLOSED';
   $('#wt').textContent='Time: '+fmt(lastSecs)+'. Stage scores: '+sc.join(', ')+'.';
-  $('#res').value=resultText();$('#res').style.display=practice?'none':'';$('#cp').style.display=practice?'none':'';
-  if(practice)$('#smsg').textContent='Practice round: this score was not recorded. Only your first finish counts.';
-  else{$('#smsg').textContent=SUBMIT_URL?'':'Copy your result and send it to the organiser.';submitResult();try{if(EMAIL)localStorage.setItem(key,'1');}catch(e){}}
+  $('#res').value=resultText();
+  $('#fs').style.display=(FORM_LINK&&EMAIL)?'':'none';
+  $('#smsg').textContent=FORM_LINK?'Press Submit my result to send this attempt to the organisers.':(SUBMIT_URL?'':'Copy your result and send it to the organiser.');
+  submitResult();
   $('#win').classList.add('on');
 }
 $('#cp').onclick=async()=>{
   const r=$('#res');r.select();let ok=false;
   try{await navigator.clipboard.writeText(r.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(e2){}}
   $('#smsg').textContent=ok?'Copied.':'Press and hold the text above to copy it.';
+};
+$('#fs').onclick=()=>{
+  const v={email:EMAIL,case:'Case '+(sx+1),score:String(score),time:fmt(lastSecs),result:dead?'Out of lives':'Completed'};
+  let u=FORM_LINK;
+  Object.keys(FORM_WORDS).forEach(k=>{u=u.split(FORM_WORDS[k]).join(encodeURIComponent(v[k]));});
+  window.open(u,'_blank','noopener');
 };
 function submitResult(){
   if(!SUBMIT_URL||!EMAIL)return;
