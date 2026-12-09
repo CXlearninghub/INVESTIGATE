@@ -422,7 +422,7 @@ const SCN=[
 const PH=['[choose how to open]','[choose what we found]','[choose the next step]','[choose the root-cause fix]'];
 const ST=[
  {n:'At the Counter',ok:'RED FLAG',no:'CHECKS OUT',need:4,mis:'Tap the 4 replies where the CSO handled the customer badly.'},
- {n:'Investigate',ok:'USEFUL CLUE',no:'DISTRACTION',need:4,mis:'Tap each item to inspect it. Find the 4 useful clues.'},
+ {n:'Investigate',ok:'USEFUL CLUE',no:'DISTRACTION',need:4,mis:'Tap each item to inspect it and find the 4 useful clues. Be careful: tapping an item that does not help costs you a life.'},
  {n:'Call the Team',ok:'RIGHT CONTACT',no:'NOT RELEVANT',need:3,mis:'Tap the 3 people or teams who can help fix this.'},
  {n:'Match',ok:'MATCH',no:'NO MATCH',need:4,mis:'Tap a claim, then tap the record that matches it.'},
  {n:'Respond',ok:'RIGHT ACTION',no:'NOT APPROPRIATE',need:4,mis:'Pick the right words to say and the right action for the branch.'}
@@ -524,7 +524,7 @@ function drawConsole(){
   const heading=el('div');heading.append(el('b','','BRANCH INVESTIGATION'),el('small','',d.trace));
   head.appendChild(heading);scene.appendChild(head);
   const note=el('div','invest-note');
-  note.append(el('b','','What to do: '),'Tap each item to inspect it. Items that explain the problem are useful clues. Items that do not are distractions. Find all 4 useful clues.');
+  note.append(el('b','','What to do: '),'Tap each item to inspect it. Items that explain the problem are useful clues. Items that do not help are distractions, and picking one costs you a life. Find all 4 useful clues.');
   scene.appendChild(note);
   const grid=el('div','branch-scene');
   CUR.forEach((m,i)=>{
@@ -618,7 +618,7 @@ function beginStage(){
 $('#sgo').onclick=()=>{$('#st').classList.remove('on');over=false;playing=true;DRAW[si]();run();window.scrollTo(0,0);};
 function reveal(){
   if(si<3){
-    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');if(si===1)b.classList.add('inspected');say(b,'ok','You missed: '+it.ok);}});
+    document.querySelectorAll('#stage [data-i]').forEach(b=>{const it=CUR[+b.dataset.i];if(it.ok&&!b.dataset.d){b.classList.add('missed');if(si===1)b.classList.add('inspected');say(b,'ok','You missed: '+(typeof it.ok==='string'?it.ok:it.x));}});
   }else if(si===3){
     const done=new Set();MB.forEach((b,i)=>{if(b.classList.contains('ok'))done.add(MC[i].id);});
     MB.forEach(b=>{if(!b.classList.contains('ok'))b.classList.add('missed');});
